@@ -247,6 +247,15 @@ function serializeDoc(doc){
   return '<!doctype html>\n' + doc.documentElement.outerHTML;
 }
 
+// Vuelca state.data (nombre, whatsapp, moneda, productos) al bloque store-data
+// del documento, sin tocar las tarjetas visibles.
+function syncStoreData(){
+  const doc = state.doc;
+  if (!doc || !state.data) return;
+  const script = doc.getElementById('store-data');
+  if (script) script.textContent = JSON.stringify(state.data).replace(/</g, '\\u003c');
+}
+
 function readStoreData(doc){
   const node = doc.getElementById('store-data');
   if (!node) return null;
@@ -727,6 +736,7 @@ function renderPreview(){
 
 async function save(){
   if (!state.doc || !state.id) return;
+  if (state.data) syncStoreData();
   const html = serializeDoc(state.doc);
   const tema = themeCss();
   setStatus('Guardando…');
@@ -840,6 +850,7 @@ body.addEventListener('input', e => {
       if (tf) tf.value = t.value;
     }
     if (t.dataset.biz === 'currency') syncProductsToDoc();
+    else syncStoreData();
     markDirty();
     schedulePreview();
     return;
