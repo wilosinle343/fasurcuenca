@@ -1,0 +1,14 @@
+# Copias de seguridad que crea el editor/servidor
+*.bak
+*.tmp
+
+# Salida de publicación (se regenera con tools/publicar.mjs)
+plantillas-clone/dist/
+
+# Informes generados por la auditoría
+plantillas-clone/informes/*.json
+
+# Basura del sistema
+Thumbs.db
+desktop.ini
+.DS_Store

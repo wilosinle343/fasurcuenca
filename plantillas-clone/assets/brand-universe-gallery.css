@@ -1,0 +1,81 @@
+/* Gallery identities reflect the storefront palettes. */
+.gallery-card.model-tecnologia{--model-accent:#1557FF;--model-ink:#101C35;--model-soft:#F7F9FF;--accent:#1557FF;--ink:#101C35;--soft:#F7F9FF}
+.model-tecnologia .preview-color i:nth-child(1){background:#1557FF!important}.model-tecnologia .preview-color i:nth-child(2){background:#101C35!important}.model-tecnologia .preview-color i:nth-child(3){background:#D8E6FF!important}
+.gallery-card.model-tienda{--model-accent:#EA5A15;--model-ink:#25223A;--model-soft:#FFFCF8;--accent:#EA5A15;--ink:#25223A;--soft:#FFFCF8}
+.model-tienda .preview-color i:nth-child(1){background:#EA5A15!important}.model-tienda .preview-color i:nth-child(2){background:#25223A!important}.model-tienda .preview-color i:nth-child(3){background:#FFE6C9!important}
+.gallery-card.model-minimarket{--model-accent:#E13E39;--model-ink:#4B1424;--model-soft:#FFFBF4;--accent:#E13E39;--ink:#4B1424;--soft:#FFFBF4}
+.model-minimarket .preview-color i:nth-child(1){background:#E13E39!important}.model-minimarket .preview-color i:nth-child(2){background:#4B1424!important}.model-minimarket .preview-color i:nth-child(3){background:#FFF0C9!important}
+.gallery-card.model-papeleria{--model-accent:#6B36E8;--model-ink:#282153;--model-soft:#FCFAFF;--accent:#6B36E8;--ink:#282153;--soft:#FCFAFF}
+.model-papeleria .preview-color i:nth-child(1){background:#6B36E8!important}.model-papeleria .preview-color i:nth-child(2){background:#282153!important}.model-papeleria .preview-color i:nth-child(3){background:#FFE16A!important}
+.gallery-card.model-petshop{--model-accent:#E46B17;--model-ink:#38204E;--model-soft:#FFFCF5;--accent:#E46B17;--ink:#38204E;--soft:#FFFCF5}
+.model-petshop .preview-color i:nth-child(1){background:#E46B17!important}.model-petshop .preview-color i:nth-child(2){background:#38204E!important}.model-petshop .preview-color i:nth-child(3){background:#FFE69E!important}
+.gallery-card.model-ferreteria{--model-accent:#E6A000;--model-ink:#242A32;--model-soft:#F8F9FB;--accent:#E6A000;--ink:#242A32;--soft:#F8F9FB}
+.model-ferreteria .preview-color i:nth-child(1){background:#E6A000!important}.model-ferreteria .preview-color i:nth-child(2){background:#242A32!important}.model-ferreteria .preview-color i:nth-child(3){background:#FFD25B!important}
+.gallery-card.model-manualidades{--model-accent:#CB4A26;--model-ink:#482F2C;--model-soft:#FFFCF8;--accent:#CB4A26;--ink:#482F2C;--soft:#FFFCF8}
+.model-manualidades .preview-color i:nth-child(1){background:#CB4A26!important}.model-manualidades .preview-color i:nth-child(2){background:#482F2C!important}.model-manualidades .preview-color i:nth-child(3){background:#FBE0C7!important}
+.gallery-card.model-deportes{--model-accent:#EF4A25;--model-ink:#151923;--model-soft:#F8F9FD;--accent:#EF4A25;--ink:#151923;--soft:#F8F9FD}
+.model-deportes .preview-color i:nth-child(1){background:#EF4A25!important}.model-deportes .preview-color i:nth-child(2){background:#151923!important}.model-deportes .preview-color i:nth-child(3){background:#FFBD98!important}
+.gallery-card.model-restaurante{--model-accent:#D93F26;--model-ink:#361C1C;--model-soft:#FFFAF1;--accent:#D93F26;--ink:#361C1C;--soft:#FFFAF1}
+.model-restaurante .preview-color i:nth-child(1){background:#D93F26!important}.model-restaurante .preview-color i:nth-child(2){background:#361C1C!important}.model-restaurante .preview-color i:nth-child(3){background:#F9D3A5!important}
+.gallery-card.model-cafeteria{--model-accent:#B75B21;--model-ink:#3C231D;--model-soft:#FFF9EE;--accent:#B75B21;--ink:#3C231D;--soft:#FFF9EE}
+.model-cafeteria .preview-color i:nth-child(1){background:#B75B21!important}.model-cafeteria .preview-color i:nth-child(2){background:#3C231D!important}.model-cafeteria .preview-color i:nth-child(3){background:#F6D9C5!important}
+.gallery-card.model-pasteleria{--model-accent:#DD3A81;--model-ink:#501D3D;--model-soft:#FFF9FB;--accent:#DD3A81;--ink:#501D3D;--soft:#FFF9FB}
+.model-pasteleria .preview-color i:nth-child(1){background:#DD3A81!important}.model-pasteleria .preview-color i:nth-child(2){background:#501D3D!important}.model-pasteleria .preview-color i:nth-child(3){background:#FFD9E9!important}
+.gallery-card.model-fastfood{--model-accent:#F34D19;--model-ink:#321B19;--model-soft:#FFF9EF;--accent:#F34D19;--ink:#321B19;--soft:#FFF9EF}
+.model-fastfood .preview-color i:nth-child(1){background:#F34D19!important}.model-fastfood .preview-color i:nth-child(2){background:#321B19!important}.model-fastfood .preview-color i:nth-child(3){background:#FFCF49!important}
+.gallery-card.model-heladeria{--model-accent:#D83C8C;--model-ink:#332357;--model-soft:#FFFCEF;--accent:#D83C8C;--ink:#332357;--soft:#FFFCEF}
+.model-heladeria .preview-color i:nth-child(1){background:#D83C8C!important}.model-heladeria .preview-color i:nth-child(2){background:#332357!important}.model-heladeria .preview-color i:nth-child(3){background:#FFE075!important}
+.gallery-card.model-moda{--model-accent:#9E174B;--model-ink:#231B29;--model-soft:#FFFCFA;--accent:#9E174B;--ink:#231B29;--soft:#FFFCFA}
+.model-moda .preview-color i:nth-child(1){background:#9E174B!important}.model-moda .preview-color i:nth-child(2){background:#231B29!important}.model-moda .preview-color i:nth-child(3){background:#F2D8DF!important}
+.gallery-card.model-flores{--model-accent:#D62E68;--model-ink:#4D2245;--model-soft:#FFFAF5;--accent:#D62E68;--ink:#4D2245;--soft:#FFFAF5}
+.model-flores .preview-color i:nth-child(1){background:#D62E68!important}.model-flores .preview-color i:nth-child(2){background:#4D2245!important}.model-flores .preview-color i:nth-child(3){background:#FFD5DF!important}
+.gallery-card.model-joyeria{--model-accent:#C38C3C;--model-ink:#261B32;--model-soft:#FFFCF6;--accent:#C38C3C;--ink:#261B32;--soft:#FFFCF6}
+.model-joyeria .preview-color i:nth-child(1){background:#C38C3C!important}.model-joyeria .preview-color i:nth-child(2){background:#261B32!important}.model-joyeria .preview-color i:nth-child(3){background:#FDE7B8!important}
+.gallery-card.model-zapateria{--model-accent:#1D49DF;--model-ink:#18233B;--model-soft:#FAFAFF;--accent:#1D49DF;--ink:#18233B;--soft:#FAFAFF}
+.model-zapateria .preview-color i:nth-child(1){background:#1D49DF!important}.model-zapateria .preview-color i:nth-child(2){background:#18233B!important}.model-zapateria .preview-color i:nth-child(3){background:#D7E6FF!important}
+.gallery-card.model-perfumeria{--model-accent:#BD2873;--model-ink:#3B1740;--model-soft:#FFF9F7;--accent:#BD2873;--ink:#3B1740;--soft:#FFF9F7}
+.model-perfumeria .preview-color i:nth-child(1){background:#BD2873!important}.model-perfumeria .preview-color i:nth-child(2){background:#3B1740!important}.model-perfumeria .preview-color i:nth-child(3){background:#F3D1E4!important}
+.gallery-card.model-cosmetica{--model-accent:#E82B77;--model-ink:#4A1849;--model-soft:#FFF8FD;--accent:#E82B77;--ink:#4A1849;--soft:#FFF8FD}
+.model-cosmetica .preview-color i:nth-child(1){background:#E82B77!important}.model-cosmetica .preview-color i:nth-child(2){background:#4A1849!important}.model-cosmetica .preview-color i:nth-child(3){background:#FFD6EA!important}
+.gallery-card.model-barberia{--model-accent:#D38F38;--model-ink:#252125;--model-soft:#FFF9EF;--accent:#D38F38;--ink:#252125;--soft:#FFF9EF}
+.model-barberia .preview-color i:nth-child(1){background:#D38F38!important}.model-barberia .preview-color i:nth-child(2){background:#252125!important}.model-barberia .preview-color i:nth-child(3){background:#F2C785!important}
+.gallery-card.model-salonbelleza{--model-accent:#D83F85;--model-ink:#4D204B;--model-soft:#FFF8FC;--accent:#D83F85;--ink:#4D204B;--soft:#FFF8FC}
+.model-salonbelleza .preview-color i:nth-child(1){background:#D83F85!important}.model-salonbelleza .preview-color i:nth-child(2){background:#4D204B!important}.model-salonbelleza .preview-color i:nth-child(3){background:#F8D2E5!important}
+.gallery-card.model-spa{--model-accent:#9764D8;--model-ink:#38233F;--model-soft:#FEFAFF;--accent:#9764D8;--ink:#38233F;--soft:#FEFAFF}
+.model-spa .preview-color i:nth-child(1){background:#9764D8!important}.model-spa .preview-color i:nth-child(2){background:#38233F!important}.model-spa .preview-color i:nth-child(3){background:#F0DEFF!important}
+.gallery-card.model-gimnasio{--model-accent:#FFB818;--model-ink:#1B1D27;--model-soft:#F8F9FD;--accent:#FFB818;--ink:#1B1D27;--soft:#F8F9FD}
+.model-gimnasio .preview-color i:nth-child(1){background:#FFB818!important}.model-gimnasio .preview-color i:nth-child(2){background:#1B1D27!important}.model-gimnasio .preview-color i:nth-child(3){background:#FDEBAC!important}
+.gallery-card.model-optica{--model-accent:#2756E8;--model-ink:#29244B;--model-soft:#F9FBFF;--accent:#2756E8;--ink:#29244B;--soft:#F9FBFF}
+.model-optica .preview-color i:nth-child(1){background:#2756E8!important}.model-optica .preview-color i:nth-child(2){background:#29244B!important}.model-optica .preview-color i:nth-child(3){background:#DEE8FF!important}
+.gallery-card.model-veterinaria{--model-accent:#2A64D6;--model-ink:#1E2D52;--model-soft:#F8FBFF;--accent:#2A64D6;--ink:#1E2D52;--soft:#F8FBFF}
+.model-veterinaria .preview-color i:nth-child(1){background:#2A64D6!important}.model-veterinaria .preview-color i:nth-child(2){background:#1E2D52!important}.model-veterinaria .preview-color i:nth-child(3){background:#DFECFF!important}
+.gallery-card.model-muebles{--model-accent:#D35B35;--model-ink:#382B2F;--model-soft:#FFFBF7;--accent:#D35B35;--ink:#382B2F;--soft:#FFFBF7}
+.model-muebles .preview-color i:nth-child(1){background:#D35B35!important}.model-muebles .preview-color i:nth-child(2){background:#382B2F!important}.model-muebles .preview-color i:nth-child(3){background:#F1D8C1!important}
+.gallery-card.model-inmuebles{--model-accent:#244EC3;--model-ink:#202947;--model-soft:#FAFBFF;--accent:#244EC3;--ink:#202947;--soft:#FAFBFF}
+.model-inmuebles .preview-color i:nth-child(1){background:#244EC3!important}.model-inmuebles .preview-color i:nth-child(2){background:#202947!important}.model-inmuebles .preview-color i:nth-child(3){background:#E5E9FA!important}
+.gallery-card.model-agro{--model-accent:#D47122;--model-ink:#382B23;--model-soft:#FFFBF0;--accent:#D47122;--ink:#382B23;--soft:#FFFBF0}
+.model-agro .preview-color i:nth-child(1){background:#D47122!important}.model-agro .preview-color i:nth-child(2){background:#382B23!important}.model-agro .preview-color i:nth-child(3){background:#F6DDA0!important}
+.gallery-card.model-construccion{--model-accent:#EF8A1C;--model-ink:#263448;--model-soft:#FBFCFF;--accent:#EF8A1C;--ink:#263448;--soft:#FBFCFF}
+.model-construccion .preview-color i:nth-child(1){background:#EF8A1C!important}.model-construccion .preview-color i:nth-child(2){background:#263448!important}.model-construccion .preview-color i:nth-child(3){background:#FBE0A7!important}
+.gallery-card.model-industrial{--model-accent:#1459C7;--model-ink:#172A49;--model-soft:#F6F9FF;--accent:#1459C7;--ink:#172A49;--soft:#F6F9FF}
+.model-industrial .preview-color i:nth-child(1){background:#1459C7!important}.model-industrial .preview-color i:nth-child(2){background:#172A49!important}.model-industrial .preview-color i:nth-child(3){background:#D2E3FF!important}
+.gallery-card.model-energiasolar{--model-accent:#EB8D10;--model-ink:#273358;--model-soft:#FFFCF4;--accent:#EB8D10;--ink:#273358;--soft:#FFFCF4}
+.model-energiasolar .preview-color i:nth-child(1){background:#EB8D10!important}.model-energiasolar .preview-color i:nth-child(2){background:#273358!important}.model-energiasolar .preview-color i:nth-child(3){background:#FFE7AD!important}
+.gallery-card.model-limpieza{--model-accent:#1468E0;--model-ink:#202E5D;--model-soft:#F8FBFF;--accent:#1468E0;--ink:#202E5D;--soft:#F8FBFF}
+.model-limpieza .preview-color i:nth-child(1){background:#1468E0!important}.model-limpieza .preview-color i:nth-child(2){background:#202E5D!important}.model-limpieza .preview-color i:nth-child(3){background:#DEE9FF!important}
+.gallery-card.model-hotel{--model-accent:#BC7943;--model-ink:#302340;--model-soft:#FFFBF4;--accent:#BC7943;--ink:#302340;--soft:#FFFBF4}
+.model-hotel .preview-color i:nth-child(1){background:#BC7943!important}.model-hotel .preview-color i:nth-child(2){background:#302340!important}.model-hotel .preview-color i:nth-child(3){background:#F9DBBA!important}
+.gallery-card.model-viajes{--model-accent:#EF6923;--model-ink:#23375D;--model-soft:#FAFBFF;--accent:#EF6923;--ink:#23375D;--soft:#FAFBFF}
+.model-viajes .preview-color i:nth-child(1){background:#EF6923!important}.model-viajes .preview-color i:nth-child(2){background:#23375D!important}.model-viajes .preview-color i:nth-child(3){background:#FCE0B5!important}
+.gallery-card.model-fotografia{--model-accent:#6A48DF;--model-ink:#222134;--model-soft:#FAF9FE;--accent:#6A48DF;--ink:#222134;--soft:#FAF9FE}
+.model-fotografia .preview-color i:nth-child(1){background:#6A48DF!important}.model-fotografia .preview-color i:nth-child(2){background:#222134!important}.model-fotografia .preview-color i:nth-child(3){background:#E4DFFE!important}
+.gallery-card.model-eventos{--model-accent:#C83379;--model-ink:#48213B;--model-soft:#FFFAFC;--accent:#C83379;--ink:#48213B;--soft:#FFFAFC}
+.model-eventos .preview-color i:nth-child(1){background:#C83379!important}.model-eventos .preview-color i:nth-child(2){background:#48213B!important}.model-eventos .preview-color i:nth-child(3){background:#F8D5E3!important}
+.gallery-card.model-vehiculos{--model-accent:#2155E0;--model-ink:#171E2D;--model-soft:#F7F9FC;--accent:#2155E0;--ink:#171E2D;--soft:#F7F9FC}
+.model-vehiculos .preview-color i:nth-child(1){background:#2155E0!important}.model-vehiculos .preview-color i:nth-child(2){background:#171E2D!important}.model-vehiculos .preview-color i:nth-child(3){background:#D5E5FF!important}
+.gallery-card.model-tallermecanico{--model-accent:#E74529;--model-ink:#252635;--model-soft:#F9FAFC;--accent:#E74529;--ink:#252635;--soft:#F9FAFC}
+.model-tallermecanico .preview-color i:nth-child(1){background:#E74529!important}.model-tallermecanico .preview-color i:nth-child(2){background:#252635!important}.model-tallermecanico .preview-color i:nth-child(3){background:#FFE5D5!important}
+.gallery-card.model-repuestos{--model-accent:#E13346;--model-ink:#262638;--model-soft:#F9FAFC;--accent:#E13346;--ink:#262638;--soft:#F9FAFC}
+.model-repuestos .preview-color i:nth-child(1){background:#E13346!important}.model-repuestos .preview-color i:nth-child(2){background:#262638!important}.model-repuestos .preview-color i:nth-child(3){background:#FFE1E2!important}
+.gallery-card.model-alquilervehiculos{--model-accent:#205ADD;--model-ink:#162D5C;--model-soft:#F8FAFF;--accent:#205ADD;--ink:#162D5C;--soft:#F8FAFF}
+.model-alquilervehiculos .preview-color i:nth-child(1){background:#205ADD!important}.model-alquilervehiculos .preview-color i:nth-child(2){background:#162D5C!important}.model-alquilervehiculos .preview-color i:nth-child(3){background:#DEE9FF!important}

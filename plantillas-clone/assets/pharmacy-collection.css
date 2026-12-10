@@ -1,0 +1,253 @@
+/* ECN / FARMACIA — independently art-directed storefronts, built from real catalog data. */
+body[data-pharmacy]{--ph-ink:var(--st-ink);--ph-accent:var(--st-accent);--ph-soft:var(--st-hero-bg);--ph-line:var(--st-card-border);--ph-page:var(--st-page-bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--ph-page);color:var(--ph-ink)}
+body[data-pharmacy] *,body[data-pharmacy] *:before,body[data-pharmacy] *:after{box-sizing:border-box}
+body[data-pharmacy] .ph-wrap{width:min(1440px,calc(100% - 64px));margin-inline:auto;min-width:0}
+body[data-pharmacy] .market-main{width:min(1440px,calc(100% - 64px));padding:22px 0 64px;gap:25px;max-width:none}
+body[data-pharmacy] .ph-top{background:var(--st-top-bg);color:var(--st-top-text);font-size:10px;letter-spacing:.055em}
+.ph-top .ph-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
+.ph-top a{color:inherit;text-decoration:none;font-weight:650;white-space:nowrap}
+.ph-top span{opacity:.88;font-size:10px;font-weight:700}
+.ph-header{background:var(--st-header-bg);color:var(--st-header-text);border-bottom:1px solid var(--ph-line)}
+.ph-header-row{min-height:var(--st-header-height);display:grid;grid-template-columns:auto minmax(160px,1fr) auto;align-items:center;gap:28px;padding-block:12px}
+body[data-pharmacy] .ph-header .brand{min-width:0;max-width:300px;display:flex;align-items:center;gap:11px;color:var(--st-header-text);text-decoration:none}
+body[data-pharmacy] .ph-header .brand-icon{flex:none;width:var(--st-logo-width);height:var(--st-logo-height);background:var(--st-logo-color);color:var(--st-logo-text);border-radius:5px;display:grid;place-items:center}
+body[data-pharmacy] .ph-header .brand-icon svg{width:28px;height:28px}
+body[data-pharmacy] .ph-header .brand-name{font-size:var(--st-brand-size);font-weight:820;line-height:1.05;letter-spacing:-.04em;overflow-wrap:anywhere}
+body[data-pharmacy] .ph-header .brand-name small{font:650 9px/1.4 system-ui;letter-spacing:.09em;margin-top:4px;display:block}
+.ph-search{border:1px solid var(--st-search-border);border-radius:5px;min-width:0;display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;background:var(--st-search-bg);overflow:hidden;height:48px}
+.ph-search-label{display:grid;place-items:center;color:var(--ph-accent)}
+.ph-search-label svg{width:20px;height:20px}
+.ph-search input{width:100%;min-width:0;border:0;background:transparent;outline:0;padding:10px 2px;font:500 14px system-ui;color:var(--ph-ink)}
+.ph-search:focus-within{outline:2px solid var(--ph-accent);outline-offset:2px}
+.ph-search button{height:100%;border:0;background:var(--st-impact-search-button-bg);color:var(--st-impact-search-button-text);font-weight:750;padding:0 20px;cursor:pointer;font-size:13px}
+.ph-header-actions{display:flex;align-items:center;gap:9px;flex:none}
+.ph-header-actions a,.ph-header-actions button{color:var(--st-header-text);text-decoration:none}
+.ph-contact{display:flex;align-items:center;font:600 12px system-ui;gap:7px;padding:9px 5px;white-space:nowrap}
+.ph-header .ph-share,.ph-header .ph-cart{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;min-height:43px;border:1px solid var(--ph-line);border-radius:4px;background:transparent;color:var(--st-header-text);font:700 12px system-ui;white-space:nowrap;cursor:pointer}
+.ph-header .ph-share{padding:10px}
+.ph-header .ph-cart b{padding:4px;min-width:20px;min-height:20px;background:var(--ph-accent);color:#fff;border-radius:50%;font:700 10px/12px system-ui;text-align:center}
+.ph-header-actions svg{width:20px;height:20px;flex:none}
+.ph-nav{background:var(--st-nav-bg);border-bottom:1px solid var(--ph-line);color:var(--st-nav-text)}
+.ph-nav .ph-wrap{min-height:45px;display:flex;align-items:center;gap:clamp(12px,2vw,29px);overflow-x:auto;scrollbar-width:thin;white-space:nowrap}
+.ph-nav a{font-size:12px;text-decoration:none;color:inherit;font-weight:650;padding:13px 0;flex:none}
+.ph-nav a:hover{color:var(--ph-accent)}
+.ph-nav-catalog{display:flex;align-items:center;gap:8px;min-height:42px;padding-right:18px!important;border-right:1px solid var(--ph-line)}
+.ph-nav-catalog svg,.ph-nav-note svg{width:17px;height:17px}
+.ph-nav-note{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:11px;font-weight:650;flex:none}
+.ph-stage{position:relative;overflow:hidden;isolation:isolate;min-width:0;min-height:clamp(308px,32vw,465px);border-radius:var(--st-radius)}
+.ph-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;padding:clamp(22px,4.2vw,64px);color:var(--st-hero-title-color)}
+.ph-kicker{color:var(--st-hero-kicker-color);font-size:10px;font-weight:820;letter-spacing:.15em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.ph-kicker i{width:20px;height:2px;background:currentColor;flex:none}
+.ph-copy h1{font-size:clamp(40px,4.7vw,var(--st-hero-title-size));line-height:1.02;letter-spacing:-.055em;margin:17px 0 11px;font-weight:820;text-wrap:balance;max-width:14ch;overflow-wrap:break-word}
+.ph-copy p{font-size:clamp(13px,1.15vw,16px);font-weight:450;line-height:1.55;color:var(--st-hero-text-color);max-width:43ch;margin:0 0 23px}
+.ph-primary{background:var(--st-impact-hero-button-bg);color:var(--st-impact-hero-button-text);display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:14px 20px;min-height:46px;max-width:100%;text-decoration:none;font-size:13px;font-weight:780;border-radius:4px;cursor:pointer}
+.ph-primary:hover{filter:brightness(.93)}
+.ph-primary svg{width:18px;height:18px;flex:none}
+.ph-hero-photo{margin:0;position:relative;min-width:0;min-height:0;overflow:hidden}
+.ph-hero-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:var(--st-impact-photo-x,center) var(--st-impact-photo-y,50%);filter:brightness(var(--st-impact-brightness,100%)) saturate(var(--st-impact-saturation,100%))}
+.ph-chain-stage{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);background:var(--st-hero-bg)}
+.ph-chain-stage .ph-hero-photo{min-height:400px}
+.ph-cover-note{position:absolute;right:16px;bottom:16px;z-index:3;background:#fff;color:var(--ph-ink);font-size:10px;font-weight:750;letter-spacing:.08em;padding:9px 13px;display:flex;align-items:center;gap:10px}
+.ph-cover-note span{font-size:19px;color:var(--ph-accent);font-weight:800}
+.ph-market-stage{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(240px,1fr);gap:14px}
+.ph-market-main{background:var(--st-hero-bg);display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.ph-market-main .ph-hero-photo{position:absolute;inset:0;z-index:-2}
+.ph-market-main:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff0dcf5 0%,#fbe6cbf2 29%,#fbe6cba3 44%,#fbe6cb00 68%)}
+.ph-market-main .ph-copy{max-width:62%;min-height:360px;padding:clamp(22px,3.7vw,42px)}
+.ph-market-main .ph-copy h1{font-weight:900;line-height:.97;font-size:clamp(41px,4.9vw,66px)}
+.ph-market-rail{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px}
+.ph-mini{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr) 18px;gap:12px;align-items:center;padding:12px;background:var(--st-card-bg);color:var(--ph-ink);border:1px solid var(--ph-line);border-radius:5px;text-align:left;cursor:pointer;min-width:0}
+.ph-mini img{width:100%;aspect-ratio:1;object-fit:contain;background:#f6f7f7;border-radius:3px}
+.ph-mini span{min-width:0;display:flex;flex-direction:column;gap:7px}
+.ph-mini small{font-size:9px;letter-spacing:.07em;font-weight:750;color:var(--ph-accent)}
+.ph-mini b{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.ph-mini strong{font-size:22px;font-weight:850;letter-spacing:-.045em;white-space:normal}
+.ph-mini>svg{width:17px;height:17px;color:var(--ph-accent)}
+.ph-clinical-stage{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:26px;background:#fff;padding:21px}
+.ph-clinical-intro{display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--ph-accent);position:relative}
+.ph-clinical-intro .ph-copy{padding:32px clamp(22px,3vw,42px)}
+.ph-clinical-intro .ph-copy h1{font-weight:650;font-size:clamp(40px,5vw,64px);letter-spacing:-.065em}
+.ph-clinical-stamp{color:var(--ph-accent);padding:0 25px 16px 42px;font:700 10px/1.5 system-ui;letter-spacing:.12em;display:flex;align-items:center;gap:9px}
+.ph-clinical-stamp svg{width:17px;height:17px}
+.ph-clinical-visual{position:relative;min-height:352px;background:var(--st-hero-bg);padding:0 0 30px 0}
+.ph-clinical-visual .ph-hero-photo{height:100%;min-height:322px}
+.ph-clinical-caption{position:absolute;right:0;bottom:0;max-width:85%;background:#fff;padding:13px 17px;display:flex;align-items:center;gap:15px;border:1px solid var(--ph-line)}
+.ph-clinical-caption b{font-size:24px;font-weight:700;letter-spacing:-.07em}
+.ph-clinical-caption span{font-size:10px;line-height:1.3;color:#5b6d76}
+.ph-family-stage{display:grid;grid-template-columns:1.14fr .86fr;min-height:395px;background:var(--st-hero-bg);border-radius:5px}
+.ph-family-stage .ph-copy{padding:clamp(25px,4vw,50px);margin:20px 20px 20px -36px;align-self:center;background:#fbf6f1ef;border:1px solid #fff;box-shadow:0 9px 30px #44334d10}
+.ph-family-stage .ph-copy h1{font-family:Georgia,serif;font-size:clamp(38px,4.3vw,58px);font-weight:400;letter-spacing:-.05em}
+.ph-family-stage .ph-hero-photo{min-height:395px}
+.ph-family-label{position:absolute;left:17px;bottom:17px;background:#fff9;padding:9px 14px;font-size:11px;color:var(--ph-ink);font-weight:750;backdrop-filter:blur(9px)}
+.ph-derma-stage{background:var(--st-hero-bg);display:grid;grid-template-columns:1fr;min-height:430px}
+.ph-derma-stage .ph-hero-photo{position:absolute;inset:0;z-index:-2}
+.ph-derma-stage:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f9eee7fc 0%,#f9eee7ed 31%,#f9eee73a 65%,transparent 80%)}
+.ph-derma-stage .ph-copy{max-width:60%;min-height:400px;padding:44px 52px}
+.ph-derma-stage .ph-copy h1{font:400 clamp(42px,5.2vw,72px)/.99 Georgia,serif;letter-spacing:-.055em}
+.ph-derma-stage .ph-primary{background:var(--ph-ink);color:#fff;border-radius:0}
+.ph-derma-caption{position:absolute;right:20px;bottom:17px;background:#fff9;color:var(--ph-ink);padding:10px 13px;letter-spacing:.09em;font-size:10px;font-weight:700}
+.ph-express-stage{background:var(--st-hero-bg);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;min-height:440px}
+.ph-express-stage .ph-hero-photo{position:absolute;inset:0;z-index:-2}
+.ph-express-stage:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#112b49fa,#112b49e8 34%,#112b4988 57%,#112b4915)}
+.ph-express-stage .ph-copy{max-width:62%;padding:47px 52px}
+.ph-express-stage .ph-copy h1{font-weight:880}
+.ph-express-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#183c64d9;color:#fff;backdrop-filter:blur(12px);border-top:1px solid #acdbff44;z-index:2}
+.ph-express-ribbon span{display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 9px;font-size:12px;font-weight:650}
+.ph-express-ribbon span+span{border-left:1px solid #acdbff33}
+.ph-express-ribbon svg{width:18px;height:18px;color:#c7e9ff}
+.ph-departments header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:13px}
+.ph-eyebrow{font-size:10px;letter-spacing:.12em;font-weight:750;color:var(--ph-accent);display:block;margin-bottom:4px}
+.ph-departments h2{font-size:clamp(20px,2.1vw,28px);letter-spacing:-.045em;line-height:1.15;margin:0}
+.ph-departments header>a{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ph-accent);text-decoration:none;white-space:nowrap}
+.ph-departments header>a svg{width:16px;height:16px}
+.ph-cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.ph-cat-tile{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr) 15px;align-items:center;gap:9px;min-width:0;padding:9px;background:var(--st-impact-category-bg);border:1px solid var(--ph-line);border-radius:4px;color:var(--st-impact-category-text);text-decoration:none;min-height:91px}
+.ph-cat-tile:hover{border-color:var(--ph-accent)}
+.ph-cat-tile img{display:block;aspect-ratio:1;width:100%;object-fit:contain;border-radius:2px;background:#f3f5f5}
+.ph-cat-tile span{min-width:0;display:flex;flex-direction:column;gap:4px}
+.ph-cat-tile small{font-size:8px;font-weight:750;letter-spacing:.05em;color:var(--ph-accent)}
+.ph-cat-tile b{font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.ph-cat-tile em{font-style:normal;color:#6c7780;font-size:10px}
+.ph-cat-tile svg{width:15px;height:15px;color:var(--ph-accent)}
+body[data-pharmacy="family"] .ph-cat-tile{grid-template-columns:1fr 16px;align-items:start;padding:10px}
+body[data-pharmacy="family"] .ph-cat-tile img{grid-column:1/-1;aspect-ratio:16/8;height:auto;object-fit:contain}
+body[data-pharmacy="family"] .ph-cat-tile small{display:none}
+body[data-pharmacy="derma"] .ph-cat-tile{border:0;border-bottom:1px solid #d8c9bc;background:transparent;border-radius:0}
+body[data-pharmacy="derma"] .ph-departments h2{font-family:Georgia,serif;font-weight:400;font-size:30px}
+body[data-pharmacy="market"] .ph-cat-tile{border-top:3px solid var(--ph-accent)}
+body[data-pharmacy="express"] .ph-cat-tile{min-height:75px}
+.ph-editorial-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ph-editorial-strip .ph-mini{grid-template-columns:110px minmax(0,1fr) 18px;padding:12px 15px}
+.ph-notice{display:flex;align-items:center;gap:10px;background:#fff;border-left:3px solid var(--ph-accent);padding:10px 13px;font-size:11px;color:#52606a;line-height:1.45}
+.ph-notice svg{width:17px;height:17px;flex:none;color:var(--ph-accent)}
+.ph-notice b{color:var(--ph-ink)}
+body[data-pharmacy] .market-benefits{padding:12px!important;min-height:60px;background:var(--st-benefit-bg);border:1px solid var(--ph-line);border-radius:4px!important}
+body[data-pharmacy] .catalogue{padding:9px 0 0;min-width:0;margin:0}
+body[data-pharmacy] .market-section-head{margin:0 0 16px!important;padding:0 0 14px;border-bottom:1px solid var(--ph-line)}
+body[data-pharmacy] .market-section-head h2{font-weight:800;font-size:clamp(27px,3.1vw,43px);color:var(--st-impact-catalog-color);letter-spacing:-.05em;line-height:1.1}
+body[data-pharmacy="derma"] .market-section-head h2{font:400 clamp(30px,3.8vw,50px)/1.05 Georgia,serif;letter-spacing:-.04em}
+body[data-pharmacy] .market-section-head .market-kicker{color:var(--ph-accent);letter-spacing:.12em;font-size:10px}
+body[data-pharmacy] .filter-row{border:0;background:transparent;min-width:0;padding:0;gap:9px;margin:0 0 12px}
+body[data-pharmacy] .categories{min-width:0}
+body[data-pharmacy] .filter{border-radius:3px!important}
+body[data-pharmacy] #grid{display:grid!important;grid-template-columns:repeat(var(--ph-cols,var(--st-grid-cols,4)),minmax(0,1fr))!important;gap:15px!important;min-width:0}
+body[data-pharmacy] #grid article.ph-product{display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;overflow:hidden;padding:0!important;gap:0!important;border:1px solid var(--st-card-border)!important;border-radius:var(--st-card-radius)!important;background:var(--st-card-bg);color:var(--st-card-title-color);box-shadow:0 5px 18px #23384b08}
+body[data-pharmacy] #grid article[hidden]{display:none!important}
+.ph-product-photo{display:block;width:100%;min-width:0;position:relative;border:0;padding:0;aspect-ratio:1.25;overflow:hidden;background:var(--st-card-img-bg);cursor:pointer}
+.ph-product-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .2s}
+.ph-product-photo:hover img{transform:scale(1.04)}
+.ph-product-photo:focus-visible{outline:2px solid var(--ph-accent);outline-offset:-2px}
+.ph-badge{position:absolute;z-index:2;left:9px;top:9px;font-size:11px;font-weight:800;padding:5px 8px;border-radius:3px;background:var(--st-card-badge-bg);color:var(--st-card-badge-text)}
+.ph-badge.ph-sold{background:#4d5662;color:white}
+.ph-view{position:absolute;right:8px;bottom:8px;background:#fffffff0;color:var(--ph-ink);display:grid;place-items:center;width:30px;height:30px;border:1px solid #dce3e8;border-radius:3px}
+.ph-view svg{width:15px;height:15px}
+.ph-product-info{display:flex;flex:1;flex-direction:column;gap:7px;min-width:0;padding:13px}
+.ph-product-cat{font-size:10px;font-weight:760;letter-spacing:.06em;text-transform:uppercase;color:var(--ph-accent);overflow-wrap:anywhere}
+.ph-product-title{border:0;background:none;padding:0;text-align:left;color:var(--st-card-title-color);cursor:pointer;min-width:0}
+.ph-product-title h3{font-size:var(--st-product-title-size);font-weight:720;line-height:1.3;letter-spacing:-.02em;margin:0;min-height:2.6em;overflow-wrap:anywhere}
+.ph-prices{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto}
+.ph-prices b{font:790 var(--st-product-price-size)/1.1 system-ui;color:var(--st-card-price-color);letter-spacing:-.04em;white-space:nowrap}
+.ph-prices s{font-size:11px;color:#7e8891}
+.ph-stock{display:flex;align-items:center;gap:5px;color:#567563;font-size:10px}
+.ph-stock i{width:6px;height:6px;background:#4c8860;border-radius:50%;flex:none}.ph-stock.ph-out{color:#91605c}.ph-stock.ph-out i{background:#a45b57}
+.ph-add{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:41px;padding:9px 5px;border:1px solid var(--st-card-btn-border);color:var(--st-card-btn-color);background:var(--st-card-btn-bg);font:750 12px/1.25 system-ui;border-radius:3px;cursor:pointer;min-width:0}
+.ph-add svg{width:16px;height:16px;flex:none}.ph-add:disabled{opacity:.42;cursor:not-allowed}
+body[data-pharmacy="market"] .ph-product{border-top:3px solid var(--ph-accent)!important}
+body[data-pharmacy="clinical"] .ph-product-photo{aspect-ratio:1.36;background:#fff}
+body[data-pharmacy="clinical"] .ph-product-info{border-top:1px solid var(--ph-line)}
+body[data-pharmacy="clinical"] .ph-add{background:#fff;color:var(--ph-accent)}
+body[data-pharmacy="family"] .ph-product{padding:9px!important;border-radius:8px!important}
+body[data-pharmacy="family"] .ph-product-photo{border-radius:4px;background:#faf5f1}
+body[data-pharmacy="family"] .ph-product-title h3{font-weight:700}
+body[data-pharmacy="derma"] .ph-product-photo{aspect-ratio:1.4;background:#f5efea}
+body[data-pharmacy="derma"] .ph-product-title h3{font:400 22px/1.18 Georgia,serif;min-height:2.35em}
+body[data-pharmacy="derma"] .ph-product-info{padding:18px}
+body[data-pharmacy="derma"] .ph-add{background:var(--ph-ink);border-color:var(--ph-ink);color:white;border-radius:0}
+body[data-pharmacy="express"] .ph-product-photo{aspect-ratio:1.42}
+body[data-pharmacy="express"] .ph-add{border-radius:3px}
+body[data-pharmacy] .ph-header .brand-icon img[data-theme-asset=logo]{object-fit:contain}
+body[data-pharmacy] .ph-header svg{vertical-align:middle}
+@media(max-width:1120px){
+ body[data-pharmacy] .ph-wrap,body[data-pharmacy] .market-main{width:calc(100% - 46px)}
+ .ph-header-row{gap:15px}.ph-contact span{display:none}
+ body[data-pharmacy="market"] #grid{--ph-cols:4}
+ .ph-nav .ph-wrap{gap:19px}.ph-nav-note{display:none}
+ .ph-cat-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+ .ph-market-stage{grid-template-columns:minmax(0,2fr) minmax(200px,1fr)}
+ .ph-clinical-stage{gap:15px}
+}
+@media(max-width:900px){
+ body[data-pharmacy] #grid{--ph-cols:3}
+ body[data-pharmacy="market"] #grid{--ph-cols:3}
+ .ph-header-row{grid-template-columns:auto minmax(100px,1fr) auto}
+ .ph-header .ph-cart>span,.ph-contact{display:none}
+ .ph-market-main .ph-copy{max-width:85%}
+ .ph-market-main:after{background:linear-gradient(90deg,#fff0dcff,#fbe6cba8 56%,#fbe6cb00)}
+ .ph-copy h1{font-size:clamp(36px,5.7vw,56px)}
+ .ph-family-stage .ph-copy{margin-left:-22px}
+}
+@media(max-width:740px){
+ body[data-pharmacy] .ph-wrap,body[data-pharmacy] .market-main{width:calc(100% - 28px)}
+ body[data-pharmacy] .market-main{padding:14px 0 84px;gap:18px}
+ .ph-top .ph-wrap{min-height:25px}.ph-top span{display:none}.ph-top a{font-size:9px}
+ .ph-header-row{min-height:auto;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:8px;padding:10px 0}
+ body[data-pharmacy] .ph-header .brand-icon{width:var(--st-logo-width-m);height:var(--st-logo-height-m)}
+ body[data-pharmacy] .ph-header .brand-icon svg{width:23px;height:23px}
+ body[data-pharmacy] .ph-header .brand{gap:7px}.ph-header .brand-name{font-size:var(--st-brand-size-m)!important}.ph-header .brand-name small{font-size:8px!important;letter-spacing:.05em!important}
+ .ph-header-actions{gap:5px;grid-column:2;grid-row:1}.ph-header .ph-share,.ph-header .ph-cart{padding:7px;min-height:34px}.ph-header-actions svg{width:17px;height:17px}
+ .ph-search{grid-column:1/-1;grid-row:2;height:42px;grid-template-columns:34px minmax(0,1fr) auto}
+ .ph-search input{font-size:13px}.ph-search button{font-size:11px;padding:0 14px}
+ .ph-nav .ph-wrap{min-height:37px;gap:16px}.ph-nav a{padding:9px 0;font-size:11px}.ph-nav-catalog{min-height:36px;padding-right:12px!important}
+ .ph-stage{min-height:0;border-radius:4px}
+ .ph-copy{padding:24px 20px 25px}.ph-copy h1{font-size:clamp(34px,8.7vw,46px);line-height:1.04;margin:10px 0 9px;max-width:20ch}
+ .ph-copy p{font-size:13px;line-height:1.5;margin:0 0 16px}.ph-primary{padding:10px 14px;min-height:41px;font-size:12px;gap:12px}
+ .ph-kicker{font-size:9px;letter-spacing:.08em}
+ .ph-chain-stage{display:flex;flex-direction:column}.ph-chain-stage .ph-hero-photo{min-height:0;aspect-ratio:16/9}
+ .ph-cover-note{right:9px;bottom:9px;font-size:8px;padding:5px 8px}.ph-cover-note span{font-size:14px}
+ .ph-market-stage{display:flex;flex-direction:column;gap:9px}
+ .ph-market-main{display:flex;flex-direction:column;background:var(--st-hero-bg)}
+ .ph-market-main .ph-copy{max-width:none;width:100%;min-height:0;padding:23px 19px}
+ .ph-market-main .ph-copy h1{font-size:clamp(36px,9.5vw,46px)}
+ .ph-market-main .ph-hero-photo{position:relative;inset:auto;order:2;aspect-ratio:16/8.5;width:100%}
+ .ph-market-main:after{display:none}
+ .ph-market-rail{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:8px}
+ .ph-mini{grid-template-columns:42px minmax(0,1fr);gap:6px;padding:8px}.ph-mini span{gap:4px}.ph-mini small{font-size:8px}.ph-mini b{font-size:11px}.ph-mini strong{font-size:14px}.ph-mini>svg{display:none}
+ .ph-clinical-stage{display:flex;flex-direction:column;gap:11px;padding:10px}
+ .ph-clinical-intro .ph-copy{padding:20px 17px 12px}.ph-clinical-intro .ph-copy h1{font-size:clamp(37px,9.4vw,49px)}
+ .ph-clinical-stamp{padding:0 17px 12px;font-size:8px}
+ .ph-clinical-visual{min-height:0;height:auto;padding-bottom:13px}.ph-clinical-visual .ph-hero-photo{min-height:0;aspect-ratio:16/9;height:auto}
+ .ph-clinical-caption{padding:7px 10px;gap:9px}.ph-clinical-caption b{font-size:17px}.ph-clinical-caption span{font-size:8px}
+ .ph-family-stage{display:flex;flex-direction:column;min-height:0}
+ .ph-family-stage .ph-hero-photo{min-height:0;aspect-ratio:16/9}
+ .ph-family-stage .ph-copy{margin:-19px 11px 11px;padding:20px 16px;align-self:stretch}
+ .ph-family-stage .ph-copy h1{font-size:clamp(35px,9vw,48px)}
+ .ph-family-label{display:none}
+ .ph-derma-stage{display:flex;flex-direction:column;min-height:0}
+ .ph-derma-stage .ph-copy{max-width:none;min-height:0;padding:24px 20px;text-align:left}
+ .ph-derma-stage .ph-copy h1{font-size:clamp(37px,9.5vw,50px);line-height:1.02}
+ .ph-derma-stage .ph-hero-photo{position:relative;inset:auto;aspect-ratio:16/9;order:2}
+ .ph-derma-stage:after{display:none}.ph-derma-caption{font-size:8px;padding:6px;bottom:8px;right:8px}
+ .ph-express-stage{min-height:0}.ph-express-stage .ph-copy{max-width:none;padding:27px 21px;min-height:288px}
+ .ph-express-stage:after{background:linear-gradient(90deg,#112b49f0,#112b49bc 48%,#112b4975)}
+ .ph-express-ribbon span{padding:8px 5px;flex-direction:column;text-align:center;font-size:9px;gap:5px;line-height:1.3}
+ .ph-express-ribbon svg{width:16px;height:16px}
+ .ph-departments h2{font-size:23px}.ph-eyebrow{font-size:9px}.ph-departments header>a{font-size:11px}
+ .ph-cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .ph-cat-tile{padding:7px;min-height:70px;grid-template-columns:42px minmax(0,1fr) 12px;gap:5px}.ph-cat-tile b{font-size:11px}.ph-cat-tile small{display:none}.ph-cat-tile em{font-size:9px}.ph-cat-tile svg{width:13px;height:13px}
+ body[data-pharmacy="family"] .ph-cat-tile img{aspect-ratio:16/8}
+ .ph-editorial-strip{gap:7px}.ph-editorial-strip .ph-mini{grid-template-columns:48px minmax(0,1fr);padding:7px;gap:5px}
+ .ph-notice{font-size:10px;padding:8px 10px}
+ body[data-pharmacy] .market-benefits{padding:8px!important}
+ body[data-pharmacy] .market-section-head h2{font-size:29px}
+ body[data-pharmacy] .market-section-head{padding-bottom:11px!important}
+ body[data-pharmacy] #grid,body[data-pharmacy="market"] #grid,body[data-pharmacy="derma"] #grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .ph-product-photo{aspect-ratio:1.12}
+ .ph-product-info{padding:10px;gap:6px}
+ .ph-product-cat{font-size:9px}.ph-product-title h3{font-size:var(--st-product-title-size-m);min-height:2.6em;line-height:1.3}
+ .ph-prices{gap:4px}.ph-prices b{font-size:var(--st-product-price-size-m)}.ph-prices s{font-size:9px}
+ .ph-stock{font-size:9px}.ph-add{font-size:11px;min-height:37px;gap:5px;padding:7px 4px}.ph-add svg{width:13px;height:13px}
+ .ph-view{width:25px;height:25px}.ph-badge{left:5px;top:5px;font-size:10px;padding:3px 6px}
+ body[data-pharmacy="derma"] .ph-product-title h3{font-size:16px;min-height:2.4em}body[data-pharmacy="derma"] .ph-product-info{padding:10px}
+ body[data-pharmacy="family"] .ph-product{padding:5px!important}
+}
+@media(prefers-reduced-motion:reduce){.ph-product-photo img{transition:none}}

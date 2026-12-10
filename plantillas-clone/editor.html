@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de plantillas · ECN Commerce</title>
+<style>
+  :root{
+    --bg:#eef2f7; --panel:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --accent:#4f46e5; --accent-2:#6366f1; --ok:#059669; --warn:#d97706; --danger:#dc2626;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:inherit;text-decoration:none}
+
+  .topbar{height:64px;display:flex;align-items:center;gap:14px;padding:0 18px;background:#0f172a;color:#fff;position:sticky;top:0;z-index:20}
+  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#4f46e5);display:grid;place-items:center;font-weight:900;letter-spacing:-.06em;font-size:19px}
+  .title{font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .title small{display:block;font-weight:500;font-size:10px;color:#94a3b8;letter-spacing:.14em}
+  .grow{flex:1}
+  .picker{display:flex;align-items:center;gap:8px;background:#1e293b;border:1px solid #334155;border-radius:9px;padding:0 10px;height:38px}
+  .picker span{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em}
+  .picker select{background:transparent;border:0;outline:0;color:#fff;font-weight:600;max-width:190px}
+  .picker select option{color:#0f172a}
+  .btn{height:38px;padding:0 14px;border-radius:9px;border:1px solid transparent;font-weight:650;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:.15s}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:#4338ca}
+  .btn.primary:disabled{opacity:.45;cursor:not-allowed}
+  .btn.ghost{background:#1e293b;border-color:#334155;color:#e2e8f0}
+  .btn.ghost:hover{background:#273449}
+  .btn.small{height:31px;padding:0 10px;font-size:12px;border-radius:7px}
+  .btn.danger{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+  .status{font-size:12px;color:#94a3b8;min-width:130px;text-align:right}
+  .status.dirty{color:#fbbf24}
+  .status.ok{color:#34d399}
+
+  .layout{display:grid;grid-template-columns:500px minmax(0,1fr);height:calc(100vh - 64px)}
+  .panel{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .tabs{display:flex;gap:2px;padding:8px 8px 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{border:0;background:none;padding:10px 11px;font-size:12.5px;font-weight:650;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;border-radius:7px 7px 0 0}
+  .tabs button:hover{background:#f8fafc;color:var(--ink)}
+  .tabs button.active{color:var(--accent);border-bottom-color:var(--accent);background:#eef2ff}
+  .tabBody{flex:1;overflow-y:auto;padding:16px;min-height:0}
+  .tab{display:none}
+  .tab.active{display:block}
+
+  h3.group{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin:20px 0 9px}
+  h3.group:first-child{margin-top:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .field>span{font-size:11.5px;font-weight:650;color:#475569}
+  .field small{font-size:10.5px;color:#94a3b8;font-weight:400}
+  input[type=text],input[type=url],input[type=number],select,textarea{
+    width:100%;border:1px solid #dbe2ea;background:#fff;border-radius:8px;padding:8px 10px;outline:0;transition:.15s;min-width:0
+  }
+  input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #4f46e51a}
+  textarea{resize:vertical;min-height:64px;line-height:1.45}
+  input[type=color]{width:38px;height:34px;padding:2px;border:1px solid #dbe2ea;border-radius:7px;background:#fff}
+  .row-inline{display:flex;gap:7px;align-items:center}
+  .row-inline input[type=text]{flex:1}
+  .hint{font-size:11.5px;color:var(--muted);background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:12px}
+  .hint b{color:#334155}
+
+  details{border:1px solid var(--line);border-radius:9px;margin-bottom:8px;background:#fff;overflow:hidden}
+  details>summary{padding:10px 12px;cursor:pointer;font-weight:650;font-size:12.5px;display:flex;align-items:center;gap:7px;list-style:none;user-select:none}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::before{content:"▸";color:#94a3b8;font-size:11px;transition:.15s}
+  details[open]>summary::before{transform:rotate(90deg)}
+  details>summary .count{margin-left:auto;font-size:10.5px;color:#94a3b8;font-weight:500;background:#f1f5f9;border-radius:20px;padding:2px 7px}
+  .rows{padding:4px 12px 12px}
+  .theme-row{display:grid;grid-template-columns:1fr 128px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid #f1f5f9}
+  .theme-row:first-child{border-top:0}
+  .theme-row label{font-size:11.5px;color:#475569;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .theme-row .ctl{display:flex;gap:5px}
+  .theme-row .ctl input[type=text]{padding:5px 7px;font-size:11.5px}
+
+  .product{border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:9px;background:#fff}
+  .product .head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .product .head b{font-size:12px;color:#334155}
+  .product .head .id{font-size:10.5px;color:#94a3b8;background:#f1f5f9;padding:1px 6px;border-radius:20px}
+  .product .head .sp{flex:1}
+  .product .fields{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .product .fields .full{grid-column:1/-1}
+  .product .fields input,.product .fields textarea{padding:6px 8px;font-size:12px}
+  .product .fields .field{margin:0;gap:3px}
+  .product .fields .field>span{font-size:10px;color:#94a3b8;font-weight:600}
+
+  .addbar{display:flex;gap:8px;margin:12px 0 4px}
+  .empty{color:#94a3b8;font-size:12px;text-align:center;padding:20px 0}
+
+  .previewWrap{position:relative;min-width:0;display:flex;flex-direction:column;background:#cbd5e1}
+  .previewBar{height:40px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#1e293b;color:#cbd5e1;font-size:11.5px}
+  .previewBar b{color:#fff;font-weight:650}
+  .previewBar .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e26}
+  .previewBar .sp{flex:1}
+  #preview{flex:1;border:0;width:100%;background:#fff;min-height:0}
+
+  .toast{position:fixed;bottom:18px;right:18px;background:#0f172a;color:#fff;padding:11px 16px;border-radius:9px;font-size:12.5px;box-shadow:0 12px 30px #0f172a33;opacity:0;transform:translateY(8px);transition:.2s;z-index:50;pointer-events:none}
+  .toast.show{opacity:1;transform:none}
+  .toast.err{background:#b91c1c}
+
+  .empty-state{display:grid;place-items:center;height:100%;color:#64748b;font-size:13px}
+
+  @media(max-width:980px){
+    .layout{grid-template-columns:1fr;grid-template-rows:minmax(0,52vh) minmax(0,1fr)}
+    .panel{border-right:0;border-bottom:1px solid var(--line)}
+    .previewWrap{min-height:340px}
+    .title small{display:none}
+    .status{display:none}
+  }
+  @media(max-width:560px){
+    .topbar{gap:8px;padding:0 10px}
+    .picker span{display:none}
+    .picker select{max-width:110px}
+    .btn.ghost{display:none}
+    .btn.primary{padding:0 10px}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">E<span style="color:#c7d2fe">.</span></div>
+  <div class="title">Editor de plantillas<small>ECN COMMERCE</small></div>
+  <div class="grow"></div>
+  <label class="picker"><span>Plantilla</span><select id="modelSelect"></select></label>
+  <a id="openSite" class="btn ghost" target="_blank" rel="noopener">Abrir sitio ↗</a>
+  <span id="status" class="status">Cargando…</span>
+  <button id="saveBtn" class="btn primary" disabled>Guardar cambios</button>
+</header>
+
+<main class="layout">
+  <aside class="panel">
+    <nav class="tabs" id="tabs">
+      <button data-tab="textos" class="active">Textos</button>
+      <button data-tab="diseno">Diseño</button>
+      <button data-tab="productos">Productos</button>
+      <button data-tab="imagenes">Imágenes</button>
+      <button data-tab="json">JSON</button>
+    </nav>
+    <div class="tabBody" id="tabBody">
+      <section class="tab active" id="tab-textos"></section>
+      <section class="tab" id="tab-diseno"></section>
+      <section class="tab" id="tab-productos"></section>
+      <section class="tab" id="tab-imagenes"></section>
+      <section class="tab" id="tab-json"></section>
+    </div>
+  </aside>
+
+  <section class="previewWrap">
+    <div class="previewBar"><i class="dot"></i><b>Vista previa en vivo</b><span class="sp"></span><span id="previewInfo"></span><button id="previewReload" class="btn small ghost" style="height:26px;padding:0 9px">Recargar</button></div>
+    <iframe id="preview" title="Vista previa de la plantilla"></iframe>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+'use strict';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const state = {
+  id: null,
+  doc: null,
+  data: null,
+  theme: { before: '', vars: [], after: '' },
+  original: new Map(),
+  dirty: false,
+  previewTimer: null,
+  toastTimer: null
+};
+
+const KNOWN_TEXTS = [
+  ['setting_name','Nombre del negocio'],
+  ['brand_mark','Inicial del logo'],
+  ['brand_subtitle','Subtítulo / rubro'],
+  ['hero_kicker','Texto superior de portada'],
+  ['setting_tagline','Titular de portada'],
+  ['setting_description','Descripción de portada'],
+  ['hero_cta','Botón de portada'],
+  ['catalog_kicker','Texto superior del catálogo'],
+  ['catalog_title','Título del catálogo'],
+  ['catalog_desc','Descripción del catálogo'],
+  ['catalog_all','Enlace “ver todos”'],
+  ['filter_all','Filtro “todos”'],
+  ['filter_offers','Filtro de ofertas'],
+  ['sort_label','Etiqueta de orden'],
+  ['product_add_label','Botón agregar al carrito'],
+  ['cart_label','Etiqueta del carrito'],
+  ['search_label','Botón de búsqueda'],
+  ['search_placeholder','Placeholder del buscador'],
+  ['nav_products','Enlace “todos los productos”'],
+  ['benefit1_title','Beneficio 1 · título'],
+  ['benefit1_desc','Beneficio 1 · detalle'],
+  ['benefit2_title','Beneficio 2 · título'],
+  ['benefit2_desc','Beneficio 2 · detalle'],
+  ['benefit3_title','Beneficio 3 · título'],
+  ['benefit3_desc','Beneficio 3 · detalle'],
+  ['benefit4_title','Beneficio 4 · título'],
+  ['benefit4_desc','Beneficio 4 · detalle'],
+  ['admin_label','Texto de administración']
+];
+
+const TEXT_GROUPS = [
+  ['Identidad', ['setting_name','brand_mark','brand_subtitle']],
+  ['Portada', ['hero_kicker','setting_tagline','setting_description','hero_cta']],
+  ['Catálogo', ['catalog_kicker','catalog_title','catalog_desc','catalog_all','filter_all','filter_offers','sort_label','product_add_label']],
+  ['Beneficios', ['benefit1_title','benefit1_desc','benefit2_title','benefit2_desc','benefit3_title','benefit3_desc','benefit4_title','benefit4_desc']],
+  ['Navegación y buscador', ['nav_products','cart_label','search_label','search_placeholder','admin_label']]
+];
+
+/* ---------------- Utilidades ---------------- */
+
+function toast(msg, err){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.toggle('err', !!err);
+  t.classList.add('show');
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function setStatus(text, cls){
+  const s = $('#status');
+  s.textContent = text;
+  s.className = 'status' + (cls ? ' ' + cls : '');
+}
+
+function markDirty(){
+  state.dirty = true;
+  $('#saveBtn').disabled = false;
+  setStatus('Cambios sin guardar', 'dirty');
+}
+
+function updateDirty(){
+  $('#saveBtn').disabled = !state.dirty;
+  setStatus(state.dirty ? 'Cambios sin guardar' : 'Todo guardado', state.dirty ? 'dirty' : 'ok');
+}
+
+function serializeDoc(doc){
+  return '<!doctype html>\n' + doc.documentElement.outerHTML;
+}
+
+function readStoreData(doc){
+  const node = doc.getElementById('store-data');
+  if (!node) return null;
+  try { return JSON.parse(node.textContent); } catch { return null; }
+}
+
+function parseTheme(css){
+  const idx = css.indexOf(':root');
+  if (idx < 0) return { before: css, vars: [], after: '' };
+  const open = css.indexOf('{', idx);
+  const close = css.indexOf('}', open);
+  if (open < 0 || close < 0) return { before: css, vars: [], after: '' };
+  const body = css.slice(open + 1, close);
+  const vars = [];
+  body.split(';').forEach(part => {
+    const m = part.match(/^\s*(--[\w-]+)\s*:\s*([\s\S]*?)\s*$/);
+    if (m) vars.push([m[1], m[2]]);
+  });
+  return { before: css.slice(0, idx), vars, after: css.slice(close + 1) };
+}
+
+function themeCss(){
+  const body = state.theme.vars.map(([k, v]) => '  ' + k + ':' + v + ';').join('\n');
+  return state.theme.before + ':root{\n' + body + '\n}' + state.theme.after;
+}
+
+function getVar(name){
+  const hit = state.theme.vars.find(v => v[0] === name);
+  return hit ? hit[1] : '';
+}
+
+function setVar(name, value){
+  const hit = state.theme.vars.find(v => v[0] === name);
+  if (hit) hit[1] = value;
+}
+
+function snapshot(p){
+  return {
+    name: p.name || '',
+    price: Number(p.price) || 0,
+    old: Number(p.old) || 0,
+    image: p.image || ''
+  };
+}
+
+function money(n){
+  const cur = (state.data && state.data.currency) || 'S/';
+  return cur + ' ' + Number(n || 0).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+/* ---------------- Carga ---------------- */
+
+async function boot(){
+  try {
+    const r = await fetch('api/modelos');
+    const j = await r.json();
+    const models = j.modelos || [];
+    if (!models.length) throw new Error('No hay modelos');
+    $('#modelSelect').innerHTML = models.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join('');
+    const saved = localStorage.getItem('ecn-editor-model');
+    if (saved && models.includes(saved)) $('#modelSelect').value = saved;
+    await loadModel($('#modelSelect').value);
+  } catch (e) {
+    setStatus('Error al cargar');
+    toast('No se pudo conectar con el servidor local', true);
+    $('#tab-textos').innerHTML = '<div class="empty-state">Abre esta página desde <b>serve.ps1</b> (http://localhost:8099/editor.html).</div>';
+  }
+}
+
+async function loadModel(id){
+  if (state.dirty && !confirm('Hay cambios sin guardar en esta plantilla. ¿Descartarlos?')) {
+    $('#modelSelect').value = state.id;
+    return;
+  }
+  setStatus('Cargando…');
+  try {
+    const [html, css] = await Promise.all([
+      fetch('modelos/' + id + '/index.html').then(r => { if (!r.ok) throw new Error('HTML'); return r.text(); }),
+      fetch('assets/theme-' + id + '.css').then(r => r.ok ? r.text() : '').catch(() => '')
+    ]);
+    state.id = id;
+    state.doc = new DOMParser().parseFromString(html, 'text/html');
+    state.data = readStoreData(state.doc) || { name: '', whatsapp: '', currency: 'S/', products: [] };
+    if (!Array.isArray(state.data.products)) state.data.products = [];
+    state.data.products.forEach(p => {
+      p.price = Math.round((Number(p.price) || 0) * 100) / 100;
+      p.old = Math.round((Number(p.old) || 0) * 100) / 100;
+    });
+    state.theme = parseTheme(css || ':root{}');
+    state.original = new Map(state.data.products.map(p => [p.id, { name: p.name, price: p.price, old: p.old }]));
+    state.dirty = false;
+    localStorage.setItem('ecn-editor-model', id);
+    $('#openSite').href = 'modelos/' + id + '/index.html';
+
+    buildTexts();
+    buildDesign();
+    buildProducts();
+    buildImages();
+    buildJson();
+    updateDirty();
+    schedulePreview(true);
+    setStatus('Listo', 'ok');
+  } catch (e) {
+    setStatus('Error');
+    toast('No se pudo abrir la plantilla ' + id, true);
+  }
+}
+
+/* ---------------- Textos ---------------- */
+
+function collectTextKeys(){
+  const keys = new Map();
+  state.doc.querySelectorAll('[data-theme-text]').forEach(el => {
+    const k = el.getAttribute('data-theme-text');
+    if (k && !keys.has(k)) keys.set(k, el.textContent.trim());
+  });
+  return keys;
+}
+
+function friendly(key){
+  const known = KNOWN_TEXTS.find(x => x[0] === key);
+  if (known) return known[1];
+  return key.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+}
+
+function textField(key, label, value){
+  const isLong = value.length > 70;
+  return '<label class="field"><span>' + esc(label) + '</span>' +
+    (isLong
+      ? '<textarea data-text-key="' + esc(key) + '" rows="2">' + esc(value) + '</textarea>'
+      : '<input type="text" data-text-key="' + esc(key) + '" value="' + esc(value) + '">') +
+    '<small>' + esc(key) + '</small></label>';
+}
+
+function buildTexts(){
+  const values = collectTextKeys();
+  const used = new Set();
+  let html = '';
+
+  html += '<h3 class="group">Datos del negocio</h3>';
+  html += '<div class="grid2">';
+  html += '<label class="field"><span>Nombre</span><input type="text" data-biz="name" value="' + esc(state.data.name || '') + '"></label>';
+  html += '<label class="field"><span>Moneda</span><input type="text" data-biz="currency" value="' + esc(state.data.currency || 'S/') + '"></label>';
+  html += '</div>';
+  html += '<label class="field"><span>WhatsApp para pedidos</span><input type="text" data-biz="whatsapp" value="' + esc(state.data.whatsapp || '') + '" placeholder="51934442063"><small>Solo números: país + número, sin + ni espacios.</small></label>';
+
+  html += '<h3 class="group">Textos de la plantilla</h3>';
+  TEXT_GROUPS.forEach(([group, keys]) => {
+    const present = keys.filter(k => values.has(k));
+    if (!present.length) return;
+    present.forEach(k => used.add(k));
+    html += '<details open><summary>' + esc(group) + '<span class="count">' + present.length + '</span></summary><div class="rows">';
+    present.forEach(k => { html += textField(k, friendly(k), values.get(k) || ''); });
+    html += '</div></details>';
+  });
+
+  const rest = [...values.keys()].filter(k => !used.has(k)).sort();
+  if (rest.length){
+    html += '<details><summary>Otros textos<span class="count">' + rest.length + '</span></summary><div class="rows">';
+    rest.forEach(k => { html += textField(k, friendly(k), values.get(k) || ''); });
+    html += '</div></details>';
+  }
+
+  const title = state.doc.querySelector('title');
+  const desc = state.doc.querySelector('meta[name="description"]');
+  html += '<h3 class="group">SEO y compartir</h3>';
+  html += '<label class="field"><span>Título de la pestaña</span><input type="text" data-meta="title" value="' + esc(title ? title.textContent : '') + '"></label>';
+  html += '<label class="field"><span>Meta descripción</span><textarea data-meta="description" rows="2">' + esc(desc ? desc.getAttribute('content') : '') + '</textarea></label>';
+
+  $('#tab-textos').innerHTML = html;
+}
+
+/* ---------------- Diseño ---------------- */
+
+const BASE_VARS = new Set(['--st-accent','--st-ink','--st-muted','--st-page-bg','--st-button-text','--st-font','--st-page-width','--st-margin-x','--st-margin-m','--st-space-blocks','--st-radius','--st-text-size']);
+
+function themeGroup(name){
+  if (BASE_VARS.has(name)) return 'Base';
+  if (name.includes('logo') || name.includes('brand')) return 'Logo y marca';
+  if (name.includes('top')) return 'Barra superior';
+  if (name.includes('header')) return 'Cabecera';
+  if (name.includes('search')) return 'Buscador';
+  if (name.includes('nav')) return 'Navegación';
+  if (name.includes('hero')) return 'Portada (hero)';
+  if (name.includes('side')) return 'Promos laterales';
+  if (name.includes('benefit')) return 'Beneficios';
+  if (name.includes('filter')) return 'Filtros';
+  if (name.includes('catalog') || name.includes('grid')) return 'Catálogo';
+  if (name.includes('badge')) return 'Etiquetas';
+  if (name.includes('card') || name.includes('product')) return 'Tarjetas y productos';
+  if (name.includes('cart') || name.includes('checkout')) return 'Carrito y pago';
+  if (name.includes('detail')) return 'Ficha del producto';
+  if (name.includes('footer')) return 'Pie de página';
+  return 'Otros';
+}
+
+function isHex(v){ return /^#[0-9a-f]{6}$/i.test(v); }
+function isHex3(v){ return /^#[0-9a-f]{3}$/i.test(v); }
+
+function themeRow(name, value){
+  const label = name.replace(/^--st-/, '');
+  const hex = isHex(value) ? value : (isHex3(value) ? '#' + value[1] + value[1] + value[2] + value[2] + value[3] + value[3] : null);
+  return '<div class="theme-row" data-var-row="' + esc(name) + '">' +
+    '<label title="' + esc(name) + '">' + esc(label) + '</label>' +
+    '<div class="ctl">' +
+      (hex ? '<input type="color" data-var-color="' + esc(name) + '" value="' + hex + '">' : '') +
+      '<input type="text" data-var="' + esc(name) + '" value="' + esc(value) + '">' +
+    '</div></div>';
+}
+
+function buildDesign(){
+  const groups = new Map();
+  state.theme.vars.forEach(([name, value]) => {
+    const g = themeGroup(name);
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push([name, value]);
+  });
+  const order = ['Base','Logo y marca','Barra superior','Cabecera','Buscador','Navegación','Portada (hero)','Promos laterales','Beneficios','Catálogo','Filtros','Tarjetas y productos','Etiquetas','Carrito y pago','Ficha del producto','Pie de página','Otros'];
+
+  let html = '<div class="hint"><b>Todo el diseño en un solo lugar.</b> Cambia colores, tipografía, tamaños y radios. Los cambios se ven al instante en la vista previa.</div>';
+  html += '<label class="field"><span>Buscar variable</span><input type="text" id="themeSearch" placeholder="acento, hero, tipografía…"></label>';
+  order.forEach(g => {
+    const items = groups.get(g);
+    if (!items || !items.length) return;
+    html += '<details' + (g === 'Base' || g === 'Portada (hero)' ? ' open' : '') + '><summary>' + esc(g) + '<span class="count">' + items.length + '</span></summary><div class="rows">';
+    items.forEach(([name, value]) => { html += themeRow(name, value); });
+    html += '</div></details>';
+  });
+  $('#tab-diseno').innerHTML = html;
+}
+
+/* ---------------- Productos ---------------- */
+
+function productRow(p, i){
+  return '<div class="product" data-prod-row="' + i + '">' +
+    '<div class="head"><b>Producto ' + (i + 1) + '</b><span class="id">' + esc(p.id) + '</span><span class="sp"></span><button class="btn small danger" data-remove-prod="' + i + '">Eliminar</button></div>' +
+    '<div class="fields">' +
+      '<label class="field full"><span>Nombre</span><input type="text" data-prod="' + i + '" data-field="name" value="' + esc(p.name || '') + '"></label>' +
+      '<label class="field"><span>Categoría</span><input type="text" data-prod="' + i + '" data-field="category" value="' + esc(p.category || '') + '"></label>' +
+      '<label class="field"><span>Stock</span><input type="number" min="0" step="1" data-prod="' + i + '" data-field="stock" value="' + esc(p.stock ?? 0) + '"></label>' +
+      '<label class="field"><span>Precio</span><input type="number" min="0" step="0.01" data-prod="' + i + '" data-field="price" value="' + esc(p.price ?? 0) + '"></label>' +
+      '<label class="field"><span>Precio anterior (0 = sin oferta)</span><input type="number" min="0" step="0.01" data-prod="' + i + '" data-field="old" value="' + esc(p.old ?? 0) + '"></label>' +
+      '<label class="field full"><span>Imagen (URL o ruta)</span><input type="text" data-prod="' + i + '" data-field="image" value="' + esc(p.image || '') + '"></label>' +
+      '<label class="field full"><span>Descripción</span><textarea rows="2" data-prod="' + i + '" data-field="description">' + esc(p.description || '') + '</textarea></label>' +
+    '</div></div>';
+}
+
+function buildProducts(){
+  const list = state.data.products || [];
+  let html = '<div class="hint"><b>Productos del catálogo.</b> Se actualizan también las tarjetas visibles (nombre, precio, oferta, stock e imagen) y el carrito.</div>';
+  html += '<div id="productList">';
+  if (!list.length) html += '<div class="empty">Todavía no hay productos.</div>';
+  list.forEach((p, i) => { html += productRow(p, i); });
+  html += '</div>';
+  html += '<div class="addbar"><button class="btn small primary" id="addProduct">+ Añadir producto</button><button class="btn small ghost" id="syncProducts">Sincronizar tarjetas</button></div>';
+  $('#tab-productos').innerHTML = html;
+}
+
+function refreshProducts(){
+  buildProducts();
+}
+
+/* ---------------- Imágenes ---------------- */
+
+function imgValue(selector){
+  const el = state.doc.querySelector(selector);
+  return el ? (el.getAttribute('src') || '') : '';
+}
+
+function buildImages(){
+  const hero = imgValue('img[data-theme-asset="hero"]');
+  const logo = imgValue('img[data-theme-asset="logo"]');
+  const og = state.doc.querySelector('meta[property="og:image"]');
+  let html = '<div class="hint"><b>Imágenes principales.</b> Usa una URL o sube un archivo (se incrusta en la plantilla). Las fotos de producto se editan en la pestaña <b>Productos</b>.</div>';
+
+  html += '<h3 class="group">Portada (hero)</h3>';
+  html += '<label class="field"><span>URL de imagen</span><input type="text" data-img="hero" value="' + esc(hero) + '"></label>';
+  html += '<label class="field"><span>Subir archivo</span><input type="file" accept="image/*" data-upload="hero" style="font-size:12px"></label>';
+
+  html += '<h3 class="group">Logo</h3>';
+  html += '<label class="field"><span>URL de imagen</span><input type="text" data-img="logo" value="' + esc(logo) + '"></label>';
+  html += '<label class="field"><span>Subir archivo</span><input type="file" accept="image/*" data-upload="logo" style="font-size:12px"></label>';
+
+  html += '<h3 class="group">Imagen al compartir (og:image)</h3>';
+  html += '<label class="field"><span>URL</span><input type="text" data-img="og" value="' + esc(og ? og.getAttribute('content') : '') + '"></label>';
+  html += '<p class="hint">Recomendado: 1200 × 630 px. Las portadas de la galería están en <b>assets/cover-&lt;modelo&gt;.jpg</b>.</p>';
+
+  $('#tab-imagenes').innerHTML = html;
+}
+
+/* ---------------- JSON ---------------- */
+
+function buildJson(){
+  const html = '<div class="hint"><b>Control total.</b> Edita el JSON del catálogo o el CSS completo del tema. Úsalo solo si sabes lo que haces: se valida antes de aplicar.</div>' +
+    '<h3 class="group">store-data (productos y negocio)</h3>' +
+    '<textarea id="jsonData" rows="14" spellcheck="false" style="font:12px/1.5 Consolas,monospace">' + esc(JSON.stringify(state.data, null, 2)) + '</textarea>' +
+    '<div class="addbar"><button class="btn small primary" id="applyJson">Aplicar JSON</button></div>' +
+    '<h3 class="group">Tema (variables CSS)</h3>' +
+    '<textarea id="jsonTheme" rows="14" spellcheck="false" style="font:12px/1.5 Consolas,monospace">' + esc(themeCss()) + '</textarea>' +
+    '<div class="addbar"><button class="btn small primary" id="applyTheme">Aplicar tema</button></div>';
+  $('#tab-json').innerHTML = html;
+}
+
+/* ---------------- Sincronizar productos con las tarjetas ---------------- */
+
+function fmtLike(sample, n){
+  const dec = sample.split(/[.,]/)[1];
+  const digits = dec ? dec.length : 0;
+  let out = Number(n).toFixed(digits);
+  if (sample.includes(',')) {
+    const parts = out.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    out = parts.join('.');
+  }
+  return out;
+}
+
+function replaceNumberInCard(card, oldVal, newVal){
+  if (oldVal === newVal) return;
+  const leaves = [...card.querySelectorAll('*')].filter(el => !el.children.length && /\d/.test(el.textContent));
+  for (const el of leaves) {
+    const text = el.textContent;
+    const nums = text.match(/[\d][\d.,]*/g) || [];
+    if (!nums.some(x => Number(x.replace(/,/g, '')) === Number(oldVal))) continue;
+    el.textContent = text.replace(/[\d][\d.,]*/, m => fmtLike(m, newVal));
+    break;
+  }
+}
+
+function updateCard(card, p, old){
+  card.setAttribute('data-name', p.name || '');
+  card.setAttribute('data-category', p.category || '');
+  card.setAttribute('data-price', String(p.price ?? 0));
+  card.setAttribute('data-offer', Number(p.old) > 0 ? '1' : '0');
+
+  // nombre visible: reemplaza el texto antiguo donde aparezca
+  if (old && old.name && old.name !== p.name){
+    [...card.querySelectorAll('*')].forEach(el => {
+      if (!el.children.length && el.textContent.trim() === old.name) el.textContent = p.name;
+    });
+    card.querySelectorAll('[aria-label],[alt],[title]').forEach(el => {
+      ['aria-label','alt','title'].forEach(attr => {
+        const v = el.getAttribute(attr);
+        if (v && v.includes(old.name)) el.setAttribute(attr, v.split(old.name).join(p.name));
+      });
+    });
+  }
+
+  // precio con data-money
+  const moneyEls = [...card.querySelectorAll('[data-money]')];
+  const strong = moneyEls[0];
+  if (strong){
+    const prev = strong.textContent || '';
+    const tailMatch = prev.match(/^[^\d]*[\d.,]+([\s\S]*)$/);
+    strong.setAttribute('data-money', String(p.price ?? 0));
+    strong.textContent = money(p.price) + (tailMatch ? tailMatch[1] : '');
+  } else if (old && Number(old.price) !== Number(p.price)){
+    replaceNumberInCard(card, old.price, p.price);
+  }
+
+  // precio anterior
+  let del = card.querySelector('del[data-money]');
+  if (Number(p.old) > 0){
+    if (!del && strong && strong.parentElement){
+      del = state.doc.createElement('del');
+      del.setAttribute('data-money', String(p.old));
+      strong.parentElement.appendChild(del);
+    }
+    if (del){
+      del.setAttribute('data-money', String(p.old));
+      del.textContent = money(p.old);
+    }
+  } else if (del) {
+    del.remove();
+  }
+
+  // imagen: solo si el usuario cambió la URL de la foto
+  if (old && p.image !== old.image && p.image){
+    card.querySelectorAll('img').forEach(img => {
+      img.setAttribute('src', p.image);
+      img.removeAttribute('srcset');
+      img.hidden = false;
+    });
+  }
+
+  // stock visible
+  const stock = card.querySelector('[class*="stock"]');
+  if (stock && p.stock !== undefined && /\d/.test(stock.textContent)){
+    stock.textContent = stock.textContent.replace(/\d+/, String(p.stock));
+  }
+}
+
+function syncProductsToDoc(){
+  const doc = state.doc;
+  if (!doc || !state.data) return;
+
+  const script = doc.getElementById('store-data');
+  if (script) script.textContent = JSON.stringify(state.data).replace(/</g, '\\u003c');
+
+  const list = state.data.products || [];
+  const existing = new Map([...doc.querySelectorAll('article[data-id]')].map(c => [c.getAttribute('data-id'), c]));
+
+  for (const p of list){
+    let card = existing.get(p.id);
+    const old = state.original.get(p.id);
+    if (!card){
+      const cards = [...doc.querySelectorAll('article[data-id]')];
+      const last = cards[cards.length - 1];
+      if (!last) continue;
+      card = last.cloneNode(true);
+      const oldName = last.getAttribute('data-name') || '';
+      card.setAttribute('data-id', p.id);
+      card.setAttribute('data-name', p.name || '');
+      card.setAttribute('data-category', p.category || '');
+      card.setAttribute('data-price', String(p.price ?? 0));
+      card.setAttribute('data-offer', '0');
+      card.querySelectorAll('[data-detail]').forEach(el => {
+        el.setAttribute('data-detail', p.id);
+        const lbl = el.getAttribute('aria-label');
+        if (lbl) el.setAttribute('aria-label', lbl.replace(oldName, p.name));
+      });
+      card.querySelectorAll('[data-add]').forEach(el => el.setAttribute('data-add', p.id));
+      card.querySelectorAll('img').forEach(img => {
+        img.removeAttribute('srcset');
+        const alt = img.getAttribute('alt');
+        if (alt) img.setAttribute('alt', alt.replace(oldName, p.name));
+        if (!p.image) img.hidden = true;
+      });
+      // quitar rastros de oferta / stock del producto copiado
+      card.querySelectorAll('[data-theme-visible], del, [class*="badge"], [class*="discount"], [class*="offer"]').forEach(el => el.remove());
+      // nombre en el clon
+      const title = card.querySelector('h3, .product-title, .ec-job-title, .ph-product-name');
+      if (title) title.textContent = p.name;
+      [...card.querySelectorAll('*')].forEach(el => {
+        if (!el.children.length && oldName && el.textContent.trim() === oldName) el.textContent = p.name;
+      });
+      last.parentElement.appendChild(card);
+      existing.set(p.id, card);
+      updateCard(card, p, null);
+      continue;
+    }
+    updateCard(card, p, old);
+  }
+
+  const ids = new Set(list.map(p => p.id));
+  for (const [id, card] of existing){
+    if (!ids.has(id)) card.remove();
+  }
+}
+
+/* ---------------- Vista previa ---------------- */
+
+function schedulePreview(immediate){
+  clearTimeout(state.previewTimer);
+  state.previewTimer = setTimeout(renderPreview, immediate ? 30 : 500);
+}
+
+function renderPreview(){
+  if (!state.doc) return;
+  const html = serializeDoc(state.doc);
+  const clone = new DOMParser().parseFromString(html, 'text/html');
+
+  const link = [...clone.querySelectorAll('link[rel="stylesheet"]')].find(l => (l.getAttribute('href') || '').includes('theme-' + state.id + '.css'));
+  const style = clone.createElement('style');
+  style.setAttribute('data-editor-theme', '1');
+  style.textContent = themeCss();
+  if (link) link.replaceWith(style); else clone.head.appendChild(style);
+
+  const base = clone.createElement('base');
+  base.href = new URL('modelos/' + state.id + '/', location.href).href;
+  clone.head.prepend(base);
+
+  $('#preview').srcdoc = '<!doctype html>\n' + clone.documentElement.outerHTML;
+  $('#previewInfo').textContent = 'modelos/' + state.id + '/index.html';
+}
+
+/* ---------------- Guardar ---------------- */
+
+async function save(){
+  if (!state.doc || !state.id) return;
+  const html = serializeDoc(state.doc);
+  const tema = themeCss();
+  setStatus('Guardando…');
+  $('#saveBtn').disabled = true;
+  try {
+    const r = await fetch('api/guardar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ modelo: state.id, html, tema })
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Error al guardar');
+    state.dirty = false;
+    state.original = new Map(state.data.products.map(p => [p.id, snapshot(p)]));
+    updateDirty();
+    setStatus('Guardado ' + j.hora, 'ok');
+    toast('Cambios guardados en ' + state.id);
+  } catch (e) {
+    setStatus('Error al guardar', 'dirty');
+    toast(e.message || 'No se pudo guardar', true);
+    $('#saveBtn').disabled = false;
+  }
+}
+
+/* ---------------- Eventos ---------------- */
+
+$('#modelSelect').addEventListener('change', e => loadModel(e.target.value));
+$('#saveBtn').addEventListener('click', save);
+$('#previewBtn') && $('#previewBtn').addEventListener('click', () => schedulePreview(true));
+$('#previewReload').addEventListener('click', () => renderPreview());
+
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]');
+  if (!b) return;
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.id === 'tab-' + b.dataset.tab));
+});
+
+const body = $('#tabBody');
+
+body.addEventListener('input', e => {
+  const t = e.target;
+
+  if (t.dataset.textKey){
+    const key = t.dataset.textKey;
+    state.doc.querySelectorAll('[data-theme-text="' + key + '"]').forEach(el => { el.textContent = t.value; });
+    markDirty();
+    schedulePreview();
+    return;
+  }
+
+  if (t.dataset.meta){
+    if (t.dataset.meta === 'title'){
+      const el = state.doc.querySelector('title');
+      if (el) el.textContent = t.value;
+      state.doc.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(m => m.setAttribute('content', t.value));
+    } else if (t.dataset.meta === 'description'){
+      state.doc.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(m => m.setAttribute('content', t.value));
+    }
+    markDirty();
+    schedulePreview();
+    return;
+  }
+
+  if (t.dataset.biz){
+    state.data[t.dataset.biz] = t.value;
+    if (t.dataset.biz === 'name') state.doc.querySelectorAll('[data-theme-text="setting_name"]').forEach(el => { if (!el.textContent.trim()) el.textContent = t.value; });
+    markDirty();
+    schedulePreview();
+    return;
+  }
+
+  if (t.dataset.var){
+    setVar(t.dataset.var, t.value);
+    const color = t.parentElement.querySelector('[data-var-color]');
+    if (color && isHex(t.value)) color.value = t.value.toLowerCase();
+    markDirty();
+    schedulePreview();
+    return;
+  }
+
+  if (t.dataset.varColor){
+    setVar(t.dataset.varColor, t.value);
+    const text = t.parentElement.querySelector('[data-var]');
+    if (text) text.value = t.value;
+    markDirty();
+    schedulePreview();
+    return;
+  }
+
+  if (t.dataset.prod !== undefined){
+    const i = Number(t.dataset.prod);
+    const field = t.dataset.field;
+    const p = state.data.products[i];
+    if (!p) return;
+    p[field] = (field === 'price' || field === 'old' || field === 'stock') ? Number(t.value || 0) : t.value;
+    syncProductsToDoc();
+    markDirty();
+    schedulePreview();
+    return;
+  }
+
+  if (t.dataset.img){
+    const target = t.dataset.img;
+    if (target === 'hero'){
+      state.doc.querySelectorAll('img[data-theme-asset="hero"]').forEach(img => img.setAttribute('src', t.value));
+    } else if (target === 'logo'){
+      state.doc.querySelectorAll('img[data-theme-asset="logo"]').forEach(img => { img.setAttribute('src', t.value); img.hidden = !t.value; });
+    } else if (target === 'og'){
+      state.doc.querySelectorAll('meta[property="og:image"], meta[property="og:image:secure_url"], meta[name="twitter:image"]').forEach(m => m.setAttribute('content', t.value));
+    }
+    markDirty();
+    schedulePreview();
+  }
+});
+
+body.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.varColor){
+    setVar(t.dataset.varColor, t.value);
+    const text = t.parentElement.querySelector('[data-var]');
+    if (text) text.value = t.value;
+    markDirty();
+    schedulePreview();
+  }
+  if (t.dataset.upload){
+    const file = t.files && t.files[0];
+    if (!file) return;
+    if (file.size > 1500000){ toast('La imagen supera 1.5 MB; usa una URL para no inflar el HTML', true); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result);
+      const target = t.dataset.upload;
+      if (target === 'hero'){
+        state.doc.querySelectorAll('img[data-theme-asset="hero"]').forEach(img => img.setAttribute('src', dataUrl));
+        const input = body.querySelector('[data-img="hero"]');
+        if (input) input.value = '(archivo incrustado · ' + file.name + ')';
+      } else if (target === 'logo'){
+        state.doc.querySelectorAll('img[data-theme-asset="logo"]').forEach(img => { img.setAttribute('src', dataUrl); img.hidden = false; });
+        const input = body.querySelector('[data-img="logo"]');
+        if (input) input.value = '(archivo incrustado · ' + file.name + ')';
+      }
+      markDirty();
+      schedulePreview();
+      toast('Imagen cargada');
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+body.addEventListener('click', e => {
+  const add = e.target.closest('#addProduct');
+  if (add){
+    const list = state.data.products;
+    let n = list.length + 1;
+    while (list.some(p => p.id === 'p' + n)) n++;
+    list.push({ id: 'p' + n, name: 'Nuevo producto', category: '', price: 0, old: 0, stock: 0, description: '', image: '' });
+    state.original.set('p' + n, { name: 'Nuevo producto', price: 0, old: 0, image: '' });
+    syncProductsToDoc();
+    refreshProducts();
+    markDirty();
+    schedulePreview();
+    toast('Producto añadido');
+    return;
+  }
+
+  const rm = e.target.closest('[data-remove-prod]');
+  if (rm){
+    const i = Number(rm.dataset.removeProd);
+    if (!confirm('¿Eliminar este producto del catálogo y de las tarjetas?')) return;
+    state.data.products.splice(i, 1);
+    syncProductsToDoc();
+    refreshProducts();
+    markDirty();
+    schedulePreview();
+    return;
+  }
+
+  const sync = e.target.closest('#syncProducts');
+  if (sync){
+    syncProductsToDoc();
+    markDirty();
+    schedulePreview(true);
+    toast('Tarjetas sincronizadas');
+    return;
+  }
+
+  const applyJson = e.target.closest('#applyJson');
+  if (applyJson){
+    try {
+      const obj = JSON.parse($('#jsonData').value);
+      if (!Array.isArray(obj.products)) throw new Error('Falta el array "products"');
+      state.data = obj;
+      state.original = new Map(obj.products.map(p => [p.id, { name: p.name, price: p.price, old: p.old }]));
+      syncProductsToDoc();
+      refreshProducts();
+      buildTexts();
+      markDirty();
+      schedulePreview(true);
+      toast('JSON aplicado');
+    } catch (err) {
+      toast('JSON inválido: ' + err.message, true);
+    }
+    return;
+  }
+
+  const applyTheme = e.target.closest('#applyTheme');
+  if (applyTheme){
+    const css = $('#jsonTheme').value;
+    if (css.indexOf('--st-') < 0){ toast('El CSS no contiene variables --st-', true); return; }
+    state.theme = parseTheme(css);
+    buildDesign();
+    markDirty();
+    schedulePreview(true);
+    toast('Tema aplicado');
+  }
+});
+
+body.addEventListener('input', e => {
+  if (e.target.id === 'themeSearch'){
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#tab-diseno details').forEach(det => {
+      let visible = 0;
+      det.querySelectorAll('.theme-row').forEach(row => {
+        const match = !q || row.dataset.varRow.toLowerCase().includes(q);
+        row.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      det.style.display = visible ? '' : 'none';
+      if (q && visible) det.open = true;
+    });
+  }
+});
+
+window.addEventListener('beforeunload', e => {
+  if (state.dirty){ e.preventDefault(); e.returnValue = ''; }
+});
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){
+    e.preventDefault();
+    if (!state.dirty) return;
+    save();
+  }
+});
+
+boot();
+</script>
+</body>
+</html>

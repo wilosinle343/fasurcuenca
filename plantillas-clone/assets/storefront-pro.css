@@ -1,0 +1,124 @@
+/* ECN Commerce — final-stage design system, shared mechanics with sector-specific merchandising. */
+body.template-store{--ec-finish-ink:var(--st-ink,#19243b);--ec-finish-accent:var(--st-accent,#245bc9);--ec-finish-footer:var(--st-footer-bg,#18243b);--ec-finish-footer-text:var(--st-footer-text,#fff)}
+body.template-store .catalogue{padding-bottom:48px}
+body.template-store .market-section-head{gap:18px;align-items:end;padding-bottom:18px;margin-bottom:15px}
+body.template-store .market-section-head h2{line-height:1.06;font-weight:820;letter-spacing:-.045em}
+body.template-store .market-section-head p{max-width:65ch;font-size:14px;line-height:1.55}
+body.template-store .market-kicker{font-size:11px;font-weight:820;letter-spacing:.13em;text-transform:uppercase}
+body.template-store .template-results{padding:7px 0 12px}
+body.template-store .template-results span{font-weight:650;font-size:12px}
+body[data-universe] .market-benefits{border:1px solid color-mix(in srgb,var(--ec-finish-accent) 16%,#e7e9ed)!important;border-radius:8px!important;margin-top:20px;overflow:hidden}
+body[data-universe] .market-benefits>div{padding:17px 16px!important;min-width:0}
+body[data-universe] .market-benefits>div svg{width:34px;height:34px;flex:none}
+body[data-universe] .market-benefits>div b{font-size:13px!important;font-weight:760}
+body[data-universe] .market-benefits>div small{font-size:11px!important;line-height:1.35}
+body[data-universe] #grid .sg-product{transition:box-shadow .22s ease,transform .22s ease;border-color:var(--st-card-border,#dfe3ea)!important}
+body[data-universe] #grid .sg-product:hover{box-shadow:0 10px 30px #18243b15;transform:translateY(-2px)}
+body[data-universe] #grid .sg-product-media{overflow:hidden!important}
+body[data-universe] #grid .sg-product-media img{transition:transform .3s ease}
+body[data-universe] #grid .sg-product:hover .sg-product-media img{transform:scale(1.045)}
+body[data-universe] #grid .sg-product-description{font-size:13px!important;line-height:1.5!important;color:var(--st-muted,#667085)}
+body[data-universe] #grid .sg-product-title h3{font-weight:750!important;line-height:1.24!important}
+body[data-universe] #grid .sg-add{min-height:44px!important;font-weight:770!important}
+body[data-universe] #grid .sg-badge{padding:6px 9px!important;font-size:10px!important;font-weight:800!important}
+body[data-universe] #grid .sg-view{width:34px;height:34px;box-shadow:0 2px 6px #0002}
+body[data-universe] #grid .sg-product-body{gap:8px!important}
+body[data-universe] #grid .sg-product-action{padding-top:9px!important}
+body[data-universe] #grid .sg-stock{color:var(--st-muted,#626e80)!important}
+/* Style / beauty: photo-forward collection, editorial typography. */
+@media(min-width:741px){
+ body:is([data-universe="runway"],[data-universe="sneakers"],[data-universe="fragrance"],[data-universe="jewel"],[data-universe="beauty"]) #grid .sg-product{border-radius:3px!important}
+ body:is([data-universe="runway"],[data-universe="sneakers"]) #grid .sg-product-media{height:clamp(265px,24vw,355px)!important}
+ body:is([data-universe="fragrance"],[data-universe="jewel"],[data-universe="beauty"]) #grid .sg-product-media{height:clamp(230px,22vw,310px)!important}
+ body:is([data-universe="runway"],[data-universe="jewel"],[data-universe="fragrance"]) #grid .sg-product-title h3{font-family:Georgia,serif;font-weight:600!important;font-size:18px!important;letter-spacing:-.025em}
+ body:is([data-universe="runway"],[data-universe="sneakers"],[data-universe="fragrance"],[data-universe="jewel"],[data-universe="beauty"]) #grid .sg-product-body{padding:18px!important}
+ /* Restaurants: menu photography, clear order action. */
+ body:is([data-universe="dining"],[data-universe="street"],[data-universe="coffee"],[data-universe="cake"],[data-universe="gelato"]) #grid .sg-product{border-radius:12px!important}
+ body:is([data-universe="dining"],[data-universe="street"],[data-universe="coffee"],[data-universe="cake"],[data-universe="gelato"]) #grid .sg-product-media{height:clamp(205px,19vw,265px)!important}
+ body:is([data-universe="dining"],[data-universe="street"],[data-universe="coffee"],[data-universe="cake"],[data-universe="gelato"]) #grid .sg-product-body{padding:18px!important}
+ body:is([data-universe="dining"],[data-universe="street"],[data-universe="coffee"],[data-universe="cake"],[data-universe="gelato"]) #grid .sg-product-action{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:7px 10px!important;align-items:center!important}
+ body:is([data-universe="dining"],[data-universe="street"],[data-universe="coffee"],[data-universe="cake"],[data-universe="gelato"]) #grid .sg-product-action .sg-add{grid-column:1/-1}
+ /* Inventory-driven businesses: accessible, informative product cards. */
+ body:is([data-universe="launch"],[data-universe="department"],[data-universe="market"],[data-universe="tool"],[data-universe="parts"],[data-universe="industrial"],[data-universe="poster"],[data-universe="pet"],[data-universe="field"],[data-universe="athletic"]) #grid .sg-product-media{height:clamp(190px,18vw,245px)!important}
+ body:is([data-universe="launch"],[data-universe="tool"],[data-universe="parts"],[data-universe="industrial"]) #grid .sg-product-media{padding:12px!important;background:var(--st-card-img-bg,#f5f7fb)!important}
+ body:is([data-universe="launch"],[data-universe="tool"],[data-universe="parts"],[data-universe="industrial"]) #grid .sg-product-media img{object-fit:contain!important}
+ /* Property, automobiles, travel and hospitality: immersive image listings. */
+ body:is([data-universe="estate"],[data-universe="auto"],[data-universe="rental"],[data-universe="hotel"],[data-universe="journey"]) #grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important}
+ body:is([data-universe="estate"],[data-universe="auto"],[data-universe="rental"],[data-universe="hotel"],[data-universe="journey"]) #grid .sg-product-media{height:auto!important;aspect-ratio:16/10!important}
+ body:is([data-universe="estate"],[data-universe="auto"],[data-universe="rental"],[data-universe="hotel"],[data-universe="journey"]) #grid .sg-product-body{padding:20px!important}
+ body:is([data-universe="estate"],[data-universe="auto"],[data-universe="rental"],[data-universe="hotel"],[data-universe="journey"]) #grid .sg-product-title h3{font-size:19px!important}
+ body:is([data-universe="estate"],[data-universe="auto"],[data-universe="rental"],[data-universe="hotel"],[data-universe="journey"]) #grid .sg-product-description{-webkit-line-clamp:3}
+ /* Personal and business services: service cards with clear consultation CTA. */
+ body:is([data-universe="groom"],[data-universe="salon"],[data-universe="retreat"],[data-universe="vet"],[data-universe="garage"],[data-universe="fitness"],[data-universe="build"],[data-universe="solar"],[data-universe="clean"],[data-universe="event"],[data-universe="gallery"]) #grid .sg-product-media{height:auto!important;aspect-ratio:16/10!important}
+ body:is([data-universe="groom"],[data-universe="salon"],[data-universe="retreat"],[data-universe="vet"],[data-universe="garage"],[data-universe="fitness"],[data-universe="build"],[data-universe="solar"],[data-universe="clean"],[data-universe="event"],[data-universe="gallery"]) #grid .sg-product-body{padding:20px!important}
+ body:is([data-universe="groom"],[data-universe="salon"],[data-universe="retreat"],[data-universe="vet"],[data-universe="garage"],[data-universe="fitness"],[data-universe="build"],[data-universe="solar"],[data-universe="clean"],[data-universe="event"],[data-universe="gallery"]) #grid .sg-product-description{-webkit-line-clamp:3}
+}
+@media(min-width:741px) and (max-width:1000px){body:is([data-universe="estate"],[data-universe="auto"],[data-universe="rental"],[data-universe="hotel"],[data-universe="journey"]) #grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* Pharmacy packs remain complete, not cropped; service listings preserve bespoke layouts. */
+body[data-pharmacy] .ph-product{transition:transform .2s,box-shadow .2s}
+body[data-pharmacy] .ph-product:hover{transform:translateY(-2px);box-shadow:0 9px 26px #14264d16}
+body[data-pharmacy] .ph-product-photo img{object-fit:contain!important}
+body[data-pharmacy] .ph-add{min-height:44px;font-weight:750}
+body[data-professional] .ec-job-card{transition:box-shadow .2s}
+body[data-professional] .ec-job-card:hover{box-shadow:0 7px 25px #18243b12}
+/* Footer is an actual navigation/access section, not a single copyright row. */
+body.template-store footer.ec-pro-footer{display:block!important;background:var(--ec-finish-footer)!important;color:var(--ec-finish-footer-text)!important;padding:0!important;min-height:0!important;margin-top:0;overflow:hidden}
+body.template-store footer.ec-pro-footer[hidden]{display:none!important}
+body.template-store .ec-footer-shell{max-width:1440px;width:calc(100% - 60px);margin:auto}
+body.template-store .ec-footer-callout{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:29px 0;border-bottom:1px solid color-mix(in srgb,currentColor 23%,transparent)}
+body.template-store .ec-footer-callout>div{max-width:680px}
+body.template-store .ec-footer-overline{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:780;letter-spacing:.12em;text-transform:uppercase;color:inherit;opacity:.8}
+body.template-store .ec-footer-overline::before{content:"";width:23px;height:2px;background:currentColor}
+body.template-store .ec-footer-callout h2{font-size:clamp(23px,2.6vw,39px);font-weight:770;letter-spacing:-.04em;line-height:1.08;margin:8px 0 6px;color:inherit}
+body.template-store .ec-footer-callout p{font-size:13px;line-height:1.5;color:inherit;opacity:.84;margin:0}
+body.template-store .ec-footer-cta{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:50px;padding:13px 20px;border-radius:6px;background:var(--st-card-btn-bg,var(--ec-finish-accent));color:var(--st-card-btn-color,#fff);border:1px solid color-mix(in srgb,currentColor 20%,transparent);font-size:13px;font-weight:760;white-space:normal;text-align:center;flex:none;text-decoration:none}
+body.template-store .ec-footer-cta svg{width:18px;height:18px;flex:none}
+body.template-store .ec-footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.86fr) minmax(0,1fr);gap:clamp(20px,4.2vw,70px);padding:35px 0}
+body.template-store .ec-footer-col{min-width:0;color:inherit}
+body.template-store .ec-footer-col h3{font-size:14px;font-weight:790;margin:1px 0 14px;color:inherit;letter-spacing:-.01em}
+body.template-store .ec-footer-col p{color:inherit;opacity:.83;line-height:1.65;font-size:13px;margin:12px 0 0;max-width:37ch}
+body.template-store .ec-footer-col .footer-brand{display:flex!important;align-items:center;color:inherit!important;text-decoration:none;gap:10px;line-height:1.15}
+body.template-store .ec-footer-col .footer-brand .brand-name{color:inherit!important;font-size:clamp(17px,1.8vw,25px)!important;font-weight:790}
+body.template-store .ec-footer-col .footer-brand .brand-name small{display:block;color:inherit!important;font-size:9px!important;opacity:.8;margin-top:4px}
+body.template-store .ec-footer-col ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+body.template-store .ec-footer-col li{margin:0;padding:0;line-height:1.35}
+body.template-store .ec-footer-col li a,body.template-store .ec-footer-col li button{display:inline-flex;align-items:center;gap:7px;color:inherit;opacity:.88;font-size:13px;line-height:1.3;text-align:left;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+body.template-store .ec-footer-col li a:hover,body.template-store .ec-footer-col li button:hover{opacity:1;text-decoration:underline}
+body.template-store .ec-footer-col li svg{width:15px;height:15px}
+body.template-store .ec-footer-col .ec-footer-meta{margin:.4em 0 0;padding:0;display:grid;gap:12px;font-size:13px}
+body.template-store .ec-footer-meta div{display:flex;gap:8px;align-items:flex-start;min-width:0}
+body.template-store .ec-footer-meta svg{width:17px;height:17px;flex:none;margin-top:1px}
+body.template-store .ec-footer-meta span{opacity:.9;overflow-wrap:anywhere}
+body.template-store .ec-footer-meta b{display:block;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin-bottom:3px}
+body.template-store .ec-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 0 22px;border-top:1px solid color-mix(in srgb,currentColor 23%,transparent);font-size:11px;color:inherit;line-height:1.4;opacity:.85}
+body.template-store .ec-footer-bottom a{color:inherit;font-weight:720;text-decoration:none}
+body.template-store .ec-footer-bottom a:hover{text-decoration:underline}
+@media(max-width:1000px){body.template-store .ec-footer-grid{gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}body.template-store .ec-footer-col:last-child{grid-column:1/-1}body.template-store .ec-footer-meta{display:flex!important;gap:25px!important;flex-wrap:wrap}}
+@media(max-width:740px){
+ body.template-store .catalogue{padding-bottom:28px}
+ body.template-store .market-section-head{padding-bottom:10px;margin-bottom:9px;gap:9px}
+ body.template-store .market-section-head p{font-size:12px}
+ body[data-universe] .market-benefits>div{padding:11px 9px!important}
+ body[data-universe] .market-benefits>div svg{width:25px;height:25px}
+ body[data-universe] .market-benefits>div b{font-size:11px!important}
+ body[data-universe] .market-benefits>div small{font-size:10px!important}
+ body[data-universe] #grid .sg-product-description{font-size:11px!important;line-height:1.45!important}
+ body[data-universe] #grid .sg-product-body{gap:5px!important}
+ body[data-universe] #grid .sg-add{min-height:41px!important}
+ body[data-universe] #grid .sg-view{width:27px;height:27px}
+ body[data-universe] #grid .sg-badge{padding:4px 6px!important;font-size:9px!important}
+ body.template-store .ec-footer-shell{width:calc(100% - 32px)}
+ body.template-store .ec-footer-callout{flex-direction:column;align-items:flex-start;gap:14px;padding:21px 0}
+ body.template-store .ec-footer-callout h2{font-size:25px}
+ body.template-store .ec-footer-callout p{font-size:12px}
+ body.template-store .ec-footer-cta{min-height:44px;padding:10px 15px;font-size:12px}
+ body.template-store .ec-footer-grid{padding:25px 0;grid-template-columns:1fr 1fr;gap:25px 15px}
+ body.template-store .ec-footer-col:first-child,body.template-store .ec-footer-col:last-child{grid-column:1/-1}
+ body.template-store .ec-footer-col h3{font-size:13px;margin-bottom:11px}
+ body.template-store .ec-footer-col p{font-size:12px}
+ body.template-store .ec-footer-col ul{gap:9px}
+ body.template-store .ec-footer-col li a,body.template-store .ec-footer-col li button{font-size:12px}
+ body.template-store .ec-footer-meta{font-size:12px!important;display:grid!important;gap:11px!important}
+ body.template-store .ec-footer-bottom{padding:16px 0 21px;flex-wrap:wrap;font-size:10px;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){body.template-store #grid .product,body.template-store #grid img{transition:none!important}}

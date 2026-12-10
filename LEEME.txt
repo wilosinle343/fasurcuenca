@@ -1,0 +1,50 @@
+RESPALDO COMPLETO — Clon de plantillas ECN Commerce (con fotos)
+================================================================
+Fecha: 2026-12-09
+
+CONTENIDO DEL ZIP
+-----------------
+plantillas-clone\                 Galería + 66 modelos + assets + editor
+  index.html                      Galería con buscador y vista previa
+  editor.html                     Editor visual (requiere serve.ps1)
+  modelos\<id>\index.html         66 plantillas
+  assets\img\remote\              893 fotos locales (Pexels + endpoints originales)
+  assets\theme-<modelo>.css       Colores y tipografía de cada modelo
+  assets\cover-<modelo>.jpg       Portadas
+  serve.ps1                       Servidor local + API de guardado
+  EDITAR.md / README.md           Documentación
+mirror-plantillas.ps1             Regenera el clon desde el sitio original
+localizar-fotos.ps1               Descarga fotos externas y reescribe rutas
+LEEME.txt                         Este archivo
+
+IMPORTANTE
+----------
+Esta copia es AUTOCONTENIDA: las 893 fotos de producto están descargadas
+en assets\img\remote\. Ya no depende de images.pexels.com ni de
+ecnlatamacademy.com para mostrar el catálogo.
+
+Tamaño: ~119 MB en disco (109 MB de fotos), 1.112 archivos.
+
+CÓMO RESTAURAR
+--------------
+1. Descomprime el ZIP.
+2. Abre PowerShell en la carpeta plantillas-clone y ejecuta:
+   powershell -ExecutionPolicy Bypass -File .\serve.ps1
+3. Galería:  http://localhost:8099/
+   Editor:   http://localhost:8099/editor.html
+
+CÓMO PUBLICAR (hosting estático)
+--------------------------------
+Sube el CONTENIDO de plantillas-clone (no la carpeta) a:
+  - Cloudflare Pages (recomendado: tráfico ilimitado)
+  - Netlify Drop
+  - GitHub Pages
+No subas serve.ps1 ni editor.html si el hosting es estático: no se usan.
+
+NOTAS
+-----
+- El editor solo guarda cambios ejecutándose en local con serve.ps1.
+- Si vuelves a ejecutar mirror-plantillas.ps1 (regenerar desde el sitio
+  original), las rutas de fotos volverán a ser remotas: después ejecuta
+  localizar-fotos.ps1 para localizarlas otra vez.
+- Proyecto de referencia del catálogo de ECN; úsalo como demo privada.

@@ -1,0 +1,259 @@
+/* ECN LUXE · independently art-directed commerce.
+   Photos stay rectangular and clear; editable Studio variables drive all colours,
+   image heights, font sizing, buttons, radii and product grids. No synthetic claims. */
+body.catalog-impact[data-brand]{--lux-serif:var(--st-font);--lux-line:color-mix(in srgb,var(--st-ink) 16%,transparent);--lux-surface:color-mix(in srgb,var(--st-accent) 5%,var(--st-page-bg));--lux-display:var(--st-font);--lux-copy:43%;--lux-position:center;--lux-header-gap:22px;--lux-section-gap:clamp(26px,3.1vw,52px)}
+body.catalog-impact[data-luxe-serif="1"]{--lux-serif:Georgia,"Times New Roman",serif}
+body.catalog-impact.catalog-hd.store-body[data-brand]{background:var(--st-page-bg)}
+body.catalog-impact.catalog-hd.store-body[data-brand] .market-main{gap:var(--lux-section-gap);padding-top:clamp(14px,1.8vw,30px)}
+body.catalog-impact[data-brand] .market-header{border-bottom:1px solid var(--lux-line);box-shadow:none}
+body.catalog-impact[data-brand] .market-header .header-row{gap:var(--lux-header-gap);min-height:76px}
+body.catalog-impact[data-brand] .market-header .brand-icon{border-radius:var(--st-radius);box-shadow:none}
+body.catalog-impact[data-brand] .market-nav .nav-row{justify-content:flex-start;gap:20px;min-height:43px}
+body.catalog-impact[data-brand] .market-nav .nav-row a{font-weight:620}
+body.catalog-impact[data-brand] .market-nav .nav-row .nav-right{margin-left:auto}
+body.catalog-impact[data-brand] .market-search{border-radius:var(--st-radius);box-shadow:none}
+body.catalog-impact[data-brand] .market-search button{min-height:42px}
+body.catalog-impact[data-brand] .market-top{padding-block:2px}
+body.catalog-impact[data-luxe-header="minimal"] .market-header .header-row{justify-content:space-between}
+body.catalog-impact[data-luxe-header="minimal"] .market-header .market-search{max-width:380px;margin-left:auto}
+body.catalog-impact[data-luxe-header="minimal"] .market-nav .allcategories{display:none}
+body.catalog-impact[data-luxe-header="center"] .market-header .brand{justify-content:center;text-align:left}
+body.catalog-impact[data-luxe-header="center"] .market-header .market-search{max-width:295px}
+body.catalog-impact[data-luxe-header="center"] .market-nav .nav-row{justify-content:center}
+body.catalog-impact[data-luxe-header="center"] .market-nav .nav-row .nav-right{margin-left:0}
+body.catalog-impact[data-luxe-header="center"] .market-nav .allcategories,body.catalog-impact[data-luxe-header="editorial"] .market-nav .allcategories{display:none}
+body.catalog-impact[data-luxe-header="editorial"] .market-header .market-search{max-width:310px}
+body.catalog-impact[data-luxe-header="editorial"] .market-header .brand-name{font-family:var(--lux-serif,var(--st-font));letter-spacing:-.04em;font-weight:500}
+body.catalog-impact[data-luxe-header="editorial"] .market-nav .nav-row{justify-content:center}
+body.catalog-impact[data-luxe-header="editorial"] .market-nav .nav-row .nav-right{margin-left:0}
+body.catalog-impact[data-luxe-header="solid"] .market-header .brand-name{font-weight:850;letter-spacing:-.06em}
+body.catalog-impact[data-luxe-header="solid"] .market-nav .nav-row{justify-content:center}
+body.catalog-impact[data-luxe-header="solid"] .market-nav .nav-right{margin-left:0}
+@media(min-width:741px){
+ body.catalog-impact[data-luxe-header="center"] .market-header .header-row{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center}
+ body.catalog-impact[data-luxe-header="center"] .market-header .brand{grid-column:2;grid-row:1;justify-self:center}
+ body.catalog-impact[data-luxe-header="center"] .market-header .market-search{grid-column:1;grid-row:1;justify-self:start;width:100%}
+ body.catalog-impact[data-luxe-header="center"] .market-header .header-actions{grid-column:3;grid-row:1;justify-self:end}
+}
+/* A coherent baseline removes all generic ornamental masks, gradients and clipped content. */
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:14px;align-items:stretch;overflow:visible}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo{display:grid;grid-template-columns:minmax(0,var(--lux-copy)) minmax(0,1fr);grid-template-rows:auto;gap:0;min-height:var(--st-hero-height);max-height:none;height:auto;position:relative;isolation:isolate;overflow:hidden;margin:0;padding:0;background:var(--st-hero-bg);border:0;border-radius:var(--st-radius);box-shadow:none;text-align:left}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-text{position:relative;inset:auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;grid-column:1;grid-row:1;max-width:none;min-width:0;width:auto;height:auto;padding:var(--st-hero-padding);margin:0;z-index:2;text-align:left;background:transparent}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-text h1{font-family:var(--lux-display);font-size:clamp(36px,4.1vw,var(--st-hero-title-size));font-weight:var(--lux-weight,760);letter-spacing:var(--lux-tracking,-.067em);line-height:var(--lux-leading,.99);max-width:var(--lux-heading,15ch);text-transform:var(--lux-case,none);margin:16px 0;color:var(--st-hero-title-color);overflow-wrap:normal}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero .promo-kicker{color:var(--st-hero-kicker-color);font-weight:780;letter-spacing:.16em;font-size:10px;line-height:1.3}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero .promo-kicker i{border-radius:0!important;width:18px;height:2px;background:currentColor;box-shadow:none}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-text p{max-width:45ch;color:var(--st-hero-text-color);font-size:var(--st-hero-desc-size);line-height:1.6;margin:0 0 22px}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-text .market-primary{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;width:auto;max-width:100%;font-weight:710;padding-inline:23px;min-height:49px;box-shadow:none}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-visual{position:relative;inset:auto;grid-column:2;grid-row:1;display:block;align-self:stretch;justify-self:stretch;margin:0;padding:0!important;border:0;min-width:0;min-height:var(--st-hero-img-height);height:100%;width:100%;max-height:none;max-width:none;transform:none;clip-path:none!important;mask:none!important;overflow:hidden;border-radius:0!important;background:var(--st-hero-bg);z-index:1}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-visual::before,body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero .promo-orbit{display:none!important}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-visual img{display:block;width:100%;height:100%;min-height:0;max-width:none;max-height:none;margin:0;position:absolute;inset:0;transform:none;object-position:var(--st-impact-photo-x,center) var(--st-impact-photo-y,50%);border-radius:0!important;clip-path:none!important;image-rendering:auto}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero .floating-promo:has([data-theme-text="hero_caption"]:empty){display:none}
+body.catalog-impact[data-luxe] .side-promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:14px}
+body.catalog-impact[data-luxe] .side-promos .side-promo{min-height:130px;position:relative;border-radius:var(--st-radius);box-shadow:none;overflow:hidden}
+body.catalog-impact[data-luxe] .side-promos .side-promo img{border-radius:0!important}
+/* Stage and bento: modern flagship retail. */
+body.catalog-impact[data-luxe="stage"]{--lux-copy:41%;--lux-weight:850;--lux-heading:12ch}
+body.catalog-impact[data-luxe="bento"]{--lux-copy:42%;--lux-weight:840}
+body.catalog-impact[data-luxe="stage"].catalog-hd.store-body .market-hero[data-side="1"],body.catalog-impact[data-luxe="bento"].catalog-hd.store-body .market-hero[data-side="1"]{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
+body.catalog-impact[data-luxe="stage"].catalog-hd.store-body .side-promos,body.catalog-impact[data-luxe="bento"].catalog-hd.store-body .side-promos{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+body.catalog-impact[data-luxe="stage"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text h1{font-size:clamp(32px,3.9vw,var(--st-hero-title-size))}
+body.catalog-impact[data-luxe="stage"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-visual{background:var(--st-card-img-bg)}
+/* Photographic editorials: the headline lives above a true panoramic image. */
+body.catalog-impact:is([data-luxe="runway"],[data-luxe="portfolio"],[data-luxe="interiors"],[data-luxe="jewel"],[data-luxe="studio"]){--lux-display:var(--lux-serif,var(--st-font));--lux-weight:500;--lux-tracking:-.055em;--lux-leading:1.04;--lux-heading:24ch}
+body.catalog-impact:is([data-luxe="runway"],[data-luxe="portfolio"],[data-luxe="interiors"],[data-luxe="jewel"],[data-luxe="studio"]).catalog-hd.store-body .market-hero[data-side] .main-promo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;background:var(--st-hero-bg)}
+body.catalog-impact:is([data-luxe="runway"],[data-luxe="portfolio"],[data-luxe="interiors"],[data-luxe="jewel"],[data-luxe="studio"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{grid-column:1;grid-row:1;align-items:center;text-align:center;padding:clamp(24px,3vw,var(--st-hero-padding))}
+body.catalog-impact:is([data-luxe="runway"],[data-luxe="portfolio"],[data-luxe="interiors"],[data-luxe="jewel"],[data-luxe="studio"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-visual{grid-column:1;grid-row:2;min-height:var(--st-hero-img-height)}
+body.catalog-impact[data-luxe="portfolio"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{align-items:flex-start;text-align:left;padding-block:20px}
+body.catalog-impact[data-luxe="jewel"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-visual{min-height:calc(var(--st-hero-img-height)*.78)}
+body.catalog-impact[data-luxe="interiors"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{align-items:flex-end;text-align:right}
+body.catalog-impact[data-luxe="studio"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{align-items:flex-start;text-align:left}
+body.catalog-impact[data-luxe="studio"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-visual{border-radius:var(--st-hero-img-radius)!important}
+/* Panoramic brands: no grey photograph overlays. A precise inset panel reads over the landscape. */
+body.catalog-impact:is([data-luxe="estate"],[data-luxe="showroom"],[data-luxe="resort"],[data-luxe="travel"],[data-luxe="landscape"],[data-luxe="event"],[data-luxe="rental"]){--lux-heading:14ch}
+body.catalog-impact:is([data-luxe="estate"],[data-luxe="showroom"],[data-luxe="resort"],[data-luxe="travel"],[data-luxe="landscape"],[data-luxe="event"],[data-luxe="rental"]).catalog-hd.store-body .market-hero[data-side] .main-promo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:var(--st-hero-height);background:var(--st-hero-bg)}
+body.catalog-impact:is([data-luxe="estate"],[data-luxe="showroom"],[data-luxe="resort"],[data-luxe="travel"],[data-luxe="landscape"],[data-luxe="event"],[data-luxe="rental"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-visual{grid-column:1;grid-row:1;min-height:var(--st-hero-img-height);height:100%}
+body.catalog-impact:is([data-luxe="estate"],[data-luxe="showroom"],[data-luxe="resort"],[data-luxe="travel"],[data-luxe="landscape"],[data-luxe="event"],[data-luxe="rental"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{grid-column:1;grid-row:1;align-self:end;justify-self:start;min-width:0;width:min(46%,480px);margin:clamp(12px,2vw,30px);background:var(--st-hero-bg);padding:clamp(18px,2.6vw,var(--st-hero-padding));box-shadow:0 10px 38px #14202A26;border-radius:var(--st-radius)}
+body.catalog-impact:is([data-luxe="estate"],[data-luxe="showroom"],[data-luxe="resort"],[data-luxe="travel"],[data-luxe="landscape"],[data-luxe="event"],[data-luxe="rental"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text h1{font-size:clamp(30px,3.4vw,var(--st-hero-title-size))}
+body.catalog-impact[data-luxe="estate"]{--lux-display:var(--lux-serif,var(--st-font));--lux-weight:520;--lux-tracking:-.05em;--lux-leading:1.05}
+body.catalog-impact[data-luxe="showroom"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{justify-self:end;align-self:center;width:min(39%,440px)}
+body.catalog-impact[data-luxe="resort"]{--lux-display:var(--lux-serif,var(--st-font));--lux-weight:500;--lux-tracking:-.05em}
+body.catalog-impact[data-luxe="resort"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{justify-self:center;width:min(70%,650px);align-items:center;text-align:center}
+body.catalog-impact[data-luxe="travel"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{align-self:start;width:min(42%,440px)}
+body.catalog-impact[data-luxe="landscape"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{justify-self:end;align-self:end;width:min(44%,470px)}
+body.catalog-impact[data-luxe="event"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{justify-self:center;align-self:center;align-items:center;text-align:center;width:min(67%,580px)}
+body.catalog-impact[data-luxe="event"]{--lux-display:var(--lux-serif,var(--st-font));--lux-weight:500}
+body.catalog-impact[data-luxe="rental"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{justify-self:start;align-self:center;width:min(39%,440px)}
+/* Reversed, compositional and framed layouts. */
+body.catalog-impact:is([data-luxe="atelier"],[data-luxe="roast"],[data-luxe="scent"],[data-luxe="barber"],[data-luxe="retreat"],[data-luxe="care"],[data-luxe="garage"],[data-luxe="salon"],[data-luxe="solar"]){--lux-copy:55%}
+body.catalog-impact:is([data-luxe="atelier"],[data-luxe="roast"],[data-luxe="scent"],[data-luxe="barber"],[data-luxe="retreat"],[data-luxe="care"],[data-luxe="garage"],[data-luxe="salon"],[data-luxe="solar"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-visual{grid-column:1;grid-row:1}
+body.catalog-impact:is([data-luxe="atelier"],[data-luxe="roast"],[data-luxe="scent"],[data-luxe="barber"],[data-luxe="retreat"],[data-luxe="care"],[data-luxe="garage"],[data-luxe="salon"],[data-luxe="solar"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{grid-column:2;grid-row:1}
+body.catalog-impact:is([data-luxe="atelier"],[data-luxe="roast"],[data-luxe="scent"],[data-luxe="retreat"],[data-luxe="salon"]){--lux-display:var(--lux-serif,var(--st-font));--lux-leading:1.05;--lux-weight:520;--lux-tracking:-.05em;--lux-heading:14ch}
+body.catalog-impact[data-luxe="atelier"]{--lux-copy:60%}
+body.catalog-impact[data-luxe="roast"]{--lux-copy:53%}
+body.catalog-impact[data-luxe="scent"]{--lux-copy:48%}
+body.catalog-impact[data-luxe="barber"]{--lux-copy:58%;--lux-weight:880;--lux-case:uppercase}
+body.catalog-impact[data-luxe="retreat"]{--lux-copy:63%}
+body.catalog-impact[data-luxe="care"]{--lux-copy:51%}
+body.catalog-impact[data-luxe="garage"]{--lux-copy:53%;--lux-weight:880;--lux-case:uppercase}
+body.catalog-impact[data-luxe="salon"]{--lux-copy:59%}
+body.catalog-impact[data-luxe="solar"]{--lux-copy:65%}
+body.catalog-impact:is([data-luxe="consult"],[data-luxe="finance"],[data-luxe="learn"],[data-luxe="law"],[data-luxe="clean"],[data-luxe="optical"],[data-luxe="beauty"],[data-luxe="patisserie"],[data-luxe="pets"],[data-luxe="creative"],[data-luxe="industrial"]).catalog-hd.store-body .market-hero[data-side] .main-promo{padding:clamp(10px,1.5vw,24px);gap:clamp(8px,1.1vw,18px)}
+body.catalog-impact:is([data-luxe="consult"],[data-luxe="finance"],[data-luxe="learn"],[data-luxe="law"],[data-luxe="clean"],[data-luxe="optical"],[data-luxe="beauty"],[data-luxe="patisserie"],[data-luxe="pets"],[data-luxe="creative"],[data-luxe="industrial"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-visual{border-radius:var(--st-hero-img-radius)!important;min-height:calc(var(--st-hero-img-height) - 22px)}
+body.catalog-impact[data-luxe="consult"]{--lux-copy:39%;--lux-heading:13ch}
+body.catalog-impact[data-luxe="finance"]{--lux-copy:54%;--lux-heading:16ch}
+body.catalog-impact[data-luxe="learn"]{--lux-copy:45%;--lux-weight:840}
+body.catalog-impact[data-luxe="law"]{--lux-copy:37%;--lux-display:var(--lux-serif,var(--st-font));--lux-weight:500;--lux-leading:1.05}
+body.catalog-impact[data-luxe="clean"]{--lux-copy:47%}
+body.catalog-impact[data-luxe="optical"]{--lux-copy:38%;--lux-weight:650}
+body.catalog-impact[data-luxe="beauty"]{--lux-copy:49%;--lux-weight:700;--lux-heading:10ch}
+body.catalog-impact[data-luxe="patisserie"]{--lux-copy:40%;--lux-display:var(--lux-serif,var(--st-font));--lux-weight:520;--lux-leading:1.05}
+body.catalog-impact[data-luxe="pets"]{--lux-copy:36%;--lux-weight:850}
+body.catalog-impact[data-luxe="creative"]{--lux-copy:46%;--lux-weight:900}
+body.catalog-impact[data-luxe="industrial"]{--lux-copy:42%;--lux-weight:840;--lux-case:uppercase}
+body.catalog-impact[data-luxe="dining"]{--lux-copy:36%;--lux-display:var(--lux-serif,var(--st-font));--lux-weight:520;--lux-leading:1.05;--lux-heading:10ch}
+body.catalog-impact[data-luxe="street"]{--lux-copy:42%;--lux-weight:900;--lux-case:uppercase;--lux-heading:10ch}
+body.catalog-impact[data-luxe="poster"]{--lux-copy:50%;--lux-weight:900;--lux-heading:11ch}
+body.catalog-impact[data-luxe="sport"]{--lux-copy:35%;--lux-weight:880;--lux-case:uppercase;--lux-heading:10ch}
+body.catalog-impact[data-luxe="performance"]{--lux-copy:48%;--lux-weight:900;--lux-case:uppercase;--lux-heading:11ch}
+body.catalog-impact[data-luxe="training"]{--lux-copy:43%;--lux-weight:900;--lux-case:uppercase;--lux-heading:13ch}
+body.catalog-impact[data-luxe="warehouse"]{--lux-copy:40%;--lux-heading:13ch;--lux-case:uppercase}
+body.catalog-impact[data-luxe="parts"]{--lux-copy:44%;--lux-heading:13ch;--lux-weight:870}
+body.catalog-impact[data-luxe="fresh"]{--lux-copy:37%;--lux-weight:840}
+body.catalog-impact[data-luxe="build"]{--lux-copy:40%;--lux-weight:850;--lux-heading:12ch}
+body.catalog-impact:is([data-luxe="street"],[data-luxe="poster"],[data-luxe="performance"],[data-luxe="training"],[data-luxe="warehouse"],[data-luxe="build"]).catalog-hd.store-body .market-hero[data-side] .main-promo{border-bottom:5px solid var(--st-accent)}
+/* Navigation is a designed commercial section, not a repeated circular thumbnail row. */
+body.catalog-impact[data-luxe-nav] .impact-category-nav{border:0;padding:0;background:transparent;box-shadow:none}
+body.catalog-impact[data-luxe-nav] .impact-category-nav .template-cat-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--lux-line);padding-bottom:10px;margin-bottom:14px;font-weight:760;color:var(--st-impact-category-text)}
+body.catalog-impact[data-luxe-nav] .impact-category-nav .template-cat-links{gap:12px;display:flex;align-items:stretch;overflow:auto;scrollbar-width:thin;padding-bottom:3px}
+body.catalog-impact[data-luxe-nav] .impact-category-nav .template-cat-links a{min-width:0;flex:1 0 0;border:1px solid var(--lux-line);border-radius:var(--st-radius);background:var(--st-impact-category-bg);box-shadow:none;overflow:hidden;font-weight:700;font-size:14px}
+body.catalog-impact[data-luxe-nav] .impact-category-nav .template-cat-links a img{border-radius:0!important;box-shadow:none;outline:0;object-fit:cover}
+body.catalog-impact:is([data-luxe-nav="lookbook"],[data-luxe-nav="occasions"],[data-luxe-nav="flavors"]) .impact-category-nav .template-cat-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:0;padding:0;text-align:left}
+body.catalog-impact:is([data-luxe-nav="lookbook"],[data-luxe-nav="occasions"],[data-luxe-nav="flavors"]) .impact-category-nav .template-cat-links a img{grid-row:1;grid-column:1/-1;width:100%;max-width:none;height:clamp(95px,11vw,168px);object-fit:cover}
+body.catalog-impact:is([data-luxe-nav="lookbook"],[data-luxe-nav="occasions"],[data-luxe-nav="flavors"]) .impact-category-nav .template-cat-links a span{padding:13px 12px;white-space:normal;min-width:0;line-height:1.2}
+body.catalog-impact:is([data-luxe-nav="lookbook"],[data-luxe-nav="occasions"],[data-luxe-nav="flavors"]) .impact-category-nav .template-cat-links a svg{margin-right:10px;width:16px}
+body.catalog-impact[data-luxe-nav="lookbook"] .impact-category-nav .template-cat-links a{border:0;border-bottom:1px solid var(--lux-line);border-radius:0;background:var(--st-page-bg)}
+body.catalog-impact[data-luxe-nav="occasions"] .impact-category-nav .template-cat-links a{background:var(--lux-surface)}
+body.catalog-impact[data-luxe-nav="flavors"] .impact-category-nav .template-cat-links a img{height:clamp(90px,9vw,135px)}
+body.catalog-impact:is([data-luxe-nav="menu"],[data-luxe-nav="index"]) .impact-category-nav .template-cat-links a{padding:14px 12px;display:flex;align-items:center;justify-content:space-between;white-space:normal;min-height:56px}
+body.catalog-impact:is([data-luxe-nav="menu"],[data-luxe-nav="index"]) .impact-category-nav .template-cat-links a img{display:none}
+body.catalog-impact[data-luxe-nav="menu"] .impact-category-nav .template-cat-links a{background:var(--st-impact-category-bg);border-color:var(--lux-line);border-top:3px solid var(--st-accent);border-radius:var(--st-radius)}
+body.catalog-impact[data-luxe-nav="index"] .impact-category-nav .template-cat-links a{border:0;border-bottom:1px solid var(--lux-line);border-radius:0}
+body.catalog-impact:is([data-luxe-nav="device"],[data-luxe-nav="departments"],[data-luxe-nav="selector"]) .impact-category-nav .template-cat-links a{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:10px 11px;min-height:88px}
+body.catalog-impact:is([data-luxe-nav="device"],[data-luxe-nav="departments"],[data-luxe-nav="selector"]) .impact-category-nav .template-cat-links a img{width:68px;height:68px;flex:none;border-radius:calc(var(--st-radius)*.5)!important}
+body.catalog-impact[data-luxe-nav="device"] .impact-category-nav .template-cat-links a img{object-fit:contain;background:var(--st-card-img-bg)}
+body.catalog-impact[data-luxe-nav="selector"] .impact-category-nav .template-cat-links a{border:0;border-bottom:2px solid var(--st-accent);border-radius:0;background:var(--lux-surface)}
+body.catalog-impact[data-luxe-nav="departments"] .impact-category-nav .template-cat-links a svg,body.catalog-impact[data-luxe-nav="selector"] .impact-category-nav .template-cat-links a svg{margin-left:auto}
+/* Intentional catalog hierarchy and action styling. */
+body.catalog-impact[data-brand] .market-section-head{padding-top:7px;border-top:1px solid var(--lux-line)}
+body.catalog-impact[data-brand] .market-section-head h2,body.catalog-impact[data-brand] .market-section-head h2 span{font-weight:730;letter-spacing:-.048em}
+body.catalog-impact:is([data-luxe-cards="editorial"],[data-luxe-cards="jewel"],[data-luxe-cards="perfume"],[data-luxe-cards="artisan"],[data-luxe-cards="portfolio"],[data-luxe-cards="interior"],[data-luxe-cards="hotel"],[data-luxe-cards="botanical"],[data-luxe-cards="restaurant"],[data-luxe-cards="coffee"]) .market-section-head h2,body.catalog-impact:is([data-luxe-cards="editorial"],[data-luxe-cards="jewel"],[data-luxe-cards="perfume"],[data-luxe-cards="artisan"],[data-luxe-cards="portfolio"],[data-luxe-cards="interior"],[data-luxe-cards="hotel"],[data-luxe-cards="botanical"],[data-luxe-cards="restaurant"],[data-luxe-cards="coffee"]) .market-section-head h2 span{font-family:var(--lux-serif,var(--st-font));font-weight:500;letter-spacing:-.055em}
+body.catalog-impact[data-brand] .filter-row .filter{font-weight:620;min-height:41px;letter-spacing:-.015em}
+body.catalog-impact[data-brand] .market-grid .market-card .market-add{min-height:44px}
+body.catalog-impact[data-brand] .market-grid .market-card .product-visual img{filter:brightness(var(--st-impact-card-brightness,1)) saturate(var(--st-impact-card-saturation,1))}
+body.catalog-impact[data-brand] .market-grid .market-card .product-info{min-width:0;overflow-wrap:anywhere}
+body.catalog-impact[data-brand] .market-grid .market-card .product-title h3{overflow-wrap:anywhere}
+body.catalog-impact[data-brand] .market-grid .market-card .market-price strong{font-variant-numeric:tabular-nums}
+body.catalog-impact:is([data-luxe-cards="tech"],[data-luxe-cards="market"],[data-luxe-cards="parts"],[data-luxe-cards="equipment"],[data-luxe-cards="tools"],[data-luxe-cards="stationery"],[data-luxe-cards="grocery"],[data-luxe-cards="shoe"],[data-luxe-cards="eyewear"],[data-luxe-cards="pet"]) {--sig-card-edge:1px;--sig-photo-inset:10px;--sig-photo-radius:0;--sig-card-shadow:none;--sig-title-weight:720}
+body.catalog-impact:is([data-luxe-cards="tech"],[data-luxe-cards="market"],[data-luxe-cards="parts"],[data-luxe-cards="equipment"],[data-luxe-cards="tools"],[data-luxe-cards="stationery"],[data-luxe-cards="grocery"],[data-luxe-cards="shoe"],[data-luxe-cards="eyewear"],[data-luxe-cards="pet"]).catalog-hd.store-body .market-grid .market-card .product-info{border-top:1px solid var(--lux-line)}
+body.catalog-impact[data-luxe-cards="tech"]{--sig-photo-inset:18px;--sig-title-weight:650}
+body.catalog-impact[data-luxe-cards="shoe"]{--sig-photo-inset:5px;--sig-title-weight:800}
+body.catalog-impact[data-luxe-cards="eyewear"]{--sig-photo-inset:18px;--sig-title-weight:600}
+body.catalog-impact[data-luxe-cards="stationery"]{--sig-photo-inset:7px;--sig-title-weight:650}
+body.catalog-impact[data-luxe-cards="grocery"]{--sig-photo-inset:7px;--sig-title-weight:670}
+body.catalog-impact[data-luxe-cards="pet"]{--sig-photo-inset:6px}
+body.catalog-impact:is([data-luxe-cards="editorial"],[data-luxe-cards="jewel"],[data-luxe-cards="perfume"],[data-luxe-cards="artisan"],[data-luxe-cards="portfolio"],[data-luxe-cards="interior"],[data-luxe-cards="event"],[data-luxe-cards="hotel"],[data-luxe-cards="botanical"]){--sig-card-edge:0;--sig-card-shadow:none;--sig-card-background:var(--st-page-bg);--sig-title-weight:570;--sig-photo-inset:0;--sig-photo-radius:var(--st-card-radius)}
+body.catalog-impact:is([data-luxe-cards="editorial"],[data-luxe-cards="jewel"],[data-luxe-cards="perfume"],[data-luxe-cards="artisan"],[data-luxe-cards="portfolio"],[data-luxe-cards="interior"],[data-luxe-cards="event"],[data-luxe-cards="hotel"],[data-luxe-cards="botanical"]).catalog-hd.store-body .market-grid .market-card .product-info{padding-inline:0;border-bottom:1px solid var(--lux-line)}
+body.catalog-impact:is([data-luxe-cards="jewel"],[data-luxe-cards="perfume"]){--sig-photo-inset:15px;--sig-card-align:center;--sig-title-weight:520}
+body.catalog-impact[data-luxe-cards="editorial"] .market-card .product-cat,body.catalog-impact[data-luxe-cards="artisan"] .market-card .product-cat{font-weight:500;color:var(--st-muted)}
+body.catalog-impact[data-luxe-cards="botanical"] .market-card .product-title h3,body.catalog-impact[data-luxe-cards="jewel"] .market-card .product-title h3,body.catalog-impact[data-luxe-cards="perfume"] .market-card .product-title h3{font-family:var(--lux-serif,var(--st-font));font-weight:520}
+body.catalog-impact:is([data-luxe-cards="vehicle"],[data-luxe-cards="property"],[data-luxe-cards="travel"],[data-luxe-cards="rental"],[data-luxe-cards="agro"],[data-luxe-cards="project"],[data-luxe-cards="solar"]){--sig-card-edge:1px;--sig-card-shadow:0 4px 16px #17243409;--sig-title-weight:710;--sig-photo-inset:0;--sig-photo-radius:0}
+body.catalog-impact:is([data-luxe-cards="vehicle"],[data-luxe-cards="property"],[data-luxe-cards="travel"],[data-luxe-cards="rental"],[data-luxe-cards="agro"],[data-luxe-cards="project"],[data-luxe-cards="solar"]) .market-card .sig-action{border-top:1px solid var(--lux-line);padding-top:13px;gap:10px}
+body.catalog-impact[data-luxe-cards="property"] .market-card .product-title h3{font-family:var(--lux-serif,var(--st-font));font-weight:520}
+body.catalog-impact[data-luxe-cards="vehicle"] .market-card .product-cat{letter-spacing:.14em}
+body.catalog-impact:is([data-luxe-cards="restaurant"],[data-luxe-cards="coffee"],[data-luxe-cards="takeaway"],[data-luxe-cards="gelato"],[data-luxe-cards="patisserie"]){--sig-photo-inset:0;--sig-card-edge:0;--sig-card-shadow:none;--sig-title-weight:750;--sig-photo-radius:var(--st-card-radius)}
+body.catalog-impact[data-luxe-cards="takeaway"].catalog-hd.store-body .market-grid .market-card{border:1px solid var(--st-card-border);border-bottom:3px solid var(--st-accent)}
+body.catalog-impact[data-luxe-cards="restaurant"].catalog-hd.store-body .market-grid .market-card .product-info{padding-inline:0;border-bottom:1px solid var(--lux-line)}
+body.catalog-impact[data-luxe-cards="patisserie"]{--sig-card-align:center;--sig-title-weight:600}
+body.catalog-impact[data-luxe-cards="gelato"]{--sig-title-weight:820;--sig-card-shadow:0 4px 0 var(--lux-line)}
+body.catalog-impact:is([data-luxe-cards="service"],[data-luxe-cards="legal"],[data-luxe-cards="finance"],[data-luxe-cards="clean"],[data-luxe-cards="care"],[data-luxe-cards="garage"],[data-luxe-cards="course"],[data-luxe-cards="wellness"],[data-luxe-cards="fitness"],[data-luxe-cards="salon"],[data-luxe-cards="barber"]){--sig-card-edge:1px;--sig-card-shadow:none;--sig-title-weight:680;--sig-photo-inset:0;--sig-photo-radius:0}
+body.catalog-impact:is([data-luxe-cards="service"],[data-luxe-cards="legal"],[data-luxe-cards="finance"],[data-luxe-cards="clean"],[data-luxe-cards="care"],[data-luxe-cards="garage"],[data-luxe-cards="course"]) .market-card .sig-action{border-top:1px solid var(--lux-line);padding-top:12px}
+body.catalog-impact[data-luxe-cards="legal"]{--sig-card-edge:0;--sig-title-weight:560}
+body.catalog-impact[data-luxe-cards="legal"] .market-card .product-title h3{font-family:var(--lux-serif,var(--st-font));font-weight:550}
+body.catalog-impact[data-luxe-cards="salon"],body.catalog-impact[data-luxe-cards="wellness"]{--sig-card-edge:0;--sig-title-weight:550}
+body.catalog-impact:is([data-luxe-cards="sports"],[data-luxe-cards="fitness"],[data-luxe-cards="barber"],[data-luxe-cards="garage"]){--sig-title-weight:820;--sig-title-spacing:-.04em}
+body.catalog-impact:is([data-luxe-cards="sports"],[data-luxe-cards="fitness"],[data-luxe-cards="barber"],[data-luxe-cards="garage"]) .market-card .product-info{border-top:3px solid var(--st-accent)}
+body.catalog-impact[data-luxe-cards="beauty"]{--sig-photo-inset:5px;--sig-card-edge:1px;--sig-title-weight:640}
+/* A compact horizontal format is reserved for actual menu and booking items, not huge empty cards. */
+@media(min-width:900px){
+ body.catalog-impact:is([data-luxe-cards="coffee"],[data-luxe-cards="legal"],[data-luxe-cards="finance"],[data-luxe-cards="service"]).catalog-hd.store-body .market-grid .market-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);min-height:0;align-items:stretch}
+ body.catalog-impact:is([data-luxe-cards="coffee"],[data-luxe-cards="legal"],[data-luxe-cards="finance"],[data-luxe-cards="service"]).catalog-hd.store-body .market-grid .market-card .product-visual{height:100%;min-height:var(--st-card-img-height)}
+ body.catalog-impact:is([data-luxe-cards="coffee"],[data-luxe-cards="legal"],[data-luxe-cards="finance"],[data-luxe-cards="service"]).catalog-hd.store-body .market-grid .market-card .product-info{padding:clamp(12px,1.5vw,var(--st-card-padding));justify-content:center}
+ body.catalog-impact:is([data-luxe-cards="coffee"],[data-luxe-cards="legal"],[data-luxe-cards="finance"],[data-luxe-cards="service"]) .market-card .sig-action{flex-direction:column;align-items:stretch;gap:8px;margin-top:8px}
+}
+@media(max-width:740px){
+ body.catalog-impact.catalog-hd.store-body[data-brand] .market-main{gap:22px;padding-top:12px}
+ body.catalog-impact[data-brand] .market-header .header-row{min-height:58px;gap:9px}
+ body.catalog-impact[data-brand] .market-header .market-search{max-width:none;margin:0}
+ body.catalog-impact[data-brand] .market-nav .nav-row{justify-content:flex-start;min-height:40px;gap:14px}
+ body.catalog-impact[data-brand] .market-nav .nav-right{margin-left:0}
+ body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side]{grid-template-columns:minmax(0,1fr);gap:10px}
+ body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0;height:auto;padding:0;gap:0;overflow:hidden;align-items:start}
+ body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-text{grid-column:1;grid-row:2;align-self:auto;justify-self:stretch;align-items:flex-start;max-width:none;width:100%;margin:0;padding:var(--st-hero-padding-m);text-align:left;background:var(--st-hero-bg);box-shadow:none;border-radius:0}
+ body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-text h1{font-size:var(--st-hero-title-size-m);line-height:1.02;letter-spacing:var(--lux-tracking,-.055em);max-width:none;margin:9px 0 12px;overflow-wrap:anywhere}
+ body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-text p{font-size:var(--st-hero-desc-size-m);line-height:1.45;margin:0 0 16px}
+ body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-visual{grid-column:1;grid-row:1;min-height:0;height:var(--st-hero-img-height-m);width:100%;margin:0;border-radius:0!important}
+ body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-visual img{height:100%;width:100%;position:absolute;inset:0}
+ body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero .promo-kicker{font-size:9px;letter-spacing:.1em}
+ body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-text .market-primary{min-height:46px;font-size:13px}
+ body.catalog-impact:is([data-luxe="runway"],[data-luxe="portfolio"],[data-luxe="interiors"],[data-luxe="jewel"],[data-luxe="studio"],[data-luxe="stage"],[data-luxe="creative"],[data-luxe="finance"],[data-luxe="learn"],[data-luxe="poster"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{grid-row:1}
+ body.catalog-impact:is([data-luxe="runway"],[data-luxe="portfolio"],[data-luxe="interiors"],[data-luxe="jewel"],[data-luxe="studio"],[data-luxe="stage"],[data-luxe="creative"],[data-luxe="finance"],[data-luxe="learn"],[data-luxe="poster"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-visual{grid-row:2}
+ body.catalog-impact:is([data-luxe="runway"],[data-luxe="jewel"],[data-luxe="resort"],[data-luxe="event"],[data-luxe="retreat"]).catalog-hd.store-body .market-hero[data-side] .main-promo .promo-text{align-items:center;text-align:center}
+ body.catalog-impact[data-luxe] .side-promos{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:8px}
+ body.catalog-impact[data-luxe] .side-promos .side-promo{min-height:104px}
+ body.catalog-impact[data-luxe-nav] .impact-category-nav .template-cat-heading{font-size:11px;padding-bottom:7px;margin-bottom:9px}
+ body.catalog-impact[data-luxe-nav] .impact-category-nav .template-cat-links{gap:8px;justify-content:flex-start!important}
+ body.catalog-impact[data-luxe-nav] .impact-category-nav .template-cat-links a{flex:0 0 auto;min-width:108px;max-width:170px;font-size:12px}
+ body.catalog-impact:is([data-luxe-nav="lookbook"],[data-luxe-nav="occasions"],[data-luxe-nav="flavors"]) .impact-category-nav .template-cat-links a{width:127px;min-width:127px}
+ body.catalog-impact:is([data-luxe-nav="lookbook"],[data-luxe-nav="occasions"],[data-luxe-nav="flavors"]) .impact-category-nav .template-cat-links a img{height:87px}
+ body.catalog-impact:is([data-luxe-nav="lookbook"],[data-luxe-nav="occasions"],[data-luxe-nav="flavors"]) .impact-category-nav .template-cat-links a span{padding:9px 8px}
+ body.catalog-impact:is([data-luxe-nav="device"],[data-luxe-nav="departments"],[data-luxe-nav="selector"]) .impact-category-nav .template-cat-links a{min-height:61px;padding:6px;gap:7px;min-width:125px}
+ body.catalog-impact:is([data-luxe-nav="device"],[data-luxe-nav="departments"],[data-luxe-nav="selector"]) .impact-category-nav .template-cat-links a img{width:44px;height:44px}
+ body.catalog-impact[data-brand] .market-section-head{padding-top:10px}
+ body.catalog-impact[data-brand] .market-section-head h2,body.catalog-impact[data-brand] .market-section-head h2 span{font-size:var(--st-catalog-title-size-m)}
+ body.catalog-impact[data-brand] .market-grid .market-card .product-info{padding:var(--st-card-padding-m)}
+ body.catalog-impact[data-brand] .market-grid .market-card .market-add{min-height:44px}
+ body.catalog-impact:is([data-luxe-cards="coffee"],[data-luxe-cards="legal"],[data-luxe-cards="finance"],[data-luxe-cards="service"]).catalog-hd.store-body .market-grid .market-card{display:flex;flex-direction:column}
+ body.catalog-impact:is([data-luxe-cards="coffee"],[data-luxe-cards="legal"],[data-luxe-cards="finance"],[data-luxe-cards="service"]).catalog-hd.store-body .market-grid .market-card .product-visual{height:var(--st-card-img-height-m);min-height:0}
+ body.catalog-impact[data-brand] .mobile-store-nav{min-height:64px;background:var(--st-impact-mobile-nav-bg);box-shadow:0 -6px 22px #10182a0c}
+}
+
+/* Respect the merchant's photo sizing, focal-point and corner controls. */
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-visual img{width:var(--st-hero-img-width);left:50%;right:auto;transform:translateX(-50%);border-radius:var(--st-hero-img-radius)!important}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe][data-impact-photo-x="left"] .market-hero[data-side] .main-promo .promo-visual img{object-position:left var(--st-impact-photo-y)}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe][data-impact-photo-x="center"] .market-hero[data-side] .main-promo .promo-visual img{object-position:center var(--st-impact-photo-y)}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe][data-impact-photo-x="right"] .market-hero[data-side] .main-promo .promo-visual img{object-position:right var(--st-impact-photo-y)}
+@media(min-width:741px) and (max-width:1100px){
+ body.catalog-impact:is([data-luxe="stage"],[data-luxe="bento"]).catalog-hd.store-body .market-hero[data-side="1"]{grid-template-columns:1fr}
+ body.catalog-impact:is([data-luxe="stage"],[data-luxe="bento"]).catalog-hd.store-body .side-promos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+}
+/* Fashion uses a true campaign triptych; craft and jewelry have their own gallery proportions.
+   Each image is independently editable among the three existing Studio banner assets. */
+body.catalog-impact[data-luxe] .luxe-editorial-strip{display:grid;position:absolute;inset:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--st-hero-bg)}
+body.catalog-impact[data-luxe="studio"] .luxe-editorial-strip{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr)}
+body.catalog-impact[data-luxe="jewel"] .luxe-editorial-strip{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
+body.catalog-impact.catalog-hd.store-body[data-brand][data-luxe] .market-hero[data-side] .main-promo .promo-visual .luxe-editorial-strip img{position:relative;inset:auto;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;transform:none;object-fit:cover;object-position:center var(--st-impact-photo-y);border-radius:0!important;filter:brightness(var(--st-impact-brightness,100%)) saturate(var(--st-impact-saturation,100%))}
+body.catalog-impact[data-luxe="runway"] .luxe-editorial-strip img{object-position:center 24%!important}
+body.catalog-impact[data-luxe="jewel"] .luxe-editorial-strip img{object-fit:cover;object-position:center}
+@media(max-width:740px){
+ body.catalog-impact[data-luxe] .luxe-editorial-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ body.catalog-impact[data-luxe="runway"] .luxe-editorial-strip img:first-child{display:none}
+ body.catalog-impact[data-luxe="studio"] .luxe-editorial-strip img:last-child,body.catalog-impact[data-luxe="jewel"] .luxe-editorial-strip img:last-child{display:none}
+ body.catalog-impact[data-luxe="runway"].catalog-hd.store-body .market-hero[data-side] .main-promo .promo-visual{height:var(--st-hero-img-height-m);min-height:0}
+}
+/* Mobile photo panel: exactly two portrait tiles, one uninterrupted row. */
+@media(max-width:740px){
+ body.catalog-impact[data-luxe] .luxe-editorial-strip{grid-template-rows:minmax(0,1fr);grid-auto-rows:0;overflow:hidden}
+ body.catalog-impact[data-luxe="runway"] .luxe-editorial-strip img:first-child,
+ body.catalog-impact[data-luxe="studio"] .luxe-editorial-strip img:last-child,
+ body.catalog-impact[data-luxe="jewel"] .luxe-editorial-strip img:last-child{display:none!important}
+}
