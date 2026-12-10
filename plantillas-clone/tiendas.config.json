@@ -1,0 +1,9 @@
+{
+  "dominio": "",
+  "whatsapp": "",
+  "moneda": "S/",
+  "salida": "dist",
+  "limpiarMarcaDemo": true,
+  "excluir": [],
+  "tiendas": {}
+}

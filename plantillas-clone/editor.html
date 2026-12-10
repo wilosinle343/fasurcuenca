@@ -767,12 +767,53 @@ $('#tabs').addEventListener('click', e => {
 
 const body = $('#tabBody');
 
+function syncMetaName(name){
+  const doc = state.doc;
+  if (!doc) return;
+  const title = doc.querySelector('title');
+  if (title){
+    const parts = title.textContent.split('|');
+    title.textContent = parts.length > 1 ? name + ' |' + parts.slice(1).join('|') : name;
+  }
+  doc.querySelectorAll('meta[property="og:site_name"], meta[property="og:title"], meta[name="twitter:title"], meta[property="og:image:alt"]')
+    .forEach(m => {
+      const isAlt = m.getAttribute('property') === 'og:image:alt';
+      m.setAttribute('content', isAlt ? 'Portada de ' + name : name);
+    });
+  const modal = doc.getElementById('ec-share-modal');
+  if (modal){
+    modal.setAttribute('data-title', name);
+    const b = modal.querySelector('figcaption b');
+    if (b) b.textContent = name;
+  }
+  doc.querySelectorAll('[data-theme-text="setting_name"]').forEach(el => { el.textContent = name; });
+}
+
+function syncMetaDescription(text){
+  const doc = state.doc;
+  if (!doc) return;
+  doc.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
+    .forEach(m => m.setAttribute('content', text));
+  const modal = doc.getElementById('ec-share-modal');
+  if (modal) modal.setAttribute('data-description', text);
+}
+
 body.addEventListener('input', e => {
   const t = e.target;
 
   if (t.dataset.textKey){
     const key = t.dataset.textKey;
     state.doc.querySelectorAll('[data-theme-text="' + key + '"]').forEach(el => { el.textContent = t.value; });
+    if (key === 'setting_name') {
+      state.data.name = t.value;
+      syncMetaName(t.value);
+      const biz = body.querySelector('[data-biz="name"]');
+      if (biz) biz.value = t.value;
+    } else if (key === 'setting_description') {
+      syncMetaDescription(t.value);
+      const meta = body.querySelector('[data-meta="description"]');
+      if (meta) meta.value = t.value;
+    }
     markDirty();
     schedulePreview();
     return;
@@ -793,7 +834,12 @@ body.addEventListener('input', e => {
 
   if (t.dataset.biz){
     state.data[t.dataset.biz] = t.value;
-    if (t.dataset.biz === 'name') state.doc.querySelectorAll('[data-theme-text="setting_name"]').forEach(el => { if (!el.textContent.trim()) el.textContent = t.value; });
+    if (t.dataset.biz === 'name') {
+      syncMetaName(t.value);
+      const tf = body.querySelector('[data-text-key="setting_name"]');
+      if (tf) tf.value = t.value;
+    }
+    if (t.dataset.biz === 'currency') syncProductsToDoc();
     markDirty();
     schedulePreview();
     return;

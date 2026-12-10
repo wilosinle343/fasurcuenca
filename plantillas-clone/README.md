@@ -2,12 +2,17 @@
 
 Copia local de `https://ecnlatamacademy.com/ventas/plantillas/` con la galería y los **66 modelos** demostrativos.
 
+> **Para administrar, editar y publicar:** lee **[ADMINISTRACION.md](ADMINISTRACION.md)**.  
+> **Fichas de las 66 tiendas:** **[INVENTARIO.md](INVENTARIO.md)**.
+
 ## Contenido
 
 ```
 plantillas-clone/
 ├─ index.html                  Galería completa (buscador y vista previa funcionales)
 ├─ editor.html                 Editor visual: textos, diseño, productos e imágenes
+├─ serve.ps1                   Servidor local + API de guardado
+├─ tiendas.config.json         Dominio, WhatsApp y reglas de publicación
 ├─ modelos/
 │  ├─ moda/index.html          Modelo ATELIER
 │  ├─ tecnologia/index.html    Modelo NEXO TECH
@@ -17,7 +22,18 @@ plantillas-clone/
 │  ├─ gallery-marketplace.*    Estilos y JS de la galería
 │  ├─ theme-<modelo>.css       Colores y tipografía de cada modelo (editable)
 │  └─ cover-<modelo>.jpg       Portadas de cada modelo
-└─ serve.ps1                   Servidor local + API de guardado
+├─ tools/                      Auditoría, inventario, publicación y creación
+└─ dist/                       Salida de publicación (se regenera)
+```
+
+## Comandos
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\serve.ps1   # galería + editor
+node tools/auditar.mjs                                  # diagnóstico
+node tools/inventario.mjs                               # fichas de las 66
+node tools/publicar.mjs                                 # sitio estático en dist/
+node tools/publicar.mjs --tienda moda                   # tienda individual
 ```
 
 ## Editor visual (recomendado)

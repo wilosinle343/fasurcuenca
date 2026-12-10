@@ -1,0 +1,16 @@
+{
+  "name": "plantillas-ecn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Administración de las 66 plantillas de tiendas virtuales ECN",
+  "scripts": {
+    "servir": "powershell -ExecutionPolicy Bypass -File ./serve.ps1",
+    "auditar": "node tools/auditar.mjs",
+    "normalizar": "node tools/normalizar.mjs",
+    "inventario": "node tools/inventario.mjs",
+    "publicar": "node tools/publicar.mjs",
+    "publicar:tienda": "node tools/publicar.mjs --tienda",
+    "previsualizar": "node tools/previsualizar.mjs",
+    "nueva:tienda": "node tools/nueva-tienda.mjs"
+  }
+}

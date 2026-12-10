@@ -1,9 +1,11 @@
 # Cómo editar las plantillas
 
+> **Guía actualizada:** el proceso de administración, validación y publicación está en **[ADMINISTRACION.md](ADMINISTRACION.md)**. Este documento queda como referencia manual detallada.
+
 Ruta base del clon:
 
 ```
-C:\Users\esthe\OneDrive\Documents\Proyecto predeterminado\plantillas-clone
+E:\plantillas-clone_2026-12-09_completo\plantillas-clone
 ```
 
 Abre la carpeta con **VS Code** (o cualquier editor de texto) y trabaja siempre sobre una copia de seguridad. Después de guardar, recarga el navegador con **Ctrl + F5** para saltar la caché.
@@ -15,7 +17,7 @@ Abre la carpeta con **VS Code** (o cualquier editor de texto) y trabaja siempre 
 Incluí un editor propio con formularios y vista previa en vivo. Solo necesitas el servidor local:
 
 ```powershell
-cd "C:\Users\esthe\OneDrive\Documents\Proyecto predeterminado\plantillas-clone"
+cd "E:\plantillas-clone_2026-12-09_completo\plantillas-clone"
 powershell -ExecutionPolicy Bypass -File .\serve.ps1
 ```
 
