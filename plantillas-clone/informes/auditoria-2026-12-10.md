@@ -2,7 +2,7 @@
 
 - Modelos auditados: **66**
 - Errores: **0**
-- Advertencias: **198**
+- Advertencias: **197**
 
 ## Resumen por modelo
 
@@ -68,7 +68,7 @@
 | serviciotecnico | 6 | 6 | 12 | 164 | 0 | 3 |
 | spa | 12 | 12 | 24 | 164 | 0 | 3 |
 | tallermecanico | 12 | 12 | 24 | 164 | 0 | 3 |
-| tecnologia | 12 | 12 | 24 | 164 | 0 | 3 |
+| tecnologia | 12 | 12 | 24 | 164 | 0 | 2 |
 | tienda | 12 | 12 | 24 | 164 | 0 | 3 |
 | vehiculos | 12 | 12 | 24 | 164 | 0 | 3 |
 | veterinaria | 12 | 12 | 24 | 164 | 0 | 3 |
@@ -382,7 +382,6 @@ Sin hallazgos.
 - og:image relativo ("../../assets/cover-tallermecanico.jpg"): se corrige al publicar
 
 ### tecnologia
-- WhatsApp vacío: el botón de pedido queda en modo demostración
 - og:url relativo ("../../modelos/tecnologia/index.html"): se corrige al publicar
 - og:image relativo ("../../assets/cover-tecnologia.jpg"): se corrige al publicar
 
