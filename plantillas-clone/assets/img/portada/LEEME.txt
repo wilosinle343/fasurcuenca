@@ -1,0 +1,40 @@
+FOTOS DE LA PORTADA
+
+AQUI van las fotos que quieres que se reproduzcan en la portada.
+Todo lo que pongas en esta carpeta aparece en la portada, en orden.
+
+COMO USARLA
+
+1. Copia tus fotos en esta carpeta (assets\img\portada).
+   - Cantidad: las que quieras. Con 1 se queda fija; con 2 o mas rota sola.
+   - Formatos: JPG, PNG, WebP, GIF animado, TIFF.
+   - Cualquier tamano: el script las recorta a 1500 x 1000.
+2. Ejecuta en la carpeta principal:  ACTUALIZAR-PORTADA.cmd
+3. Recarga la tienda con Ctrl + F5.
+
+ORDEN
+Se ordenan por nombre. Usa prefijos numericos para decidir cual va primero:
+
+   01-audifonos.jpg
+   02-relojes.jpg
+   03-plancha.jpg
+   ...
+   10-camaras.jpg
+
+Sin numeros, se ordenan alfabeticamente.
+
+TEXTO QUE APARECE EN LA ETIQUETA
+Sale del nombre del archivo: "04-plancha-de-cabello.jpg" muestra
+"Plancha de cabello".
+
+VIDEO
+Si pones un archivo llamado portada.mp4 en esta carpeta, la portada
+reproduce ese video en lugar de las fotos.
+
+IMPORTANTE
+- La carpeta "web" y el archivo "portada.json" los genera el script.
+  No los edites a mano.
+- Si borras una foto, vuelve a ejecutar ACTUALIZAR-PORTADA.cmd para que
+  desaparezca de la portada.
+- Tus fotos originales quedan aqui intactas; el script guarda copias
+  optimizadas dentro de "web".

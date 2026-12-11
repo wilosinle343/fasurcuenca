@@ -45,6 +45,16 @@ Qué puedes hacer ahí, por plantilla:
 
 > Si necesitas difusión o control de versiones, sigue usando los métodos manuales de esta guía; el editor hace exactamente los mismos cambios, pero desde un formulario.
 
+### Portada de FARO SUR: manda la carpeta, no el editor
+
+En `tecnologia` la portada se arma sola con las fotos de `assets\img\portada\`:
+
+1. Copia ahí las fotos que quieras mostrar (las que sean, con el nombre que quieras).
+2. Doble clic en `ACTUALIZAR-PORTADA.cmd`.
+3. `Ctrl + F5` en la tienda.
+
+El script recorta a 1500 × 1000, ordena por nombre (usa prefijos `01-`, `02-`…) y escribe `portada.json`. La etiqueta sobre la foto sale del nombre del archivo. En esa carpeta, la pestaña **Imágenes** del editor no manda: la portada siempre refleja la carpeta.
+
 ---
 
 ## 1. Qué archivo tocar según lo que quieras cambiar

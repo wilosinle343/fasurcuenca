@@ -248,6 +248,26 @@ function moduleAssets(html, id) {
   }
   // Portada usada por OG y por el modal.
   refs.add(`assets/cover-${id}.jpg`);
+
+  // Portada por carpeta: el HTML solo referencia portada.json; hay que copiar
+  // tambien las fotos que ese archivo lista (y el video si lo hay).
+  if (html.includes('assets/img/portada/portada.json')) {
+    const manifest = path.join(SITE_ROOT, 'assets/img/portada/portada.json');
+    refs.add('assets/img/portada/portada.json');
+    if (fs.existsSync(manifest)) {
+      try {
+        const data = JSON.parse(readText(manifest));
+        const addPortada = (rel) => {
+          const clean = String(rel || '').replace(/^\.?\//, '');
+          if (clean) refs.add(`assets/img/portada/${clean}`);
+        };
+        for (const foto of data.fotos || []) addPortada(foto && foto.src);
+        addPortada(data.video);
+      } catch {
+        warnings.push(`[${id}] portada.json invalido: no se copiaron las fotos de la portada`);
+      }
+    }
+  }
   return [...refs];
 }
 

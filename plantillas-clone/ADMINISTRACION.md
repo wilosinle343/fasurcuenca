@@ -266,6 +266,7 @@ npm run publicar -- --tienda atelier
 - Reemplazo sin tocar HTML: conserva el nombre del archivo en `assets/img/remote/`.
 - Las tarjetas suelen tener `src` y `srcset`; el editor elimina `srcset` al cambiar la imagen.
 - El hero usa `data-theme-asset="hero"`.
+- **Portada de FARO SUR (`tecnologia`) por carpeta:** las fotos de la portada ya no están fijas en el HTML; salen de `assets/img/portada/`. Deja ahí las fotos que quieras (cualquier cantidad y nombre), ejecuta `ACTUALIZAR-PORTADA.cmd` y recarga. El script recorta a 1500×1000, genera las copias en `assets/img/portada/web/` y la lista `portada.json`. Si pones `portada.mp4` en esa carpeta, la portada reproduce el video.
 - La portada de la galería es `assets/cover-<id>.jpg`; para cambiarla, reemplaza el archivo conservando el nombre (o usa el mismo nombre del nuevo).
 - El editor incrusta archivos ≤ 1.5 MB en base64. Para catálogos grandes, usa archivos en disco: el HTML queda liviano.
 
@@ -289,6 +290,8 @@ Revisa:
 - Informe completo en `informes/auditoria-<fecha>.md`.
 
 La auditoría comprueba: JSON válido, ids únicos, tarjetas ↔ productos, precios, ofertas, stock, imágenes existentes, variables del tema, SEO, galería y enlaces.
+
+> Si cambiaste fotos de la portada de `tecnologia`, ejecuta `ACTUALIZAR-PORTADA.cmd` antes de auditar y publicar: `dist/` copia lo que esté en `assets/img/portada/`.
 
 ### P8 · Publicar la galería completa
 

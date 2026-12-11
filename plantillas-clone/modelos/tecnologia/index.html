@@ -10,22 +10,12 @@
  <main class="wrap market-main" data-studio-section="global">
  <section id="inicio" class="un-hero un-hero-launch" data-theme-visible="show_hero" data-studio-section="hero">
   <div class="un-campaign"><figure class="un-art un-hero-media" id="heroMedia">
-  <div class="hero-slides" aria-label="Portada interactiva de productos">
-    <img data-theme-asset="hero" data-asset-fallback="../../assets/cover-tecnologia.jpg" class="hero-slide is-active" src="../../assets/img/hero-tec-audifonos.jpg" alt="Audífonos" loading="eager" decoding="async">
-    <img class="hero-slide" src="../../assets/img/hero-tec-reloj.jpg" alt="Relojes" loading="lazy" decoding="async">
-    <img class="hero-slide" src="../../assets/img/hero-tec-plancha.jpg" alt="Plancha" loading="lazy" decoding="async">
-    <img class="hero-slide" src="../../assets/img/hero-tec-plancha-cabello.jpg" alt="Plancha de cabello" loading="lazy" decoding="async">
-    <img class="hero-slide" src="../../assets/img/hero-tec-radio-mp4.jpg" alt="Radio MP4" loading="lazy" decoding="async">
+  <div class="hero-slides" data-portada="../../assets/img/portada/portada.json" aria-label="Portada interactiva de productos">
+    <img data-theme-asset="hero" data-asset-fallback="../../assets/cover-tecnologia.jpg" class="hero-slide is-active" src="../../assets/cover-tecnologia.jpg" alt="Portada" loading="eager" decoding="async">
   </div>
   <video class="hero-video" id="heroVideo" muted autoplay loop playsinline preload="metadata" poster="../../assets/cover-tecnologia.jpg" style="display:none"></video>
-  <div class="hero-dots" id="heroDots" aria-label="Cambiar imagen">
-    <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Audífonos"></button>
-    <button type="button" class="hero-dot" data-slide="1" aria-label="Relojes"></button>
-    <button type="button" class="hero-dot" data-slide="2" aria-label="Plancha"></button>
-    <button type="button" class="hero-dot" data-slide="3" aria-label="Plancha de cabello"></button>
-    <button type="button" class="hero-dot" data-slide="4" aria-label="Radio MP4"></button>
-  </div>
-  <div class="hero-badge"><span class="hero-badge-dot"></span><span id="heroBadgeText">Audífonos</span></div>
+  <div class="hero-dots" id="heroDots" aria-label="Cambiar imagen"></div>
+  <div class="hero-badge"><span class="hero-badge-dot"></span><span id="heroBadgeText">Portada</span></div>
 </figure> <div class="un-copy"><span class="un-kicker"><i></i><span data-theme-text="hero_kicker">DIGITAL Y CONECTADO</span></span><h1><span data-theme-text="setting_tagline">Todo tu mundo, mejor conectado.</span></h1><p><span data-theme-text="setting_description">Audio, dispositivos y accesorios para crear tu propio ecosistema.</span></p><a class="un-cta" href="#catalogo"><span data-theme-text="hero_cta">Encuentra tu dispositivo</span> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><span class="un-small-note">Audio · Wearables · Accesorios</span></div>
  <div class="un-campaign-id"><b>NEXO TECH</b><span>COLLECTION / ECN</span></div></div>
   <div class="un-feature-row" data-theme-visible="show_secondary"><div class="un-feature-intro"><span class="un-section-kicker">DESCUBRE</span><b>Encuentra tu dispositivo</b><a href="#catalogo">Ver catálogo <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a></div> <button class="un-highlight" type="button" data-detail="p1"><img src="../../assets/img/remote/pexels-33034333.jpg" alt="Auriculares inalámbricos" width="450" height="338" srcset="../../assets/img/remote/pexels-33034333.jpg 480w, ../../assets/img/remote/pexels-33034333.jpg 800w, ../../assets/img/remote/pexels-33034333.jpg 1200w, ../../assets/img/remote/pexels-33034333.jpg 1600w" sizes="(max-width: 740px) 95vw, (max-width: 1100px) 50vw, 540px" referrerpolicy="no-referrer" decoding="async" data-img-fallback="../../assets/img/remote/art-tecnologia-headphones.webp" loading="lazy"><span><small>Audio</small><b>Auriculares inalámbricos</b><strong>$ 129.90</strong></span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button>
@@ -106,59 +96,110 @@
 (function(){
   var root = document.getElementById('heroMedia');
   if(!root) return;
-  var slides = Array.prototype.slice.call(root.querySelectorAll('.hero-slide'));
-  var dots = Array.prototype.slice.call(root.querySelectorAll('.hero-dot'));
+  var wrap = root.querySelector('.hero-slides');
+  var dotsWrap = root.querySelector('.hero-dots');
   var video = document.getElementById('heroVideo');
   var badge = document.getElementById('heroBadgeText');
-  var labels = ['Audífonos','Relojes','Plancha','Plancha de cabello','Radio MP4'];
-  var i = 0, timer = null;
-  function hasVideo(){ return video && video.getAttribute('src'); }
+  var slides = [], labels = [], i = 0, timer = null;
+  var INTERVALO = 3200;
+  var manifestUrl = wrap.getAttribute('data-portada');
+
+  function leerSlides(){
+    slides = Array.prototype.slice.call(wrap.querySelectorAll('.hero-slide'));
+    labels = slides.map(function(s){ return s.getAttribute('alt') || ''; });
+  }
+  function pintarPuntos(){
+    dotsWrap.innerHTML = '';
+    slides.forEach(function(_, idx){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hero-dot' + (idx === 0 ? ' is-active' : '');
+      b.setAttribute('data-slide', String(idx));
+      b.setAttribute('aria-label', labels[idx] || ('Imagen ' + (idx + 1)));
+      b.addEventListener('click', function(){ show(idx); start(); });
+      dotsWrap.appendChild(b);
+    });
+    dotsWrap.style.display = slides.length > 1 ? '' : 'none';
+  }
   function show(n){
     if(!slides.length) return;
     i = (n + slides.length) % slides.length;
-    slides.forEach(function(s,idx){ s.classList.toggle('is-active', idx===i); });
-    dots.forEach(function(d,idx){ d.classList.toggle('is-active', idx===i); });
+    for (var k = 0; k < slides.length; k++){
+      slides[k].classList.toggle('is-active', k === i);
+    }
+    var ds = dotsWrap.querySelectorAll('.hero-dot');
+    for (var j = 0; j < ds.length; j++){
+      ds[j].classList.toggle('is-active', j === i);
+    }
     if(badge) badge.textContent = labels[i] || '';
   }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
   function start(){
     stop();
-    if(hasVideo()) return;
-    timer = setInterval(function(){ show(i+1); }, 2600);
+    if(!slides.length || slides.length < 2 || video.getAttribute('src')) return;
+    if((slides[0].getAttribute('src') || '').toLowerCase().indexOf('.gif') > -1) return;
+    timer = setInterval(function(){ show(i + 1); }, INTERVALO);
   }
-  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-  dots.forEach(function(d){ d.addEventListener('click', function(){ show(Number(d.getAttribute('data-slide')||0)); start(); }); });
+  function usarVideo(src){
+    stop();
+    video.src = src;
+    video.style.display = 'block';
+    wrap.style.display = 'none';
+    dotsWrap.style.display = 'none';
+    if(badge) badge.textContent = 'Video de productos';
+  }
+  function arrancarRotacion(){
+    stop();
+    if(!slides.length) return;
+    var src0 = (slides[0].getAttribute('src') || '').toLowerCase();
+    if(src0.indexOf('.gif') > -1){
+      if(badge) badge.textContent = 'Portada animada';
+      show(0);
+      return;
+    }
+    show(0);
+    start();
+  }
+
+  // Contenido de reserva (si el JSON no carga, p. ej. abriendo el archivo sin servidor)
+  leerSlides();
+  pintarPuntos();
+  arrancarRotacion();
+
+  // La portada real: la lista de fotos de assets/img/portada/portada.json
+  function aplicar(datos){
+    var fotos = (datos && datos.fotos) || [];
+    if(!fotos.length) return;
+    var base = new URL(manifestUrl, document.baseURI);
+    wrap.innerHTML = '';
+    fotos.forEach(function(f, idx){
+      var img = document.createElement('img');
+      img.className = 'hero-slide' + (idx === 0 ? ' is-active' : '');
+      img.src = new URL(f.src, base).href;
+      img.alt = f.alt || ('Producto ' + (idx + 1));
+      img.loading = idx === 0 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      wrap.appendChild(img);
+    });
+    leerSlides();
+    pintarPuntos();
+    if(datos.video){ usarVideo(new URL(datos.video, base).href); return; }
+    wrap.style.display = '';
+    arrancarRotacion();
+  }
+
+  if(manifestUrl){
+    var separador = manifestUrl.indexOf('?') > -1 ? '&' : '?';
+    fetch(manifestUrl + separador + 't=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ if(d) aplicar(d); })
+      .catch(function(){});
+  }
+
   root.addEventListener('mouseenter', stop);
   root.addEventListener('mouseleave', start);
   root.addEventListener('touchstart', stop, {passive:true});
   root.addEventListener('touchend', start, {passive:true});
-  function useVideo(src){
-    video.src = src;
-    video.style.display = 'block';
-    root.querySelector('.hero-slides').style.display = 'none';
-    root.querySelector('.hero-dots').style.display = 'none';
-    if(badge) badge.textContent = 'Video de productos';
-  }
-  // Usa video si se configura data-video-src o si existe hero-tecnologia.mp4
-  var videoSrc = root.getAttribute('data-video-src') || '';
-  var firstSrc = (slides[0] && (slides[0].getAttribute('src')||'')).toLowerCase();
-  var isGif = firstSrc.indexOf('.gif') > -1 || firstSrc.indexOf('image/gif') > -1;
-  if(videoSrc){
-    useVideo(videoSrc);
-  } else if(isGif){
-    // Si la portada es un GIF, mostrarlo solo (sin rotacion).
-    slides.forEach(function(s,idx){ s.classList.toggle('is-active', idx===0); });
-    dots.forEach(function(d){ d.style.display='none'; });
-    if(badge) badge.textContent = 'Portada animada';
-  } else {
-    show(0);
-    start();
-    try {
-      fetch('../../assets/img/hero-tecnologia.mp4', {method:'HEAD'}).then(function(r){
-        var ct = (r.headers.get('content-type')||'').toLowerCase();
-        if(r.ok && ct.indexOf('video') !== -1){ stop(); useVideo('../../assets/img/hero-tecnologia.mp4'); }
-      }).catch(function(){});
-    } catch(e) {}
-  }
 })();
 </script>
 <script src="../../assets/app.js" defer=""></script>
