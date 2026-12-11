@@ -177,7 +177,7 @@
       img.className = 'hero-slide' + (idx === 0 ? ' is-active' : '');
       img.src = new URL(f.src, base).href;
       img.alt = f.alt || ('Producto ' + (idx + 1));
-      img.loading = idx === 0 ? 'eager' : 'lazy';
+      img.loading = 'eager';
       img.decoding = 'async';
       wrap.appendChild(img);
     });

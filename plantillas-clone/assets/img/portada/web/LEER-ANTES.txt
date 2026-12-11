@@ -1,0 +1,14 @@
+NO PONGAS FOTOS EN ESTA CARPETA (web)
+
+Esta carpeta es solo de salida: aqui el script guarda las copias
+recortadas y optimizadas de tus fotos. Se regenera cada vez que
+ejecutas ACTUALIZAR-PORTADA.cmd.
+
+Tus fotos originales van una carpeta arriba:
+
+    assets\img\portada
+
+Ejemplo:
+
+    assets\img\portada\01-audifonos.jpg      <- correcto
+    assets\img\portada\web\01-audifonos.jpg  <- NO (copia generada)

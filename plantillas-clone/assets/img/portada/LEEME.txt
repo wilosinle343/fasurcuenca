@@ -33,7 +33,7 @@ reproduce ese video en lugar de las fotos.
 
 IMPORTANTE
 - La carpeta "web" y el archivo "portada.json" los genera el script.
-  No los edites a mano.
+  No los edites a mano y NO pongas fotos dentro de "web": van aqui.
 - Si borras una foto, vuelve a ejecutar ACTUALIZAR-PORTADA.cmd para que
   desaparezca de la portada.
 - Tus fotos originales quedan aqui intactas; el script guarda copias

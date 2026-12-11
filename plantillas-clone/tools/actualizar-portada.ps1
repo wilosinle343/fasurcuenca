@@ -218,10 +218,15 @@ foreach ($foto in $fotos) {
 $video = $null
 if (Test-Path (Join-Path $dirIn "portada.mp4")) { $video = "portada.mp4" }
 
-# Borrar optimizadas que ya no corresponden
+# Borrar solo las copias generadas que ya no corresponden.
+# Un archivo suelto (una foto que el usuario dejo por error aqui) NO se borra.
 Get-ChildItem $dirWeb -File | Where-Object { -not $usados.Contains($_.Name) } | ForEach-Object {
-  Remove-Item $_.FullName -Force
-  Write-Host ("  [limpia] " + $_.Name)
+  if ($_.Name -match '^\d{2,}-.*\.(jpg|gif)$') {
+    Remove-Item $_.FullName -Force
+    Write-Host ("  [limpia] " + $_.Name)
+  } else {
+    Write-Host ("  [aviso] {0} esta dentro de la subcarpeta web. Las fotos van en {1}" -f $_.Name, $dirIn) -ForegroundColor Yellow
+  }
 }
 
 $salida = [ordered]@{
