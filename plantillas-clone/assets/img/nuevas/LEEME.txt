@@ -1,0 +1,26 @@
+COMO CAMBIAR LAS FOTOS DE LA PORTADA
+
+1. Copia tus fotos AQUI (en esta carpeta "nuevas").
+   - Formatos: JPG, PNG, WebP, TIFF. (HEIC del iPhone: exportalo como JPG)
+   - Cualquier tamano sirve: el script las recorta y las ajusta.
+   - Lo ideal: foto horizontal, de al menos 1500 x 1000 px.
+   - Nombre libre. Si el nombre dice "audifono", "reloj", "plancha",
+     "cabello" o "radio/parlante", se coloca en ese lugar automaticamente.
+   - Si no dice nada, se ordenan por nombre de archivo (1, 2, 3...).
+
+2. Vuelve a la carpeta principal y haz doble clic en:
+   REEMPLAZAR-FOTOS-PORTADA.cmd
+
+3. Recarga la tienda con Ctrl + F5.
+
+El script recorta la foto al tamano de la portada (1500 x 1000), corrige
+la orientacion de fotos tomadas con el celular y guarda los archivos con
+el nombre exacto que usa la pagina. Tus originales no se tocan.
+
+Si quieres otro encuadre (mas arriba, mas abajo o mas zoom), edita el HTML
+o pide el ajuste: el recorte se hace desde el centro.
+
+Consejos para que se vea bien:
+- Deja el producto centrado y con aire alrededor.
+- Usa fotos claras y con fondo limpio: la portada les pone un velo azul.
+- Evita texto pequeno en la foto: en celular se pierde.
