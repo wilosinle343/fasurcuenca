@@ -74,7 +74,7 @@
   --st-hero-padding-m:20px;
   --st-hero-img-width:100%;
   --st-hero-img-height:470px;
-  --st-hero-img-height-m:250px;
+  --st-hero-img-height-m:320px;
   --st-hero-img-radius:4px;
   --st-hero-cta-width:130px;
   --st-hero-cta-height:40px;
@@ -163,4 +163,36 @@
   --st-footer-height:135px;
   --st-footer-pad:35px;
   --st-footer-size:13px;
+}
+
+/* FARO SUR: usa el logo propio; oculta el icono generico de la plantilla. */
+.brand .brand-icon{display:none!important}
+
+
+/* HERO INTERACTIVO */
+.un-hero-media{position:relative;overflow:hidden;border-radius:var(--st-hero-img-radius,12px);background:#07122a;width:100%}
+.un-hero-media .hero-slides{position:relative;width:100%;height:var(--st-hero-img-height,470px);min-height:0;aspect-ratio:auto}
+/* Capa azul futurista para unificar todas las fotos */
+.un-hero-media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(80% 70% at 65% 45%, rgba(21,87,255,.18) 0%, rgba(10,24,58,.06) 60%, rgba(7,18,42,.28) 100%),
+    linear-gradient(120deg, rgba(7,18,42,.35) 0%, rgba(21,87,255,.16) 45%, rgba(7,18,42,.18) 100%),
+    linear-gradient(180deg, rgba(7,18,42,.02) 35%, rgba(7,18,42,.30) 100%);
+}
+body[data-universe] .un-hero-media .hero-slide,
+.un-hero-media .hero-slide{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--st-impact-photo-x,50%) var(--st-impact-photo-y,50%)!important;opacity:0;transform:scale(1.02);transition:opacity .7s ease, transform 1.2s ease;display:block;
+  filter:saturate(.80) brightness(.88) contrast(1.08) sepia(.06) hue-rotate(-8deg)!important;
+}
+body[data-universe] .un-hero-media .hero-slide.is-active,
+.un-hero-media .hero-slide.is-active{opacity:1!important;transform:scale(1);z-index:1}
+.un-hero-media .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--st-impact-photo-x,50%) var(--st-impact-photo-y,50%);z-index:2;background:#000;filter:saturate(.80) brightness(.88) contrast(1.08) sepia(.06) hue-rotate(-8deg)}
+.un-hero-media .hero-dots{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:5}
+.un-hero-media .hero-dot{width:10px;height:10px;border-radius:999px;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:all .25s ease}
+.un-hero-media .hero-dot.is-active{width:28px;background:#fff}
+.un-hero-media .hero-badge{position:absolute;right:16px;bottom:14px;z-index:5;display:inline-flex;align-items:center;gap:8px;background:rgba(16,28,53,.72);color:#fff;padding:10px 14px;border-radius:999px;font-size:12px;font-weight:700;backdrop-filter:blur(6px);max-width:calc(100% - 32px);border:1px solid rgba(120,160,255,.25)}
+.un-hero-media .hero-badge-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 6px rgba(74,222,128,.15);flex:0 0 auto}
+@media (max-width: 900px){
+  .un-hero-media .hero-slides{height:var(--st-hero-img-height-m,320px)}
+  .un-hero-media .hero-badge{left:14px;right:14px;top:auto;bottom:46px;justify-content:center;font-size:11px;padding:8px 12px}
+  .un-hero-media .hero-dots{left:50%;transform:translateX(-50%);bottom:14px}
 }
