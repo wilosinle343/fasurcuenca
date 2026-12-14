@@ -165,6 +165,7 @@ El editor expone las 168 variables agrupadas. No edites `style.css` para cambiar
 | **Textos** | Nombre, WhatsApp, moneda, todos los `data-theme-text`, `<title>` y meta description |
 | **Diseño** | Todas las variables del tema, con selector de color |
 | **Productos** | Nombre, categoría, precio, precio anterior, stock, imagen, descripción; añadir/eliminar |
+| **Destacados** | Tarjetas destacadas de la portada: producto vinculado, título, categoría, precio, imagen y visibilidad de la sección |
 | **Imágenes** | Hero, logo y `og:image` (URL o archivo incrustado ≤ 1.5 MB) |
 | **JSON** | `store-data` completo y CSS del tema, con validación |
 | **Código** | Cualquier archivo de texto del proyecto (HTML de todas las tiendas, CSS, JS, JSON, MD…), con copia `.bak` y validación de rutas |

@@ -144,6 +144,7 @@
       <button data-tab="textos" class="active">Textos</button>
       <button data-tab="diseno">Diseño</button>
       <button data-tab="productos">Productos</button>
+      <button data-tab="destacados">Destacados</button>
       <button data-tab="imagenes">Imágenes</button>
       <button data-tab="json">JSON</button>
       <button data-tab="codigo">Código</button>
@@ -152,6 +153,7 @@
       <section class="tab active" id="tab-textos"></section>
       <section class="tab" id="tab-diseno"></section>
       <section class="tab" id="tab-productos"></section>
+      <section class="tab" id="tab-destacados"></section>
       <section class="tab" id="tab-imagenes"></section>
       <section class="tab" id="tab-json"></section>
       <section class="tab" id="tab-codigo"></section>
@@ -366,6 +368,7 @@ async function loadModel(id){
     buildTexts();
     buildDesign();
     buildProducts();
+    buildHighlights();
     buildImages();
     buildJson();
     buildCode();
@@ -530,6 +533,74 @@ function buildProducts(){
 
 function refreshProducts(){
   buildProducts();
+  buildHighlights();
+}
+
+/* ---------------- Destacados (tarjetas de portada) ---------------- */
+
+// Tarjetas destacadas del hero: enlaces a un producto pero con textos propios.
+function hlNodes(){
+  if (!state.doc) return [];
+  return [...state.doc.querySelectorAll('[data-detail]')].filter(n =>
+    !n.closest('article[data-id]') && n.querySelector('span strong')
+  );
+}
+
+function hlSetText(node, p){
+  const b = node.querySelector('b');
+  if (b && p.name) b.textContent = p.name;
+  const small = node.querySelector('small');
+  if (small && p.category) small.textContent = p.category;
+  const strong = node.querySelector('strong');
+  if (strong) strong.textContent = money(p.price);
+}
+
+function syncHighlightsForProduct(p){
+  hlNodes().forEach(node => {
+    if (node.getAttribute('data-detail') === p.id) hlSetText(node, p);
+  });
+}
+
+function buildHighlights(){
+  const nodes = hlNodes();
+  const products = state.data.products || [];
+  let html = '<div class="hint"><b>Destacados de la portada.</b> Son tarjetas escritas aparte del catálogo. Vincula cada una a un producto del inventario: título, categoría y precio se toman del producto, y puedes ajustarlos (incluida la foto).</div>';
+
+  if (!nodes.length){
+    html += '<div class="empty">Esta plantilla no tiene tarjetas de destacados.</div>';
+    $('#tab-destacados').innerHTML = html;
+    return;
+  }
+
+  const cont = nodes[0].closest('[data-theme-visible]');
+  if (cont){
+    const visible = !cont.hasAttribute('hidden');
+    html += '<h3 class="group">Sección completa</h3>';
+    html += '<label class="field"><span>Visibilidad de la sección</span><select id="hlShow"><option value="1"' + (visible ? ' selected' : '') + '>Mostrar</option><option value="0"' + (!visible ? ' selected' : '') + '>Ocultar</option></select></label>';
+  }
+
+  html += '<h3 class="group">Tarjetas destacadas</h3>';
+  nodes.forEach((node, i) => {
+    const detail = node.getAttribute('data-detail') || '';
+    const img = node.querySelector('img');
+    const small = node.querySelector('small');
+    const b = node.querySelector('b');
+    const strong = node.querySelector('strong');
+    html += '<div class="product" data-hl-row="' + i + '">' +
+      '<div class="head"><b>Destacado ' + (i + 1) + '</b><span class="id">' + esc(detail || 'sin vínculo') + '</span></div>' +
+      '<div class="fields">' +
+        '<label class="field full"><span>Producto del inventario</span><select data-hl="' + i + '" data-field="detail">' +
+          '<option value="">— sin vínculo —</option>' +
+          products.map(p => '<option value="' + esc(p.id) + '"' + (p.id === detail ? ' selected' : '') + '>' + esc(p.id + ' · ' + (p.name || '')) + '</option>').join('') +
+        '</select></label>' +
+        '<label class="field"><span>Categoría</span><input type="text" data-hl="' + i + '" data-field="cat" value="' + esc(small ? small.textContent : '') + '"></label>' +
+        '<label class="field"><span>Precio visible</span><input type="text" data-hl="' + i + '" data-field="price" value="' + esc(strong ? strong.textContent : '') + '"></label>' +
+        '<label class="field full"><span>Título</span><input type="text" data-hl="' + i + '" data-field="title" value="' + esc(b ? b.textContent : '') + '"></label>' +
+        '<label class="field full"><span>Imagen (URL o ruta)</span><input type="text" data-hl="' + i + '" data-field="img" value="' + esc(img ? (img.getAttribute('src') || '') : '') + '"></label>' +
+      '</div></div>';
+  });
+  html += '<div class="addbar"><button class="btn small primary" id="hlSync">Sincronizar con inventario</button></div>';
+  $('#tab-destacados').innerHTML = html;
 }
 
 /* ---------------- Imágenes ---------------- */
@@ -734,6 +805,9 @@ function updateCard(card, p, old){
   if (stock && p.stock !== undefined && /\d/.test(stock.textContent)){
     stock.textContent = stock.textContent.replace(/\d+/, String(p.stock));
   }
+
+  // los destacados de portada vinculados a este producto también se actualizan
+  syncHighlightsForProduct(p);
 }
 
 function syncProductsToDoc(){
@@ -906,6 +980,30 @@ body.addEventListener('input', e => {
     return;
   }
 
+  if (t.dataset.hl !== undefined){
+    const node = hlNodes()[Number(t.dataset.hl)];
+    if (!node) return;
+    const field = t.dataset.field;
+    if (field === 'title'){
+      const b = node.querySelector('b');
+      if (b) b.textContent = t.value;
+      const img = node.querySelector('img');
+      if (img) img.setAttribute('alt', t.value);
+    } else if (field === 'cat'){
+      const s = node.querySelector('small');
+      if (s) s.textContent = t.value;
+    } else if (field === 'price'){
+      const s = node.querySelector('strong');
+      if (s) s.textContent = t.value;
+    } else if (field === 'img'){
+      const img = node.querySelector('img');
+      if (img){ img.setAttribute('src', t.value); img.removeAttribute('srcset'); }
+    }
+    markDirty();
+    schedulePreview();
+    return;
+  }
+
   if (t.dataset.textKey){
     const key = t.dataset.textKey;
     state.doc.querySelectorAll('[data-theme-text="' + key + '"]').forEach(el => { el.textContent = t.value; });
@@ -998,6 +1096,42 @@ body.addEventListener('input', e => {
 body.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'codeSelect'){ loadCodeFile(t.value); return; }
+  if (t.id === 'hlShow'){
+    const nodes = hlNodes();
+    const cont = nodes.length ? nodes[0].closest('[data-theme-visible]') : null;
+    if (cont){
+      if (t.value === '0') cont.setAttribute('hidden', '');
+      else cont.removeAttribute('hidden');
+    }
+    markDirty();
+    schedulePreview();
+    return;
+  }
+  if (t.dataset.hl !== undefined && t.dataset.field === 'detail'){
+    const node = hlNodes()[Number(t.dataset.hl)];
+    if (!node) return;
+    if (t.value) node.setAttribute('data-detail', t.value);
+    else node.removeAttribute('data-detail');
+    const p = (state.data.products || []).find(x => x.id === t.value);
+    if (p){
+      hlSetText(node, p);
+      const img = node.querySelector('img');
+      if (img && p.image){ img.setAttribute('src', p.image); img.removeAttribute('srcset'); }
+      const row = t.closest('[data-hl-row]');
+      if (row){
+        const set = (f, v) => { const el = row.querySelector('[data-field="' + f + '"]'); if (el) el.value = v; };
+        set('title', p.name || '');
+        set('cat', p.category || '');
+        set('price', money(p.price));
+        if (p.image) set('img', p.image);
+        const idTag = row.querySelector('.id');
+        if (idTag) idTag.textContent = p.id;
+      }
+    }
+    markDirty();
+    schedulePreview();
+    return;
+  }
   if (t.dataset.varColor){
     setVar(t.dataset.varColor, t.value);
     const text = t.parentElement.querySelector('[data-var]');
@@ -1100,6 +1234,22 @@ body.addEventListener('click', e => {
 
   const codeSave = e.target.closest('#codeSave');
   if (codeSave){ saveCodeFile(); return; }
+
+  const hlSync = e.target.closest('#hlSync');
+  if (hlSync){
+    let n = 0;
+    hlNodes().forEach(node => {
+      const p = (state.data.products || []).find(x => x.id === node.getAttribute('data-detail'));
+      if (!p) return;
+      hlSetText(node, p);
+      n++;
+    });
+    buildHighlights();
+    markDirty();
+    schedulePreview(true);
+    toast(n ? n + ' destacado(s) sincronizado(s)' : 'Ningún destacado tiene producto vinculado', !n);
+    return;
+  }
 
   const codeReload = e.target.closest('#codeReload');
   if (codeReload){ const sel = $('#codeSelect'); if (sel) loadCodeFile(sel.value); return; }
