@@ -43,6 +43,8 @@ powershell -ExecutionPolicy Bypass -File .\serve.ps1
 - Editor: <http://localhost:8099/editor.html>
 - Servidor de archivos + API de guardado. Solo escucha en `localhost`.
 
+Atajos: `serve.cmd` (galería) y `editar.cmd` (abre el editor directamente). También hay un acceso directo en el escritorio: **Editor Plantillas ECN**.
+
 El servidor se queda abierto en esa ventana. Para cerrarlo: `Ctrl + C`.
 
 > El editor **solo guarda** si abres la página desde `serve.ps1`. Con doble clic (`file://`) se ve, pero no guarda.
@@ -165,6 +167,7 @@ El editor expone las 168 variables agrupadas. No edites `style.css` para cambiar
 | **Productos** | Nombre, categoría, precio, precio anterior, stock, imagen, descripción; añadir/eliminar |
 | **Imágenes** | Hero, logo y `og:image` (URL o archivo incrustado ≤ 1.5 MB) |
 | **JSON** | `store-data` completo y CSS del tema, con validación |
+| **Código** | Cualquier archivo de texto del proyecto (HTML de todas las tiendas, CSS, JS, JSON, MD…), con copia `.bak` y validación de rutas |
 
 **No edita** (requiere edición manual o pedírmelo):
 

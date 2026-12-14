@@ -1,4 +1,4 @@
-param([int]$Port = 8099, [switch]$NoOpen)
+param([int]$Port = 8099, [switch]$NoOpen, [switch]$Editor)
 
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -37,7 +37,7 @@ function Send-Json($ctx, $obj, [int]$code = 200) {
 $url = "http://localhost:$Port/"
 Write-Host "Clon disponible en $url" -ForegroundColor Green
 Write-Host "Editor disponible en ${url}editor.html" -ForegroundColor Cyan
-if (-not $NoOpen) { Start-Process $url }
+if (-not $NoOpen) { Start-Process $(if ($Editor) { "${url}editor.html" } else { $url }) }
 
 while ($listener.IsListening) {
   try {
@@ -52,6 +52,22 @@ while ($listener.IsListening) {
         $list = @(Get-ChildItem $modelsDir -Directory | Sort-Object Name | ForEach-Object { $_.Name })
       }
       Send-Json $ctx @{ modelos = $list }
+      continue
+    }
+
+    # ---------- API: listar archivos de texto editables ----------
+    if ($path -eq 'api/archivos' -and $method -eq 'GET') {
+      $extsOk = @('.html','.css','.js','.mjs','.json','.md','.txt','.ps1','.cmd','.yml','.yaml','.xml','.svg')
+      $rootFull = [IO.Path]::GetFullPath($root)
+      $files = @(Get-ChildItem $rootFull -Recurse -File -Force | Where-Object {
+        $rel = $_.FullName.Substring($rootFull.Length).TrimStart('\','/').Replace('\','/')
+        ($extsOk -contains $_.Extension.ToLowerInvariant()) -and
+        ($rel -notmatch '^\.git/') -and ($rel -notmatch '^dist/') -and ($rel -notmatch '/\.git/') -and
+        ($rel -notmatch '^node_modules/') -and ($rel -notmatch '\.bak$')
+      } | ForEach-Object {
+        $_.FullName.Substring($rootFull.Length).TrimStart('\','/').Replace('\','/')
+      } | Sort-Object)
+      Send-Json $ctx @{ archivos = $files }
       continue
     }
 
@@ -100,6 +116,54 @@ while ($listener.IsListening) {
         Write-Utf8 $themePath $tema
       }
       Send-Json $ctx @{ ok = $true; hora = (Get-Date).ToString('HH:mm:ss') }
+      continue
+    }
+
+    # ---------- API: guardar cualquier archivo de texto del proyecto ----------
+    if ($path -eq 'api/guardar-archivo' -and $method -eq 'POST') {
+      if ($ctx.Request.ContentLength64 -gt 20MB) {
+        Send-Json $ctx @{ ok = $false; error = 'El contenido supera 20 MB' } 413
+        continue
+      }
+      $reader = New-Object System.IO.StreamReader($ctx.Request.InputStream, [Text.Encoding]::UTF8)
+      $raw = $reader.ReadToEnd()
+      $reader.Close()
+      try { $payload = $raw | ConvertFrom-Json } catch {
+        Send-Json $ctx @{ ok = $false; error = 'JSON inválido' } 400
+        continue
+      }
+      $rel = ([string]$payload.ruta).Replace('\','/').TrimStart('/')
+      $contenido = [string]$payload.contenido
+      if ($rel -notmatch '^[\w\-./ ]{1,240}$' -or $rel -match '(^|/)\.\.(/|$)') {
+        Send-Json $ctx @{ ok = $false; error = 'Ruta inválida' } 400
+        continue
+      }
+      $rootFull = [IO.Path]::GetFullPath($root)
+      $full = [IO.Path]::GetFullPath((Join-Path $rootFull $rel))
+      if (-not $full.StartsWith($rootFull + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+        Send-Json $ctx @{ ok = $false; error = 'Ruta fuera del proyecto' } 403
+        continue
+      }
+      $relNorm = $full.Substring($rootFull.Length).TrimStart('\','/').Replace('\','/')
+      $ext = [IO.Path]::GetExtension($full).ToLowerInvariant()
+      $extsOk = @('.html','.css','.js','.mjs','.json','.md','.txt','.ps1','.cmd','.yml','.yaml','.xml','.svg')
+      if ($extsOk -notcontains $ext) {
+        Send-Json $ctx @{ ok = $false; error = "Extensión no editable: $ext" } 400
+        continue
+      }
+      if ($relNorm -match '^\.git/' -or $relNorm -match '^dist/' -or $relNorm -match '(^|/)\.git/') {
+        Send-Json $ctx @{ ok = $false; error = 'Esa carpeta está protegida' } 403
+        continue
+      }
+      if ($ext -eq '.html' -and $contenido -notmatch '<html[\s>]') {
+        Send-Json $ctx @{ ok = $false; error = 'El HTML no parece válido (falta <html>)' } 400
+        continue
+      }
+      $dir = Split-Path -Parent $full
+      if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+      if (Test-Path -LiteralPath $full) { Copy-Item -LiteralPath $full -Destination "$full.bak" -Force }
+      Write-Utf8 $full $contenido
+      Send-Json $ctx @{ ok = $true; ruta = $relNorm; hora = (Get-Date).ToString('HH:mm:ss') }
       continue
     }
 

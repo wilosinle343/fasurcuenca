@@ -93,6 +93,11 @@
   .addbar{display:flex;gap:8px;margin:12px 0 4px}
   .empty{color:#94a3b8;font-size:12px;text-align:center;padding:20px 0}
 
+  .codeHead{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .codeHead select{flex:1;min-width:0;font-family:Consolas,ui-monospace,monospace;font-size:11.5px}
+  textarea.code{font:12px/1.55 Consolas,ui-monospace,monospace;min-height:52vh;white-space:pre;overflow:auto;tab-size:2}
+  .codeInfo{font-size:11px;color:var(--muted);margin:0 0 10px;word-break:break-all}
+
   .previewWrap{position:relative;min-width:0;display:flex;flex-direction:column;background:#cbd5e1}
   .previewBar{height:40px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#1e293b;color:#cbd5e1;font-size:11.5px}
   .previewBar b{color:#fff;font-weight:650}
@@ -141,6 +146,7 @@
       <button data-tab="productos">Productos</button>
       <button data-tab="imagenes">Imágenes</button>
       <button data-tab="json">JSON</button>
+      <button data-tab="codigo">Código</button>
     </nav>
     <div class="tabBody" id="tabBody">
       <section class="tab active" id="tab-textos"></section>
@@ -148,6 +154,7 @@
       <section class="tab" id="tab-productos"></section>
       <section class="tab" id="tab-imagenes"></section>
       <section class="tab" id="tab-json"></section>
+      <section class="tab" id="tab-codigo"></section>
     </div>
   </aside>
 
@@ -172,6 +179,9 @@ const state = {
   theme: { before: '', vars: [], after: '' },
   original: new Map(),
   dirty: false,
+  archivos: null,
+  archivo: null,
+  codeDirty: false,
   previewTimer: null,
   toastTimer: null
 };
@@ -310,7 +320,8 @@ function money(n){
 
 async function boot(){
   try {
-    const r = await fetch('api/modelos');
+    const [r, fr] = await Promise.all([fetch('api/modelos'), fetch('api/archivos').catch(() => null)]);
+    if (fr && fr.ok) { try { state.archivos = (await fr.json()).archivos || []; } catch { state.archivos = []; } }
     const j = await r.json();
     const models = j.modelos || [];
     if (!models.length) throw new Error('No hay modelos');
@@ -347,6 +358,8 @@ async function loadModel(id){
     state.theme = parseTheme(css || ':root{}');
     state.original = new Map(state.data.products.map(p => [p.id, { name: p.name, price: p.price, old: p.old }]));
     state.dirty = false;
+    state.archivo = null;
+    state.codeDirty = false;
     localStorage.setItem('ecn-editor-model', id);
     $('#openSite').href = 'modelos/' + id + '/index.html';
 
@@ -355,6 +368,7 @@ async function loadModel(id){
     buildProducts();
     buildImages();
     buildJson();
+    buildCode();
     updateDirty();
     schedulePreview(true);
     setStatus('Listo', 'ok');
@@ -557,6 +571,80 @@ function buildJson(){
     '<textarea id="jsonTheme" rows="14" spellcheck="false" style="font:12px/1.5 Consolas,monospace">' + esc(themeCss()) + '</textarea>' +
     '<div class="addbar"><button class="btn small primary" id="applyTheme">Aplicar tema</button></div>';
   $('#tab-json').innerHTML = html;
+}
+
+/* ---------------- Código (editor total de archivos) ---------------- */
+
+function buildCode(){
+  const files = state.archivos || [];
+  const current = state.archivo || (state.id ? 'modelos/' + state.id + '/index.html' : '');
+  let html = '<div class="hint"><b>Editor total.</b> Abre y guarda cualquier archivo de texto del proyecto: HTML de cualquier tienda, CSS, JS, JSON, configuración… Cada guardado deja una copia <b>.bak</b> y queda registrado en git.</div>';
+  if (!files.length){
+    html += '<div class="empty">No se pudo obtener la lista de archivos. ¿Está corriendo serve.ps1?</div>';
+    $('#tab-codigo').innerHTML = html;
+    return;
+  }
+  html += '<div class="codeHead"><select id="codeSelect">' +
+    files.map(f => '<option value="' + esc(f) + '"' + (f === current ? ' selected' : '') + '>' + esc(f) + '</option>').join('') +
+    '</select><button class="btn small ghost" id="codeReload">Recargar</button></div>';
+  html += '<div class="codeInfo" id="codeInfo">' + esc(current) + '</div>';
+  html += '<textarea class="code" id="codeArea" spellcheck="false" placeholder="Elige un archivo…"></textarea>';
+  html += '<div class="addbar"><button class="btn small primary" id="codeSave" disabled>Guardar archivo</button><button class="btn small ghost" id="codeDownload">Descargar copia</button></div>';
+  $('#tab-codigo').innerHTML = html;
+  if (current) loadCodeFile(current);
+}
+
+async function loadCodeFile(ruta){
+  const area = $('#codeArea');
+  if (!area || !ruta) return;
+  try {
+    const r = await fetch(ruta, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const text = await r.text();
+    area.value = text;
+    state.archivo = ruta;
+    state.codeDirty = false;
+    const btn = $('#codeSave');
+    if (btn) btn.disabled = true;
+    const info = $('#codeInfo');
+    if (info) info.textContent = ruta + ' · ' + text.length.toLocaleString('es-PE') + ' caracteres';
+    const sel = $('#codeSelect');
+    if (sel && sel.value !== ruta) sel.value = ruta;
+  } catch (e) {
+    toast('No se pudo abrir ' + ruta, true);
+  }
+}
+
+async function saveCodeFile(){
+  const area = $('#codeArea');
+  const ruta = state.archivo || ($('#codeSelect') && $('#codeSelect').value);
+  if (!area || !ruta) return;
+  const btn = $('#codeSave');
+  if (btn) btn.disabled = true;
+  try {
+    const r = await fetch('api/guardar-archivo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ruta, contenido: area.value })
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Error al guardar');
+    state.codeDirty = false;
+    toast('Guardado ' + j.ruta + ' (' + j.hora + ')');
+    const info = $('#codeInfo');
+    if (info) info.textContent = j.ruta + ' · guardado a las ' + j.hora;
+    // Si se guardó la plantilla abierta, recarga el editor visual con lo nuevo
+    if (state.id && (ruta === 'modelos/' + state.id + '/index.html' || ruta === 'assets/theme-' + state.id + '.css')) {
+      if (!state.dirty || confirm('Se recargará la plantilla con lo guardado. Hay cambios visuales sin guardar: ¿descartarlos?')) {
+        state.dirty = false;
+        state.codeDirty = false;
+        await loadModel(state.id);
+      }
+    }
+  } catch (e) {
+    toast(e.message || 'No se pudo guardar', true);
+    if (btn) btn.disabled = false;
+  }
 }
 
 /* ---------------- Sincronizar productos con las tarjetas ---------------- */
@@ -811,6 +899,13 @@ function syncMetaDescription(text){
 body.addEventListener('input', e => {
   const t = e.target;
 
+  if (t.id === 'codeArea'){
+    state.codeDirty = true;
+    const b = $('#codeSave');
+    if (b) b.disabled = false;
+    return;
+  }
+
   if (t.dataset.textKey){
     const key = t.dataset.textKey;
     state.doc.querySelectorAll('[data-theme-text="' + key + '"]').forEach(el => { el.textContent = t.value; });
@@ -902,6 +997,7 @@ body.addEventListener('input', e => {
 
 body.addEventListener('change', e => {
   const t = e.target;
+  if (t.id === 'codeSelect'){ loadCodeFile(t.value); return; }
   if (t.dataset.varColor){
     setVar(t.dataset.varColor, t.value);
     const text = t.parentElement.querySelector('[data-var]');
@@ -999,6 +1095,25 @@ body.addEventListener('click', e => {
     markDirty();
     schedulePreview(true);
     toast('Tema aplicado');
+    return;
+  }
+
+  const codeSave = e.target.closest('#codeSave');
+  if (codeSave){ saveCodeFile(); return; }
+
+  const codeReload = e.target.closest('#codeReload');
+  if (codeReload){ const sel = $('#codeSelect'); if (sel) loadCodeFile(sel.value); return; }
+
+  const codeDownload = e.target.closest('#codeDownload');
+  if (codeDownload){
+    const area = $('#codeArea');
+    if (!area) return;
+    const blob = new Blob([area.value], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (state.archivo || 'archivo').split('/').pop();
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   }
 });
 
@@ -1019,12 +1134,18 @@ body.addEventListener('input', e => {
 });
 
 window.addEventListener('beforeunload', e => {
-  if (state.dirty){ e.preventDefault(); e.returnValue = ''; }
+  if (state.dirty || state.codeDirty){ e.preventDefault(); e.returnValue = ''; }
 });
 
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){
     e.preventDefault();
+    const codeTab = document.getElementById('tab-codigo');
+    if (codeTab && codeTab.classList.contains('active')){
+      const b = $('#codeSave');
+      if (b && !b.disabled) saveCodeFile();
+      return;
+    }
     if (!state.dirty) return;
     save();
   }
