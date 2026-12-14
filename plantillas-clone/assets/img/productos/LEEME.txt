@@ -1,0 +1,18 @@
+FOTOS DE PRODUCTOS (carpeta local)
+
+Guarda aquí las fotos de tus productos.
+
+Cómo usarlas:
+1. Copia la foto aquí con un nombre simple, sin espacios.
+   Ejemplo: audifono-azul.jpg
+2. En el editor (http://localhost:8099/editor.html), pestaña Productos,
+   en el campo "Imagen" escribe:
+   ../../assets/img/productos/audifono-azul.jpg
+
+Recomendación:
+- JPG, máximo ~1200 px de ancho, menos de 200 KB por foto.
+- Así la web carga rápido.
+
+Alternativa (para que el proyecto no pese):
+- Sube la foto a un servicio (Imgur, Postimages, etc.) y pega en "Imagen"
+  el enlace directo (URL https://...). La página guardará el enlace.
