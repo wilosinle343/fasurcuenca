@@ -3,8 +3,8 @@
 Generado automáticamente desde las plantillas. No editar a mano: `node tools/inventario.mjs`.
 
 - Tiendas: **66**
-- Productos de demostración: **720**
-- Con WhatsApp configurado: **0**
+- Productos de demostración: **795**
+- Con WhatsApp configurado: **1**
 
 ## Por sector
 
@@ -52,7 +52,7 @@ Generado automáticamente desde las plantillas. No editar a mano: `node tools/in
 | 14 | `papeleria` | PAPEL & IDEA | Comercio y retail | Papelerías y librerías | 12 | Cuadernos, Escolar, Arte, Oficina | S/ 22–75 | #6B36E8 | bento |
 | 15 | `moda` | ATELIER | Comercio y retail | Ropa y moda | 12 | Blazers, Estilo urbano, Denim, Abrigos | S/ 69–189 | #9E174B | bento |
 | 16 | `gaming` | LEVEL UP | Comercio y retail | Sillas gamer y estaciones gaming | 6 | Sillas gamer, Setups, Escritorios | S/ 389–1699 | #6B47F9 | bento |
-| 17 | `tecnologia` | NEXO TECH | Comercio y retail | Tecnología | 12 | Audio, Wearables, Accesorios, Computación, Creadores, Móviles | S/ 39.9–1699 | #1557FF | bento |
+| 17 | `tecnologia` | COMERCIAL FARO SUR | Comercio y retail | Tecnología | 87 | Tecnología, Hogar, Regalos, Joyería, Repuestos, Juguetes, Belleza, Viajes y Vida, Herramientas | $ 2–1699 | #1557FF | bento |
 | 18 | `tienda` | CASA VIVA | Comercio y retail | Tienda general | 12 | Cocina, Hogar, Decoración, Accesorios | S/ 29–89 | #EA5A15 | bento |
 | 19 | `zapateria` | PASO STUDIO | Comercio y retail | Zapaterías | 12 | Mocasines, Botas, Formal, Casual | S/ 109–169 | #1D49DF | bento |
 | 20 | `construccion` | ESTRUCTURA | Construcción y oficios | Construcción y reformas | 12 | Pintura, Remodelación, Fachadas, Acabados | S/ 120–500 | #EF8A1C | bento |
@@ -297,14 +297,14 @@ Generado automáticamente desde las plantillas. No editar a mano: `node tools/in
 - Layout: `bento` · familia `—`
 - Archivos: `modelos/gaming/index.html` + `assets/theme-gaming.css` + `assets/cover-gaming.jpg`
 
-### NEXO TECH · `tecnologia`
+### COMERCIAL FARO SUR · `tecnologia`
 > Audio, wearables y accesorios para crear tu propio ecosistema.
 
 - Sector: Comercio y retail
 - Rubro: Tecnología
-- Productos: 12 en 6 categoría(s): Audio, Wearables, Accesorios, Computación, Creadores, Móviles
-- Precios: S/ 39.9–1699
-- WhatsApp: sin configurar
+- Productos: 87 en 9 categoría(s): Tecnología, Hogar, Regalos, Joyería, Repuestos, Juguetes, Belleza, Viajes y Vida, Herramientas
+- Precios: $ 2–1699
+- WhatsApp: 593963380265
 - Tema: acento `#1557FF`, fuente `system-ui, sans-serif`
 - Layout: `bento` · familia `digital`
 - Archivos: `modelos/tecnologia/index.html` + `assets/theme-tecnologia.css` + `assets/cover-tecnologia.jpg`
