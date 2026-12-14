@@ -183,6 +183,7 @@ const state = {
   dirty: false,
   archivos: null,
   archivo: null,
+  imagenes: null,
   codeDirty: false,
   previewTimer: null,
   toastTimer: null
@@ -596,11 +597,25 @@ function buildHighlights(){
         '<label class="field"><span>Categoría</span><input type="text" data-hl="' + i + '" data-field="cat" value="' + esc(small ? small.textContent : '') + '"></label>' +
         '<label class="field"><span>Precio visible</span><input type="text" data-hl="' + i + '" data-field="price" value="' + esc(strong ? strong.textContent : '') + '"></label>' +
         '<label class="field full"><span>Título</span><input type="text" data-hl="' + i + '" data-field="title" value="' + esc(b ? b.textContent : '') + '"></label>' +
-        '<label class="field full"><span>Imagen (URL o ruta)</span><input type="text" data-hl="' + i + '" data-field="img" value="' + esc(img ? (img.getAttribute('src') || '') : '') + '"></label>' +
+        '<label class="field full"><span>Imagen (URL o ruta)</span><input type="text" list="hlImgList" data-hl="' + i + '" data-field="img" value="' + esc(img ? (img.getAttribute('src') || '') : '') + '"><small>Escribe o elige una imagen del proyecto de la lista.</small></label>' +
       '</div></div>';
   });
+  html += '<datalist id="hlImgList"></datalist>';
   html += '<div class="addbar"><button class="btn small primary" id="hlSync">Sincronizar con inventario</button></div>';
   $('#tab-destacados').innerHTML = html;
+  fillImageOptions();
+}
+
+async function fillImageOptions(){
+  if (!state.imagenes){
+    try {
+      const r = await fetch('api/archivos?tipo=imagenes');
+      state.imagenes = r.ok ? ((await r.json()).archivos || []) : [];
+    } catch { state.imagenes = []; }
+  }
+  const dl = document.getElementById('hlImgList');
+  if (!dl) return;
+  dl.innerHTML = state.imagenes.map(f => '<option value="../../' + esc(f) + '"></option>').join('');
 }
 
 /* ---------------- Imágenes ---------------- */

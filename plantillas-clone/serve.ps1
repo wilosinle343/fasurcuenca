@@ -55,15 +55,21 @@ while ($listener.IsListening) {
       continue
     }
 
-    # ---------- API: listar archivos de texto editables ----------
+    # ---------- API: listar archivos de texto editables (o imágenes con ?tipo=imagenes) ----------
     if ($path -eq 'api/archivos' -and $method -eq 'GET') {
-      $extsOk = @('.html','.css','.js','.mjs','.json','.md','.txt','.ps1','.cmd','.yml','.yaml','.xml','.svg')
+      $tipo = [string]$ctx.Request.QueryString['tipo']
+      if ($tipo -eq 'imagenes') {
+        $extsOk = @('.jpg','.jpeg','.png','.webp','.gif','.svg')
+      } else {
+        $extsOk = @('.html','.css','.js','.mjs','.json','.md','.txt','.ps1','.cmd','.yml','.yaml','.xml','.svg')
+      }
       $rootFull = [IO.Path]::GetFullPath($root)
       $files = @(Get-ChildItem $rootFull -Recurse -File -Force | Where-Object {
         $rel = $_.FullName.Substring($rootFull.Length).TrimStart('\','/').Replace('\','/')
         ($extsOk -contains $_.Extension.ToLowerInvariant()) -and
         ($rel -notmatch '^\.git/') -and ($rel -notmatch '^dist/') -and ($rel -notmatch '/\.git/') -and
-        ($rel -notmatch '^node_modules/') -and ($rel -notmatch '\.bak$')
+        ($rel -notmatch '^node_modules/') -and ($rel -notmatch '\.bak$') -and
+        ($tipo -ne 'imagenes' -or $rel -match '^assets/')
       } | ForEach-Object {
         $_.FullName.Substring($rootFull.Length).TrimStart('\','/').Replace('\','/')
       } | Sort-Object)
