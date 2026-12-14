@@ -319,6 +319,18 @@ function money(n){
   return cur + ' ' + Number(n || 0).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+// Convierte lo pegado (ruta de Windows, barras invertidas, ruta absoluta)
+// en la ruta web correcta relativa a la carpeta del modelo.
+function normalizarRutaImagen(valor){
+  let s = String(valor || '').trim().replace(/\\/g, '/');
+  if (!s || /^(https?:|data:|blob:)/i.test(s)) return s;
+  const i = s.toLowerCase().indexOf('/assets/');
+  if (i >= 0) s = s.slice(i + 1);
+  else if (/^[a-z]:\//i.test(s)) return s;
+  if (s.toLowerCase().startsWith('assets/')) s = '../../' + s;
+  return s;
+}
+
 /* ---------------- Carga ---------------- */
 
 async function boot(){
@@ -765,8 +777,21 @@ function updateCard(card, p, old){
   card.setAttribute('data-price', String(p.price ?? 0));
   card.setAttribute('data-offer', Number(p.old) > 0 ? '1' : '0');
 
-  // nombre visible: reemplaza el texto antiguo donde aparezca
-  if (old && old.name && old.name !== p.name){
+  // Campos visibles deterministas: título, categoría, alt y etiquetas
+  if (p.name){
+    const title = card.querySelector('h3, .product-title, .ec-job-title, .ph-product-name');
+    if (title) title.textContent = p.name;
+    card.querySelectorAll('img').forEach(img => img.setAttribute('alt', p.name));
+    card.querySelectorAll('[data-detail]').forEach(el => el.setAttribute('aria-label', 'Ver ' + p.name));
+    card.querySelectorAll('[data-add]').forEach(el => el.setAttribute('aria-label', 'Agregar ' + p.name));
+  }
+  if (p.category){
+    const cat = card.querySelector('.sg-product-cat, .product-cat, .ph-product-cat');
+    if (cat) cat.textContent = p.category;
+  }
+
+  // Resto de textos con el nombre anterior (sin duplicar si el nuevo lo contiene)
+  if (old && old.name && old.name !== p.name && !p.name.includes(old.name)){
     [...card.querySelectorAll('*')].forEach(el => {
       if (!el.children.length && el.textContent.trim() === old.name) el.textContent = p.name;
     });
@@ -1011,8 +1036,10 @@ body.addEventListener('input', e => {
       const s = node.querySelector('strong');
       if (s) s.textContent = t.value;
     } else if (field === 'img'){
+      const norm = normalizarRutaImagen(t.value);
+      if (norm !== t.value) t.value = norm;
       const img = node.querySelector('img');
-      if (img){ img.setAttribute('src', t.value); img.removeAttribute('srcset'); }
+      if (img){ img.setAttribute('src', norm); img.removeAttribute('srcset'); }
     }
     markDirty();
     schedulePreview();
@@ -1087,6 +1114,10 @@ body.addEventListener('input', e => {
     const field = t.dataset.field;
     const p = state.data.products[i];
     if (!p) return;
+    if (field === 'image'){
+      const norm = normalizarRutaImagen(t.value);
+      if (norm !== t.value) t.value = norm;
+    }
     p[field] = (field === 'price' || field === 'old' || field === 'stock') ? Number(t.value || 0) : t.value;
     syncProductsToDoc();
     markDirty();
@@ -1095,6 +1126,8 @@ body.addEventListener('input', e => {
   }
 
   if (t.dataset.img){
+    const norm = normalizarRutaImagen(t.value);
+    if (norm !== t.value) t.value = norm;
     const target = t.dataset.img;
     if (target === 'hero'){
       state.doc.querySelectorAll('img[data-theme-asset="hero"]').forEach(img => img.setAttribute('src', t.value));
