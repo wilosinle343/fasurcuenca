@@ -173,6 +173,98 @@ while ($listener.IsListening) {
       continue
     }
 
+    # ---------- API: subir una imagen desde el navegador ----------
+    if ($path -eq 'api/subir-imagen' -and $method -eq 'POST') {
+      if ($ctx.Request.ContentLength64 -gt 30MB) {
+        Send-Json $ctx @{ ok = $false; error = 'La imagen supera 30 MB' } 413
+        continue
+      }
+      $reader = New-Object System.IO.StreamReader($ctx.Request.InputStream, [Text.Encoding]::UTF8)
+      $raw = $reader.ReadToEnd()
+      $reader.Close()
+      try { $payload = $raw | ConvertFrom-Json } catch {
+        Send-Json $ctx @{ ok = $false; error = 'JSON inválido' } 400
+        continue
+      }
+      $nombre = [string]$payload.nombre
+      $data = [string]$payload.data
+      $m = [regex]::Match($data, '^data:image/([a-z0-9.+-]+);base64,([A-Za-z0-9+/=\r\n]+)$')
+      if (-not $m.Success) {
+        Send-Json $ctx @{ ok = $false; error = 'La imagen no llegó en formato válido' } 400
+        continue
+      }
+      $mime = $m.Groups[1].Value.ToLowerInvariant()
+      $bytes = [Convert]::FromBase64String($m.Groups[2].Value)
+      if ($bytes.Length -gt 12MB) {
+        Send-Json $ctx @{ ok = $false; error = 'La imagen supera 12 MB; optimízala antes' } 413
+        continue
+      }
+      $extMap = @{ 'jpeg' = '.jpg'; 'jpg' = '.jpg'; 'png' = '.png'; 'webp' = '.webp'; 'gif' = '.gif'; 'svg+xml' = '.svg'; 'bmp' = '.bmp' }
+      $ext = $extMap[$mime]
+      if (-not $ext) {
+        Send-Json $ctx @{ ok = $false; error = "Formato no soportado: $mime" } 400
+        continue
+      }
+      $base = [IO.Path]::GetFileNameWithoutExtension($nombre)
+      $norm = $base.Normalize([Text.NormalizationForm]::FormD)
+      $norm = ($norm -replace '\p{Mn}', '').ToLowerInvariant() -replace '[^a-z0-9]+', '-'
+      $norm = $norm.Trim('-')
+      if (-not $norm) { $norm = 'imagen' }
+
+      $dirDest = Join-Path $root 'assets\img\productos'
+      if (-not (Test-Path -LiteralPath $dirDest)) { New-Item -ItemType Directory -Path $dirDest -Force | Out-Null }
+      $finalName = "$norm$ext"
+      $k = 2
+      while (Test-Path -LiteralPath (Join-Path $dirDest $finalName)) { $finalName = "$norm-$k$ext"; $k++ }
+      $outPath = Join-Path $dirDest $finalName
+
+      $optimizada = $false
+      if (($ext -eq '.jpg' -or $ext -eq '.png') -and $bytes.Length -gt 200KB) {
+        try {
+          Add-Type -AssemblyName System.Drawing
+          $ms = New-Object IO.MemoryStream(, $bytes)
+          $img = [System.Drawing.Image]::FromStream($ms)
+          try {
+            $pi = $img.GetPropertyItem(0x0112)
+            $v = [BitConverter]::ToUInt16($pi.Value, 0)
+            switch ($v) {
+              3 { $img.RotateFlip([System.Drawing.RotateFlipType]::Rotate180FlipNone) }
+              6 { $img.RotateFlip([System.Drawing.RotateFlipType]::Rotate90FlipNone) }
+              8 { $img.RotateFlip([System.Drawing.RotateFlipType]::Rotate270FlipNone) }
+            }
+          } catch { }
+          $ratio = [Math]::Min(1.0, [double]1200 / [double]$img.Width)
+          if ($ratio -lt 1) {
+            $w = [int][Math]::Max(1, [Math]::Round($img.Width * $ratio))
+            $h = [int][Math]::Max(1, [Math]::Round($img.Height * $ratio))
+            $bmp = New-Object System.Drawing.Bitmap($w, $h)
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+            if ($ext -eq '.jpg') { $g.Clear([System.Drawing.Color]::White) }
+            $g.DrawImage($img, 0, 0, $w, $h)
+            $g.Dispose()
+            if ($ext -eq '.jpg') {
+              $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
+              $ep = New-Object System.Drawing.Imaging.EncoderParameters(1)
+              $ep.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter([System.Drawing.Imaging.Encoder]::Quality, [long]82)
+              $bmp.Save($outPath, $codec, $ep)
+            } else {
+              $bmp.Save($outPath, [System.Drawing.Imaging.ImageFormat]::Png)
+            }
+            $bmp.Dispose()
+            $optimizada = $true
+          }
+          $img.Dispose()
+          $ms.Dispose()
+        } catch { $optimizada = $false }
+      }
+      if (-not $optimizada) { [IO.File]::WriteAllBytes($outPath, $bytes) }
+
+      $finalBytes = (Get-Item -LiteralPath $outPath).Length
+      Send-Json $ctx @{ ok = $true; ruta = "assets/img/productos/$finalName"; bytes = $finalBytes; optimizada = $optimizada }
+      continue
+    }
+
     if ($method -ne 'GET') {
       Send-Json $ctx @{ ok = $false; error = 'Método no permitido' } 405
       continue

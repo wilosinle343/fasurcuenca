@@ -167,6 +167,7 @@
 </main>
 
 <div id="toast" class="toast"></div>
+<input type="file" id="imgPicker" accept="image/*" hidden>
 
 <script>
 'use strict';
@@ -184,6 +185,7 @@ const state = {
   archivos: null,
   archivo: null,
   imagenes: null,
+  pickTarget: null,
   codeDirty: false,
   previewTimer: null,
   toastTimer: null
@@ -528,7 +530,7 @@ function productRow(p, i){
       '<label class="field"><span>Stock</span><input type="number" min="0" step="1" data-prod="' + i + '" data-field="stock" value="' + esc(p.stock ?? 0) + '"></label>' +
       '<label class="field"><span>Precio</span><input type="number" min="0" step="0.01" data-prod="' + i + '" data-field="price" value="' + esc(p.price ?? 0) + '"></label>' +
       '<label class="field"><span>Precio anterior (0 = sin oferta)</span><input type="number" min="0" step="0.01" data-prod="' + i + '" data-field="old" value="' + esc(p.old ?? 0) + '"></label>' +
-      '<label class="field full"><span>Imagen (URL o ruta)</span><input type="text" data-prod="' + i + '" data-field="image" value="' + esc(p.image || '') + '"></label>' +
+      '<label class="field full"><span>Imagen (URL o ruta)</span><div class="row-inline"><input type="text" data-prod="' + i + '" data-field="image" value="' + esc(p.image || '') + '"><button type="button" class="btn small ghost" data-pick-img="1" title="Buscar imagen en el equipo">Buscar…</button></div></label>' +
       '<label class="field full"><span>Descripción</span><textarea rows="2" data-prod="' + i + '" data-field="description">' + esc(p.description || '') + '</textarea></label>' +
     '</div></div>';
 }
@@ -609,7 +611,7 @@ function buildHighlights(){
         '<label class="field"><span>Categoría</span><input type="text" data-hl="' + i + '" data-field="cat" value="' + esc(small ? small.textContent : '') + '"></label>' +
         '<label class="field"><span>Precio visible</span><input type="text" data-hl="' + i + '" data-field="price" value="' + esc(strong ? strong.textContent : '') + '"></label>' +
         '<label class="field full"><span>Título</span><input type="text" data-hl="' + i + '" data-field="title" value="' + esc(b ? b.textContent : '') + '"></label>' +
-        '<label class="field full"><span>Imagen (URL o ruta)</span><input type="text" list="hlImgList" data-hl="' + i + '" data-field="img" value="' + esc(img ? (img.getAttribute('src') || '') : '') + '"><small>Escribe o elige una imagen del proyecto de la lista.</small></label>' +
+        '<label class="field full"><span>Imagen (URL o ruta)</span><div class="row-inline"><input type="text" list="hlImgList" data-hl="' + i + '" data-field="img" value="' + esc(img ? (img.getAttribute('src') || '') : '') + '"><button type="button" class="btn small ghost" data-pick-img="1" title="Buscar imagen en el equipo">Buscar…</button></div><small>Escribe, elige de la lista o busca un archivo.</small></label>' +
       '</div></div>';
   });
   html += '<datalist id="hlImgList"></datalist>';
@@ -641,18 +643,16 @@ function buildImages(){
   const hero = imgValue('img[data-theme-asset="hero"]');
   const logo = imgValue('img[data-theme-asset="logo"]');
   const og = state.doc.querySelector('meta[property="og:image"]');
-  let html = '<div class="hint"><b>Imágenes principales.</b> Usa una URL o sube un archivo (se incrusta en la plantilla). Las fotos de producto se editan en la pestaña <b>Productos</b>.</div>';
+  let html = '<div class="hint"><b>Imágenes principales.</b> Usa una URL o pulsa <b>Buscar…</b> para elegir un archivo del equipo: se copia al proyecto y se enlaza (sin inflar el HTML). Las fotos de producto se editan en la pestaña <b>Productos</b>.</div>';
 
   html += '<h3 class="group">Portada (hero)</h3>';
-  html += '<label class="field"><span>URL de imagen</span><input type="text" data-img="hero" value="' + esc(hero) + '"></label>';
-  html += '<label class="field"><span>Subir archivo</span><input type="file" accept="image/*" data-upload="hero" style="font-size:12px"></label>';
+  html += '<label class="field"><span>URL de imagen</span><div class="row-inline"><input type="text" data-img="hero" value="' + esc(hero) + '"><button type="button" class="btn small ghost" data-pick-img="1" title="Buscar imagen en el equipo">Buscar…</button></div></label>';
 
   html += '<h3 class="group">Logo</h3>';
-  html += '<label class="field"><span>URL de imagen</span><input type="text" data-img="logo" value="' + esc(logo) + '"></label>';
-  html += '<label class="field"><span>Subir archivo</span><input type="file" accept="image/*" data-upload="logo" style="font-size:12px"></label>';
+  html += '<label class="field"><span>URL de imagen</span><div class="row-inline"><input type="text" data-img="logo" value="' + esc(logo) + '"><button type="button" class="btn small ghost" data-pick-img="1" title="Buscar imagen en el equipo">Buscar…</button></div></label>';
 
   html += '<h3 class="group">Imagen al compartir (og:image)</h3>';
-  html += '<label class="field"><span>URL</span><input type="text" data-img="og" value="' + esc(og ? og.getAttribute('content') : '') + '"></label>';
+  html += '<label class="field"><span>URL</span><div class="row-inline"><input type="text" data-img="og" value="' + esc(og ? og.getAttribute('content') : '') + '"><button type="button" class="btn small ghost" data-pick-img="1" title="Buscar imagen en el equipo">Buscar…</button></div></label>';
   html += '<p class="hint">Recomendado: 1200 × 630 px. Las portadas de la galería están en <b>assets/cover-&lt;modelo&gt;.jpg</b>.</p>';
 
   $('#tab-imagenes').innerHTML = html;
@@ -970,6 +970,35 @@ $('#saveBtn').addEventListener('click', save);
 $('#previewBtn') && $('#previewBtn').addEventListener('click', () => schedulePreview(true));
 $('#previewReload').addEventListener('click', () => renderPreview());
 
+$('#imgPicker').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0];
+  const target = state.pickTarget;
+  if (!file || !target) return;
+  if (file.size > 12 * 1024 * 1024){ toast('La imagen supera 12 MB; optimízala antes', true); return; }
+  toast('Guardando ' + file.name + '…');
+  try {
+    const dataUrl = await new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => res(String(fr.result));
+      fr.onerror = rej;
+      fr.readAsDataURL(file);
+    });
+    const r = await fetch('api/subir-imagen', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: file.name, data: dataUrl })
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Error al subir');
+    target.value = '../../' + j.ruta;
+    target.dispatchEvent(new Event('input', { bubbles: true }));
+    const kb = Math.round((j.bytes || 0) / 1024);
+    toast('Imagen guardada (' + kb + ' KB): ' + j.ruta);
+  } catch (err) {
+    toast(err.message || 'No se pudo subir la imagen', true);
+  }
+});
+
 $('#tabs').addEventListener('click', e => {
   const b = e.target.closest('button[data-tab]');
   if (!b) return;
@@ -1282,6 +1311,17 @@ body.addEventListener('click', e => {
 
   const codeSave = e.target.closest('#codeSave');
   if (codeSave){ saveCodeFile(); return; }
+
+  const pick = e.target.closest('[data-pick-img]');
+  if (pick){
+    const inp = pick.parentElement.querySelector('input[type="text"]');
+    if (!inp) return;
+    state.pickTarget = inp;
+    const picker = $('#imgPicker');
+    picker.value = '';
+    picker.click();
+    return;
+  }
 
   const hlSync = e.target.closest('#hlSync');
   if (hlSync){
