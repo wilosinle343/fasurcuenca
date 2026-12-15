@@ -68,7 +68,7 @@
 | serviciotecnico | 6 | 6 | 12 | 164 | 0 | 3 |
 | spa | 12 | 12 | 24 | 164 | 0 | 3 |
 | tallermecanico | 12 | 12 | 24 | 164 | 0 | 3 |
-| tecnologia | 83 | 83 | 81 | 164 | 0 | 6 |
+| tecnologia | 84 | 84 | 82 | 164 | 0 | 6 |
 | tienda | 12 | 12 | 24 | 164 | 0 | 3 |
 | vehiculos | 12 | 12 | 24 | 164 | 0 | 3 |
 | veterinaria | 12 | 12 | 24 | 164 | 0 | 3 |
