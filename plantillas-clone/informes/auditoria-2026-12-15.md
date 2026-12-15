@@ -2,7 +2,7 @@
 
 - Modelos auditados: **66**
 - Errores: **0**
-- Advertencias: **197**
+- Advertencias: **201**
 
 ## Resumen por modelo
 
@@ -68,7 +68,7 @@
 | serviciotecnico | 6 | 6 | 12 | 164 | 0 | 3 |
 | spa | 12 | 12 | 24 | 164 | 0 | 3 |
 | tallermecanico | 12 | 12 | 24 | 164 | 0 | 3 |
-| tecnologia | 66 | 66 | 66 | 164 | 0 | 2 |
+| tecnologia | 83 | 83 | 81 | 164 | 0 | 6 |
 | tienda | 12 | 12 | 24 | 164 | 0 | 3 |
 | vehiculos | 12 | 12 | 24 | 164 | 0 | 3 |
 | veterinaria | 12 | 12 | 24 | 164 | 0 | 3 |
@@ -382,6 +382,10 @@ Sin hallazgos.
 - og:image relativo ("../../assets/cover-tallermecanico.jpg"): se corrige al publicar
 
 ### tecnologia
+- p75: "old" (1) no es mayor que el precio (4)
+- p81: "old" (1) no es mayor que el precio (3)
+- p75: data-offer="1" debería ser "0"
+- p81: data-offer="1" debería ser "0"
 - og:url relativo ("../../modelos/tecnologia/index.html"): se corrige al publicar
 - og:image relativo ("../../assets/cover-tecnologia.jpg"): se corrige al publicar
 
