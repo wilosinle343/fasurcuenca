@@ -41,7 +41,8 @@ function cfg(id) {
 }
 
 function slugOf(id) {
-  return cfg(id).slug || id;
+  const s = cfg(id).slug;
+  return typeof s === 'string' ? s : id;
 }
 
 function whatsappOf(id) {
@@ -171,14 +172,16 @@ function transform(html, id, mode) {
     );
   }
 
+  const slug = slugOf(id);
+  const rootUrl = DOMINIO ? (slug ? `${DOMINIO}/${slug}/` : `${DOMINIO}/`) : '';
   const url = DOMINIO
     ? mode === 'standalone'
-      ? `${DOMINIO}/${slugOf(id)}/`
+      ? rootUrl
       : `${DOMINIO}/modelos/${id}/index.html`
     : '';
   const image = DOMINIO
     ? mode === 'standalone'
-      ? `${DOMINIO}/${slugOf(id)}/assets/cover-${id}.jpg`
+      ? `${rootUrl}assets/cover-${id}.jpg`
       : `${DOMINIO}/assets/cover-${id}.jpg`
     : '';
 
@@ -319,7 +322,7 @@ function buildStandalone(id) {
   const src = modelFile(id);
   if (!fs.existsSync(src)) throw new Error(`No existe el modelo ${id}`);
   const slug = slugOf(id);
-  const dir = path.join(OUT, slug);
+  const dir = slug ? path.join(OUT, slug) : OUT;
   if (fs.existsSync(dir)) fs.rmSync(dir, { recursive: true, force: true });
 
   const html = transform(readText(src), id, 'standalone');

@@ -1,9 +1,11 @@
 {
   "dominio": "https://wilosinle343.github.io/fasurcuenca",
-  "whatsapp": "",
+  "whatsapp": "593963380265",
   "moneda": "S/",
   "salida": "dist",
   "limpiarMarcaDemo": true,
   "excluir": [],
-  "tiendas": {}
+  "tiendas": {
+    "tecnologia": { "slug": "" }
+  }
 }
