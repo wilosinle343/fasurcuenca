@@ -521,12 +521,33 @@ function buildDesign(){
 
 /* ---------------- Productos ---------------- */
 
+function categoriasDisponibles(){
+  const set = new Set();
+  (state.data.products || []).forEach(p => { if (p.category) set.add(p.category); });
+  if (state.doc){
+    state.doc.querySelectorAll('.filter[data-category]').forEach(b => {
+      const v = b.getAttribute('data-category');
+      if (v && v !== '__offers') set.add(v);
+    });
+    state.doc.querySelectorAll('[data-market-category]').forEach(a => {
+      const v = a.getAttribute('data-market-category');
+      if (v) set.add(v);
+    });
+  }
+  return [...set].sort((a, b) => a.localeCompare(b, 'es'));
+}
+
 function productRow(p, i){
+  const cats = categoriasDisponibles();
+  const catActual = p.category || '';
+  const opcionesCat = '<option value="">— sin categoría —</option>' +
+    cats.map(c => '<option value="' + esc(c) + '"' + (c === catActual ? ' selected' : '') + '>' + esc(c) + '</option>').join('') +
+    '<option value="__nueva">+ Nueva categoría…</option>';
   return '<div class="product" data-prod-row="' + i + '">' +
     '<div class="head"><b>Producto ' + (i + 1) + '</b><span class="id">' + esc(p.id) + '</span><span class="sp"></span><button class="btn small danger" data-remove-prod="' + i + '">Eliminar</button></div>' +
     '<div class="fields">' +
       '<label class="field full"><span>Nombre</span><input type="text" data-prod="' + i + '" data-field="name" value="' + esc(p.name || '') + '"></label>' +
-      '<label class="field"><span>Categoría</span><input type="text" data-prod="' + i + '" data-field="category" value="' + esc(p.category || '') + '"></label>' +
+      '<label class="field"><span>Categoría</span><select data-prod="' + i + '" data-field="category">' + opcionesCat + '</select></label>' +
       '<label class="field"><span>Stock</span><input type="number" min="0" step="1" data-prod="' + i + '" data-field="stock" value="' + esc(p.stock ?? 0) + '"></label>' +
       '<label class="field"><span>Precio</span><input type="number" min="0" step="0.01" data-prod="' + i + '" data-field="price" value="' + esc(p.price ?? 0) + '"></label>' +
       '<label class="field"><span>Precio anterior (0 = sin oferta)</span><input type="number" min="0" step="0.01" data-prod="' + i + '" data-field="old" value="' + esc(p.old ?? 0) + '"></label>' +
@@ -1143,6 +1164,7 @@ body.addEventListener('input', e => {
     const field = t.dataset.field;
     const p = state.data.products[i];
     if (!p) return;
+    if (t.tagName === 'SELECT') return; // el selector de categoría se maneja en "change"
     if (field === 'image'){
       const norm = normalizarRutaImagen(t.value);
       if (norm !== t.value) t.value = norm;
@@ -1173,6 +1195,27 @@ body.addEventListener('input', e => {
 body.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'codeSelect'){ loadCodeFile(t.value); return; }
+  if (t.dataset.prod !== undefined && t.dataset.field === 'category'){
+    const i = Number(t.dataset.prod);
+    const p = state.data.products[i];
+    if (!p) return;
+    let val = t.value;
+    if (val === '__nueva'){
+      const nueva = prompt('Nombre de la nueva categoría:');
+      if (!nueva || !nueva.trim()){ t.value = p.category || ''; return; }
+      val = nueva.trim();
+      const op = document.createElement('option');
+      op.value = val;
+      op.textContent = val;
+      t.insertBefore(op, t.querySelector('option[value="__nueva"]'));
+    }
+    p.category = val;
+    t.value = val;
+    syncProductsToDoc();
+    markDirty();
+    schedulePreview();
+    return;
+  }
   if (t.id === 'hlShow'){
     const nodes = hlNodes();
     const cont = nodes.length ? nodes[0].closest('[data-theme-visible]') : null;
