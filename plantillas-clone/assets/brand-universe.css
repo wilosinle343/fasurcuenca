@@ -266,3 +266,6 @@ body[data-universe] .un-hero .un-copy{overflow-wrap:anywhere}
 body[data-professional] .pr-hero figure>img,body[data-pharmacy] .ph-hero-photo img{
   width:100%!important;height:100%!important;object-fit:cover!important;max-width:none!important;max-height:none!important;
 }
+
+/* [hidden] siempre gana: una tarjeta filtrada no debe reaparecer por reglas de layout */
+body[data-universe] #grid .sg-product[hidden]{display:none!important}
