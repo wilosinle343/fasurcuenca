@@ -249,6 +249,20 @@ function moduleAssets(html, id) {
   for (const m of html.matchAll(/(?:srcset)="([^"]+)"/gi)) {
     for (const part of m[1].split(',')) add(part.trim().split(/\s+/)[0]);
   }
+  // Imagenes del catalogo (principal y galeria) declaradas en store-data
+  try {
+    const sd = html.match(/<script[^>]*id="store-data"[^>]*>([\s\S]*?)<\/script>/i);
+    if (sd) {
+      const data = JSON.parse(sd[1]);
+      for (const p of data.products || []) {
+        for (const v of [p.image, ...(Array.isArray(p.images) ? p.images : [])]) {
+          add(String(v || '').replace(/^\.\.\/\.\.\//, ''));
+        }
+      }
+    }
+  } catch {
+    warnings.push(`[${id}] store-data ilegible: no se pudieron copiar sus imagenes`);
+  }
   // Portada usada por OG y por el modal.
   refs.add(`assets/cover-${id}.jpg`);
 

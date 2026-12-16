@@ -268,7 +268,22 @@ function syncStoreData(){
   const doc = state.doc;
   if (!doc || !state.data) return;
   const script = doc.getElementById('store-data');
-  if (script) script.textContent = JSON.stringify(state.data).replace(/</g, '\\u003c');
+  if (script) script.textContent = JSON.stringify(datosCompactos()).replace(/</g, '\\u003c');
+}
+
+// Copia de store-data sin huecos: las fotos extra vacías no se guardan.
+function datosCompactos(){
+  if (!state.data) return {};
+  const out = { ...state.data };
+  out.products = (state.data.products || []).map(p => {
+    const c = { ...p };
+    if (Array.isArray(c.images)) {
+      c.images = c.images.filter(Boolean);
+      if (!c.images.length) delete c.images;
+    }
+    return c;
+  });
+  return out;
 }
 
 function readStoreData(doc){
@@ -540,6 +555,11 @@ function categoriasDisponibles(){
 function productRow(p, i){
   const cats = categoriasDisponibles();
   const catActual = p.category || '';
+  const imgs = Array.isArray(p.images) ? p.images : [];
+  let extras = '';
+  for (let k = 0; k < 3; k++) {
+    extras += '<label class="field full"><span>Foto extra ' + (k + 1) + '</span><div class="row-inline"><input type="text" data-prod="' + i + '" data-field="images" data-idx="' + k + '" value="' + esc(imgs[k] || '') + '"><button type="button" class="btn small ghost" data-pick-img="1" title="Buscar imagen en el equipo">Buscar…</button></div></label>';
+  }
   const opcionesCat = '<option value="">— sin categoría —</option>' +
     cats.map(c => '<option value="' + esc(c) + '"' + (c === catActual ? ' selected' : '') + '>' + esc(c) + '</option>').join('') +
     '<option value="__nueva">+ Nueva categoría…</option>';
@@ -551,7 +571,8 @@ function productRow(p, i){
       '<label class="field"><span>Stock</span><input type="number" min="0" step="1" data-prod="' + i + '" data-field="stock" value="' + esc(p.stock ?? 0) + '"></label>' +
       '<label class="field"><span>Precio</span><input type="number" min="0" step="0.01" data-prod="' + i + '" data-field="price" value="' + esc(p.price ?? 0) + '"></label>' +
       '<label class="field"><span>Precio anterior (0 = sin oferta)</span><input type="number" min="0" step="0.01" data-prod="' + i + '" data-field="old" value="' + esc(p.old ?? 0) + '"></label>' +
-      '<label class="field full"><span>Imagen (URL o ruta)</span><div class="row-inline"><input type="text" data-prod="' + i + '" data-field="image" value="' + esc(p.image || '') + '"><button type="button" class="btn small ghost" data-pick-img="1" title="Buscar imagen en el equipo">Buscar…</button></div></label>' +
+      '<label class="field full"><span>Imagen principal (URL o ruta)</span><div class="row-inline"><input type="text" data-prod="' + i + '" data-field="image" value="' + esc(p.image || '') + '"><button type="button" class="btn small ghost" data-pick-img="1" title="Buscar imagen en el equipo">Buscar…</button></div></label>' +
+      extras +
       '<label class="field full"><span>Descripción</span><textarea rows="2" data-prod="' + i + '" data-field="description">' + esc(p.description || '') + '</textarea></label>' +
     '</div></div>';
 }
@@ -876,7 +897,7 @@ function syncProductsToDoc(){
   if (!doc || !state.data) return;
 
   const script = doc.getElementById('store-data');
-  if (script) script.textContent = JSON.stringify(state.data).replace(/</g, '\\u003c');
+  if (script) script.textContent = JSON.stringify(datosCompactos()).replace(/</g, '\\u003c');
 
   const list = state.data.products || [];
   const existing = new Map([...doc.querySelectorAll('article[data-id]')].map(c => [c.getAttribute('data-id'), c]));
@@ -1165,6 +1186,17 @@ body.addEventListener('input', e => {
     const p = state.data.products[i];
     if (!p) return;
     if (t.tagName === 'SELECT') return; // el selector de categoría se maneja en "change"
+    if (field === 'images'){
+      const idx = Number(t.dataset.idx);
+      const norm = normalizarRutaImagen(t.value);
+      if (norm !== t.value) t.value = norm;
+      if (!Array.isArray(p.images)) p.images = [];
+      p.images[idx] = t.value;
+      syncStoreData();
+      markDirty();
+      schedulePreview();
+      return;
+    }
     if (field === 'image'){
       const norm = normalizarRutaImagen(t.value);
       if (norm !== t.value) t.value = norm;
